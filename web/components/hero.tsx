@@ -1,0 +1,75 @@
+"use client";
+import Link from "next/link";
+import { Search, UserRound } from "lucide-react";
+import { useState } from "react";
+import { ObjectPhoto } from "./scene";
+import { products, groups, brand, money } from "./catalogue";
+import { Keep, Tag, useBag } from "./shared";
+export function Header() {
+  const { count } = useBag();
+  return (
+    <header>
+      <Link href="/" className="brand">
+        {brand}
+      </Link>
+      <Link aria-label="Search" href="/shelf">
+        <Search size={21} strokeWidth={1.75} />
+      </Link>
+      <nav>
+        {groups.map((g) => (
+          <Link key={g} href={"/shelf/" + g}>
+            {g}
+          </Link>
+        ))}
+      </nav>
+      <Link href="/account" aria-label="Account">
+        <UserRound size={21} strokeWidth={1.75} />
+      </Link>
+      <Link href="/counter">On your counter ({count})</Link>
+    </header>
+  );
+}
+export function Hero() {
+  const [index, setIndex] = useState(0);
+  const { bag } = useBag();
+  const featured = [products[0], products[1], products[2]];
+  const item = featured[index],
+    next = featured[(index + 1) % 3];
+  const size = (cm: number) => "max(56px,calc(var(--scale) * " + cm + " / 46))";
+  return (
+    <section className="stage hero">
+      <Header />
+      <div className="pitch">
+        <h1>
+          Open it first.
+          <br />
+          Pay after.
+        </h1>
+        <p>
+          Your order arrives in a box you open in front of the rider. If
+          something is wrong, hand it back.
+        </p>
+      </div>
+      <Link className="heroItem" href={"/product/" + item.id}>
+        <ObjectPhoto item={item} size={size(item.cm)} />
+        {!!bag[item.id] && <Tag />}
+      </Link>
+      <button
+        className="plain peek"
+        aria-label={"Show " + next.name}
+        onClick={() => setIndex((index + 1) % 3)}
+      >
+        <ObjectPhoto item={next} size={size(next.cm)} />
+      </button>
+      <div className="ticket">
+        <div>
+          <Link href={"/product/" + item.id} className="name">
+            {item.name}
+          </Link>
+          <div>{money(item.price)}</div>
+        </div>
+        <Keep item={item} />
+      </div>
+    </section>
+  );
+}

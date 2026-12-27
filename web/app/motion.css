@@ -1,0 +1,182 @@
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.hour {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.hourPhoto {
+  --x: 0.64;
+  --y: 0.62;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+}
+/* Covers its box like object-fit, but overlays can share the photo's coordinates. */
+.frame {
+  --w: max(100cqw, 100cqh * 1672 / 941);
+  position: absolute;
+  width: var(--w);
+  aspect-ratio: 1672 / 941;
+  left: calc((100cqw - var(--w)) * var(--x));
+  top: calc((100cqh - var(--w) * 941 / 1672) * var(--y));
+}
+.frameLight {
+  position: absolute;
+  inset: 0;
+}
+.noon .hourPhoto {
+  --x: 0.65;
+  --y: 0.5;
+}
+.gold .hourPhoto {
+  --x: 0.7;
+  --y: 0.54;
+}
+.turntable {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.turntable .press {
+  cursor: pointer;
+}
+.day {
+  color: var(--ink);
+  transition: color 1s;
+}
+.day[data-hour="night"] {
+  color: var(--label);
+}
+.day[data-hour="night"] :focus-visible {
+  outline-color: var(--label);
+}
+.day[data-hour="night"] button:hover {
+  color: var(--counter);
+}
+.player {
+  position: absolute;
+  left: var(--gap);
+  bottom: clamp(36px, 8svh, 84px);
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.player[data-on="true"] {
+  opacity: 1;
+}
+.player button {
+  font-size: var(--control);
+  min-width: 0;
+}
+.player button:first-child {
+  min-width: 196px;
+}
+.closing {
+  transition: background-color 1.6s;
+}
+@media (max-width: 760px) {
+  .hour.morning {
+    background: url(/morning.webp) top left/auto 100% no-repeat;
+  }
+  .hour.noon {
+    background: url(/noon.webp) top left/auto 100% no-repeat;
+  }
+  .hour.gold {
+    background: url(/gold.webp) top left/auto 100% no-repeat;
+  }
+  .hour.night {
+    background: url(/off.webp) top left/auto 100% no-repeat;
+  }
+  .hourPhoto {
+    --x: 0.71;
+    --y: 0.5;
+    top: auto;
+    height: 67%;
+    mask-image: linear-gradient(transparent, black 19%);
+  }
+  .noon .hourPhoto {
+    --x: 0.77;
+    height: 62%;
+  }
+  .gold .hourPhoto {
+    --x: 0.74;
+    height: 62%;
+  }
+  .player {
+    bottom: 18px;
+    gap: 14px;
+    right: var(--gap);
+    justify-content: space-between;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .day,
+  .player,
+  .closing {
+    transition: none;
+  }
+}
+.lastWords button {
+  text-decoration: none;
+}
+.player button.plain {
+  background: var(--label);
+  color: var(--ink);
+  padding: 10px 18px;
+}
+/* The name is cut into the front of the stone: dark inside, lit on the lower edge. */
+.engraving,
+.closing[data-on="false"] .engraving {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(70% 90% at 72% 20%, #262c33, transparent);
+}
+.engraving::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(62% 105% at 70% 4%, #8a6238, #4b3523 48%, #1a1512);
+  transition: opacity 1.6s;
+}
+.closing[data-on="false"] .engraving::before {
+  opacity: 0;
+}
+.engraving::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.32;
+  mix-blend-mode: overlay;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55 .8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 1.6 0 0 0 -.35'/%3E%3C/filter%3E%3Crect width='420' height='420' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.engraving .brand,
+.engraving .brand:hover,
+.closing[data-on="false"] .engraving .brand {
+  background: none;
+  color: #0d0a08;
+  opacity: 1;
+  filter: none;
+  text-shadow:
+    0 -1px 2px #000,
+    0 3px 1px #ffcf8f66,
+    2px 4px 3px #ffb8602e;
+  transition: text-shadow 1.6s;
+}
+.closing[data-on="false"] .engraving .brand {
+  text-shadow:
+    0 -1px 2px #000,
+    0 2px 1px #a9c3dc55,
+    2px 3px 3px #a9c3dc1c;
+}

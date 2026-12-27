@@ -1,0 +1,174 @@
+# Chunk 1 | The Counter
+
+Read DESIGN and CODEX-BRIEF in full. Only docs were present. Git reports no usable repository. The interrupted request left no current plate in the generated image directory.
+
+## Direction
+- one-idea-design kept the sequence from counter to shelf to open box to seller invitation to bare counter.
+- intentional-web-design reserved the wall for the open-before-payment promise.
+- taste-skill kept the composition asymmetric with one cobalt focal point and no additional badges.
+- ui-ux-pro-max set a 44px control target for the phone label and explicit keyboard focus.
+- imagegen selected the built-in raster tool with the exact 1A base prompts and true alpha. First test group is the lamp, vase and mug. No other products until the Chrome check.
+
+Both plates and lamp, vase, mug generated. Originals in imagegen session 01a2b696-bd19-7362-a63f-822b0c65e5cf. Next step is WebP conversion and the test scene.
+
+## Structure
+- build-modular-nextjs-frontends separates route entries from catalogue, scene and feature components.
+- react-best-practices keeps font and image dimensions available at first render.
+- composition-patterns uses a shared physical stage with caller-supplied contents.
+- Initial npm install timed out resolving optional platform packages. Retrying with Linux binaries only for local checks.
+
+## First photographic check
+Next 16.5.3, React 19.3.1, TypeScript 6.0.3, Tailwind 4.3.5, Node 22.23.2. npm install succeeded. Playwright Core 1.66.1 launched /usr/bin/google-chrome 159.0.8154.112. No launch block. Playwright drove four actual viewport captures per pass.
+- ui-visual-quality-gate made the three-object test a separate saved pass (test/ then composite/).
+- critique-composition caught a detached contact line on the lamp. Lowered the offset to zero and softened the cast. On the second pass the objects share a convincing plane, window and scale.
+- critique-typography kept the two-line statement and limited the copy measure to 39ch.
+- impeccable kept only the lamp and next item for the final hero. Mug is a scale check in the test.
+- accessibility-audit widened icon links. web-design-guidelines supplied the accessible names check for Search and Account. ui-ux-pro-max kept a stable label height on phone.
+- First console 404 cleared after assigning the lamp favicon. Plates resampled to the requested pixel dimensions. Original generations were smaller.
+
+## Shopping
+- search-ux kept the query visible on zero results with a clear action and material search.
+- form-design pairs visible labels with field errors and preserves values on validation failure.
+- ux-writing uses the actual outcomes in actions such as Put it back and Hand it back.
+- Store context holds sample quantities in memory. No persistence or payment. Shelf and product views share catalogue cutouts. Image batch running, progress in /tmp/counter.bL7ITH/images.
+
+## Work screens
+- dashboard-design made urgent jobs the first records, keeping comparable stock and prices in tables.
+- information-architecture grouped work links by the four named roles. Delivery uses separate stop, delivery, failure and pickup views.
+- No authorization, backend or cross-role mutation. Actions are screen-local previews.
+
+## States
+- loading-states uses an empty real counter with a status announcement, without shimmer.
+- error-handling-ux supplies recovery links, a retry boundary and field-level correction text. AlertDialog names destructive targets.
+- 24 product masters converted. Tied, open, tag ready. The first loose-string generation had a bow and needs replacement.
+
+## Review in progress
+All 39 destinations listed in components/routes.ts. First lint and typecheck passed after specifying the input type for Zod. Chrome screenshot pass in /tmp/counter.bL7ITH/pass1. Initial run stalled on lazy image decode, so made parcel layers eager. Hero and shelf rightmost cast shadow needs containment. Tracking needs the real delivery location. Replaced the tied-looking loose cord with an untied generation.
+
+### Round one, Chrome review
+Reviewed all four widths as contact sheets. No page errors or missing image reports in the completed pass. 89px and 47px of excess document width at 1440 and 375 on home and shelf traced to the chair shadow. Changes for retakes below.
+
+| Screen | Weak point and change |
+|---|---|
+| Home | Shadow crossed the shelf boundary. Shortened shelf casts and contained the shelf. |
+| Shelf | The fascia was too dark and the shadows crossed labels. Lightened the stone and shortened projections. |
+| Product | Detail competed with Keep it. Made detail a text action and gave the label more room. |
+| Counter | Lamp too small, removal louder than checkout. Increased the scale and quieted removal. |
+| Checkout | Phone box left little form visible. Reduced the stage and clarified payment timing. |
+| Placed | No arrival estimate. Added tomorrow by 6 pm. |
+| Orders | Cancel competed with tracking. Changed to a danger text action. |
+| Tracking | No physical evidence of location. Generated a van cargo area and added the delivery address. |
+| Open | Disabled action unclear. Added instructions and larger radio labels. |
+| Return | Vase crowded the box. Limited the box width. |
+| Return status | Large parcel buried pickup instructions on phone. Reduced stage height. |
+| Account | Loose links hard to scan. Added dividing rules. |
+| Addresses | Remove dominated Add. Used danger text. |
+| Sign in | Disabled Google action unexplained. Label now explains preview availability. |
+| 404 | Uneven headline. Balanced the line breaks. |
+| Error | Two equal actions. Gave retry priority. |
+| No access | Vague permission message. Named Customer and staff access. |
+| Loading | Status almost invisible on a large wall. Increased text size. |
+| Seller Today | Wide empty photo pushed jobs down. Moved counter beside title. |
+| Products | Edit links too small. Enlarged target and aligned actions. |
+| Add | Tall blank counter on phone. Reduced empty scene. |
+| Edit | Dense field stack. Added vertical separation and named the product photo. |
+| Seller orders | Preparation below an oversized strip. Compact side scene. |
+| Seller returns | Mug far from decision. Moved it beside heading. |
+| Apply | Ambiguous name field. Specified shelf name. |
+| Queue | Weak first job boundary. Strengthened top rule and reduced scene. |
+| Pack | Small checks. Enlarged clickable labels. |
+| Stock | Count controls drifted into data. Right aligned actions. |
+| Inspect | Unclear notes purpose. Named refund in field. |
+| Stops | Phone image preceded the task title. Restored task order. |
+| Delivery | Short controls for one hand. Full-width decision targets. |
+| Failed | No address context. Added destination. |
+| Pickups | Payment ambiguous. Explicit no collection instruction. |
+| Admin Today | Broad empty strip before problems. Smaller counter beside heading. |
+| Users | Role actions not aligned with edge. Right aligned last column. |
+| Approvals | Missing listing context. Added pending listing. |
+| Admin orders | Totals hard to compare. Aligned amounts right. |
+| Refunds | Full-width red bar overwhelmed evidence. Sized to label. |
+| Groups | Add group filled the screen width. Sized to label. |
+
+## Supervisor round 2
+Read REVIEW-1 and revised DESIGN type rules. Live server already responding on 3187. Earlier images preserved. Familjen Grotesk Latin variable WOFF2 and its license copied from Fontsource. next/font keeps Anek only on the wordmark. Raised shared type and moved previews to /screens. critique-typography set distinct control, reading, statement and price sizes. accessibility-audit kept outlines and darkened search hints. web-design-guidelines kept native links and keyboard focus. no-ai-design-slop removed repeated sample notices.
+
+### Round 2 shelf
+imagegen produced one 2172 × 724 ledge, a two-driver silver speaker and a horizontal pen. Inspected all three. Replaced the two rejected masters, preserving IDs. one-idea-design keeps the same physical light and camera. intentional-web-design aligned statement and logo. taste-skill limited the next object to a narrow crop. Playwright with Chrome confirmed full lamp and clear header on the short windows. First shelf review showed a stray horizontal edge below phone filters and a tiny mug beside a chair. Reworking group order, crop and scale.
+
+### Scenes and closing time
+Built the 7 am, 1 pm, 6 pm and 11 pm source compositions in Chrome using the master WebPs. Compared the light edits in pairs against those originals. Positions, silhouettes and key details agree visually. The night pool of light reads strongly. Also reviewed the seller reverse view and the switched-off edit. ui-ux-pro-max kept native sentence selects and labelled hour buttons. critique-composition aligned the skyline floor to the photographed ledge. The pen lies flat, so its drawn thickness derives from the 15 cm length. Bill uses the same price function as the counter.
+
+### Full home pass 1
+Viewed both long Chrome frames in round-2/study at 1568 and 390. The bill hid products behind the front panel, the example summed to a different amount, the phone question left too much wall, and the wordmark was too dark. Corrected the box interior using its actual width, picked three catalogue items totalling Rs 24,300, increased phone product scale, cropped the seller scene and changed stone lettering.
+
+### Full home pass 2
+Viewed both complete 1568 and 390 captures in study-long. The bill now visibly matches the box and the night lettering has texture. The hour control and product links read separately. The compact footer still lacked a lit scene. The first shelf on short windows needed to move up slightly. impeccable prompted a hierarchy check on the mobile receipt and closer pairing of products with their price label. ui-visual-quality-gate required complete picture comparisons before checking routes.
+
+### Browser checks
+Exercised closest match, three matches, all four hours, keyboard movement to taller items, all-wrong bill, light off, zero and one search result, keep and cancel removal. Seller form retained a 60-letter name and 1250000 while reporting missing fields. Entered 40 units across ten real lines. Width stayed within 390 px, but wrapping showed a partial second row, so changed to a focusable horizontal counter and bounded the object height. Recheck scheduled.
+Retested 40 units after the fix. One scrollable lineup, no document overflow, no page errors. Product previews now use 600 × 660 maximum thumbnails derived from the same master. Verified all catalogue dimensions against WebP metadata.
+
+### Route pass
+Inspected the 200 Chrome viewport images in routes/ as contact sheets, 39 previews plus /screens, in reduced motion. No document overflow, broken images, page errors or overlay dialogs reported. Next gave LCP warnings on orders, open and rider/pickups. Changed above-fold parcel images to eager while leaving the home example lazy.
+Reopened full orders, open, rider pickup, tracking, product and shelf at all widths in full/. No warning reports. A wide product could hit its own width limit independently. Row scale now considers both the widest and tallest product as does the mug comparison. Added a quantity selector bounded by available stock and five.
+
+A later optimization with content-visibility skipped offscreen sections in long Chrome captures. Rejected those images (rejected-offscreen/) and removed the rule. Kept native lazy image loading. Actual 1568 × 721 header and hero copy background sample measured at least 4.99:1 for ink. Verified 375px pen and lamp size comparison, quantity 3, detail dialog, 60 letters with formatted Rs 1,250,000, and noon to night crops.
+
+## Round 2 handoff
+
+- Both complete pages in docs/screens/round-2/study-final/ inspected again after removing the offscreen rule. All seven scenes are present. The earlier study folders document the changes.
+- routes/ contains 200 viewport captures, one for every preview plus the development index at 1568 × 721, 1440 × 900, 1024 × 900, 768 × 900 and 375 × 812. Reviewed using contact sheets. final/ supersedes the five priority views. hero/ also checks 1366 × 650 and 1920 × 1080. states/ includes the selected edge cases. The active server still returned HTTP 200 on 3187 and was left running.
+- Built-in imagegen outputs are in web/public. Used the brief’s product prompt, with the revised horizontal pen and two-cone speaker descriptions. Used REVIEW-1’s ledge prompt with a panoramic frame and 72% shelf placement. For the hour edits the instruction was to change only the light and keep objects, position and camera identical. A second night edit extinguished the bulb. Reverse view specifies open oak storage under the same limestone.
+- npm run lint and npm run typecheck passed. Git has no baseline commit. Reviewed the untracked file inventory and scoped source changes. No database or deployment work.
+- Limits remain. Small real-size items can be hard to read in the skyline. The work queues use sparse example records. Local previews are independent, including order, return and admin decisions. No complete cross-role continuity. Visual checks used Chrome with simulated viewport sizes, not a physical touchscreen. Contrast sampling covered the main hero and header, not every background or interaction state. No exhaustive assistive technology, slow network or production build checks. Linux binaries were included explicitly for the local npm install. Cross-platform installation not tested.
+
+- Round 3 — ledge-a.png and ledge-a.webp, 2172×724 native, WebP quality 92.
+- Round 3 — ledge-b.png and ledge-b.webp, 2172×724 native, WebP quality 92.
+- Round 3 — ledge-c.png and ledge-c.webp, 2172×724 native, WebP quality 92.
+- Round 3 — stone.png and stone.webp, 2172×724 native, WebP quality 92.
+## Motion, by Claude
+- Added gsap and lenis. `components/motion.tsx` holds smooth scrolling and `useLamp`, which fades the lamp-on photo over the lamp-off photo from the same camera.
+- The day scene is pinned on desktop and scroll moves the clock. Phones and reduced motion use the hour buttons.
+- `components/record.ts` plays three original tunes with Web Audio. `components/turntable.tsx` uses positions measured on gold.webp, so measure again if that photo changes.
+- `longshelf.webp` joins ledge-a, b and c. The Next issue badge is visible again.
+
+- Round 3 — wall.png and wall.webp, 1942×809 native, WebP quality 92.
+- Round 3 — night-on.png and night-on.webp, 1672×941 native, WebP quality 92.- `rooms.css`: Panel pages run one photographed counter behind the whole page. `kind="wall"` is for short messages, `kind="sheet"` for bills and forms. Shelves hold six products on longshelf.webp. Staff have their own bar and see the real items in their lists. The home shelf uses a height ruler in place of the scroll bar.
+- Return rule settled by Adeel: customers keep and pay for the good items, wrong ones go back. New order state Partly Accepted.
+
+## Backend foundation, by Claude (27 December 2026)
+All ten business rules are confirmed by Adeel.
+
+| File in `web/server/` | What it does | Rules |
+|---|---|---|
+| `rules.ts`, `rules.test.ts` | Order and return states, cancel, delivery, failed attempts, listing. 10 tests, `npm test` | 4, 5, 6, 8, 9, 10 |
+| `schema.ts` | 14 Drizzle tables. Checks for quantity 1 to 5, stock not below 0, one order per request key | 1, 2 |
+| `auth.ts`, `access.ts` | Google sign in with Better Auth. Role read from the database on every action | all |
+| `order-actions.ts` | Cancel, pack, take, arrive, failed attempt, finish delivery | 4, 5, 6, 9 |
+| `return-actions.ts` | Decide, pick up, inspect, refund | 8 |
+| `shop-actions.ts` | Apply to sell, approve a shop, edit a listing, count stock, change a role | 10 |
+
+- Rules 1, 2, 3 and 7 belong to Place Order and Request Return in the Java service. See the next section.
+- Decisions: refused items do not go back into stock by themselves, Warehouse Staff check and count them. Cancelled orders restock at once because the parcel was never opened. An inspected return can still be rejected by the Administrator.
+- Setting names used: DATABASE_URL, BETTER_AUTH_URL, BETTER_AUTH_SECRET, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET.
+- Not done: no migration generated, nothing run against a database, sign in never tried, pages still use sample data.
+- The first Administrator has to be set by hand in the database, because only an Administrator can change roles.
+
+## Java order service, by Claude (27 December 2026)
+`order-service/`, Java 21, Javalin 7.3, JDBC, JUnit 6. Run the tests with `mvn test` (24 tests).
+
+| Class | Job | Rule or requirement |
+|---|---|---|
+| `PlaceOrder` | Use case 1, one transaction | 1, 2, 3, 6 |
+| `RequestReturn` | Use case 2 | 7 |
+| `Product`, `Basket`, `Order`, `OrderLine`, `DeliveryAddress` | Reserve stock, limit of 5, total | 1, 2 |
+| `PaymentPolicy`, `CashOnDelivery`, `TestCard` | **Strategy** pattern | 3, 6 |
+| `OrderState`, `DeliveredItem`, `ReturnRequest`, `ReturnReason` | **State** pattern, 7 calendar days in Pakistan time | 5, 7 |
+| `OrderEvents`, `OrderListener`, `ActivityLog` | **Observer** pattern | order events |
+| `Transactions`, the three repositories, `MemoryStore`, `PostgresStore` | Saved completely or not at all. Memory version is for tests | one order per request key |
+| `OrderApi`, `Main`, `Database` | HTTP with a shared token, only on 127.0.0.1 | security |
+
+- `web/server/order-service.ts` and `customer-actions.ts` call it from the server only.
+- Setting names: DATABASE_URL (same one as Next.js), ORDER_SERVICE_URL, ORDER_SERVICE_TOKEN (32 characters or more). The Java program reads them from its environment, not from a `.env` file.
+- Not tested: `PostgresStore` against a real database. Return photos are not saved, because there is no file storage yet.

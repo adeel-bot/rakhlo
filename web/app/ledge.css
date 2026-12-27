@@ -1,0 +1,248 @@
+.shelf {
+  display: block;
+  padding: 0;
+  background: var(--wall);
+}
+.shelf > .between,
+.shelf > small,
+.shelf > .empty {
+  padding: 10px var(--gap);
+}
+.shelf > .between:first-child {
+  padding-top: 32px;
+}
+.ledgeList {
+  isolation: isolate;
+}
+.ledge {
+  --row: max(33.34vw, 470px);
+  --unit: min(calc(var(--row) * 0.55 / var(--tall)), calc(19vw / var(--wide)));
+  position: relative;
+  isolation: isolate;
+  height: var(--row);
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: 1vw;
+  padding: 0 3vw calc(var(--row) * 0.31);
+}
+.ledge:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(/ledge.webp) center/cover no-repeat;
+  z-index: -1;
+  mask-image: linear-gradient(transparent, black 13%, black 88%, transparent);
+}
+.ledge article {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  width: 21vw;
+}
+.ledge article:nth-child(3) {
+  margin-left: 6vw;
+}
+.ledge .stand {
+  margin: 0;
+  display: block;
+  position: relative;
+  isolation: isolate;
+}
+.ledge .object {
+  max-width: 20vw;
+}
+.ledge img:not(.tag) {
+  object-fit: contain;
+  object-position: bottom;
+}
+.ledge .object:before,
+.sky .object:before {
+  transform: matrix(1, 0, -0.18, 0.022, 0, 0);
+  filter: brightness(0) blur(14px);
+}
+.edgeLabel {
+  position: absolute;
+  top: calc(100% + 5px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--control);
+  line-height: 1.12;
+  background: var(--label);
+  padding: 4px 8px;
+  border-radius: 2px;
+}
+.edgeLabel > a:first-child {
+  white-space: nowrap;
+  font-weight: 500;
+}
+.edgeLabel span {
+  display: block;
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+.edgeLabel button,
+.edgeLabel .btn {
+  min-height: 44px;
+  white-space: nowrap;
+  padding: 5px 8px;
+}
+.edgeLabel button {
+  background: transparent;
+  color: var(--ink);
+  border-left: 1px solid var(--counter-edge);
+}
+.edgeLabel button:focus-visible {
+  background: var(--ink);
+  color: var(--label);
+}
+@media (max-width: 1100px) {
+  .edgeLabel {
+    gap: 3px;
+    font-size: 16px;
+  }
+  .edgeLabel > a:first-child {
+    white-space: normal;
+  }
+  .edgeLabel {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+@media (max-width: 850px) {
+  .ledge {
+    height: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0;
+    gap: 0;
+    background: none;
+    --row: 360px;
+  }
+  .ledge:before {
+    display: none;
+  }
+  .ledge article,
+  .ledge article:nth-child(3) {
+    height: var(--row);
+    width: 50vw;
+    margin: 0;
+    justify-content: end;
+    padding-bottom: calc(var(--row) * 0.31);
+  }
+  .ledge article:nth-child(odd):before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100vw;
+    height: 100%;
+    background: url(/ledge.webp) center/cover no-repeat;
+    z-index: -1;
+    mask-image: linear-gradient(transparent, black 10%, black 88%, transparent);
+  }
+  .ledge .object {
+    max-width: 42vw;
+  }
+  .edgeLabel {
+    top: 71%;
+    width: 96%;
+    max-width: 250px;
+    padding: 4px;
+    font-size: 16px;
+  }
+  .edgeLabel button,
+  .edgeLabel .btn {
+    padding: 4px 5px;
+    font-size: 16px;
+  }
+}
+.shelf {
+  isolation: isolate;
+  position: relative;
+}
+.shelf:before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 440px;
+  background: url(/ledge.webp) center top/max(100%, 2100px) auto no-repeat;
+  z-index: -1;
+  mask-image: linear-gradient(black 72%, transparent);
+}
+.ledgeList {
+  margin-top: -24px;
+}
+@media (min-width: 1410px) {
+  .ledge:nth-child(even):before {
+    background-size: 112% auto;
+    background-position: 80% 69%;
+  }
+}
+.ledge .object {
+  height: min(var(--size), calc(19vw / var(--ratio)));
+}
+.ledge article:has(a[href="/product/pen"]) .object {
+  height: min(var(--size), 1.85vw);
+}
+.ledge article:has(a[href="/product/pen"]) .object:before {
+  transform: translateY(2px);
+  opacity: 0.18;
+  filter: brightness(0) blur(2px);
+}
+.ledge .edgeLabel button:enabled:hover {
+  background: var(--ink);
+}
+.ledge .edgeLabel button:disabled {
+  background: transparent;
+}
+@media (max-width: 1150px) {
+  .edgeLabel {
+    width: 100%;
+    max-width: 235px;
+    gap: 4px;
+  }
+  .edgeLabel > a:first-child {
+    white-space: normal;
+  }
+}
+@media (max-width: 850px) {
+  .ledge .object {
+    height: min(var(--size), calc(39vw / var(--ratio)));
+  }
+  .ledge article:has(a[href="/product/pen"]) .object {
+    height: min(var(--size), 3.7vw);
+  }
+  .ledge article {
+    --unit: min(
+      calc(var(--row) * 0.54 / var(--pair)),
+      calc(39vw / var(--pairWidth))
+    );
+  }
+  .ledgeList {
+    margin-top: 0;
+  }
+}
+@media (min-width: 851px) and (max-width: 1280px) {
+  .edgeLabel {
+    max-width: 100%;
+    gap: 4px;
+  }
+  .edgeLabel > a:first-child {
+    white-space: normal;
+  }
+}
+.ledge .edgeLabel > .btn {
+  color: var(--label);
+}
+.edgeLabel > a:first-child {
+  overflow-wrap: anywhere;
+}
+.shelf .empty {
+  min-height: 45svh;
+}
+.shelf .empty h2 {
+  font-size: clamp(34px, 5vw, 68px);
+}

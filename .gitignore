@@ -1,0 +1,7 @@
+node_modules/
+target/
+.env
+.env.*
+
+# old review screenshots, kept on this computer only
+docs/screens/

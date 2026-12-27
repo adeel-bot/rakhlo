@@ -1,0 +1,715 @@
+.ask,
+.trial,
+.day,
+.reverse,
+.sky {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  min-height: 620px;
+  height: clamp(620px, 85svh, 960px);
+}
+.ask {
+  padding: 6svh var(--gap);
+}
+.ask h2 {
+  font-size: clamp(44px, 6vw, 100px);
+  line-height: 1.12;
+}
+.choice {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  border-bottom: 3px solid;
+  line-height: 1;
+}
+.choice svg {
+  height: 0.6em;
+  width: 0.6em;
+}
+.choice select {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 20px;
+}
+.choice:focus-within {
+  outline: 3px solid;
+  outline-offset: 5px;
+}
+.ask p {
+  margin-top: 18px;
+}
+.suggestions {
+  display: flex;
+  align-items: end;
+  justify-content: flex-end;
+  gap: 6vw;
+  position: absolute;
+  bottom: 23%;
+  right: 9%;
+  width: 82%;
+}
+.suggestions a {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  min-width: 16vw;
+  isolation: isolate;
+}
+.suggestions a > span:last-child,
+.lineup a > span:last-child {
+  position: absolute;
+  top: calc(100% + 10svh);
+  background: var(--label);
+  padding: 6px 14px;
+  font-size: var(--control);
+  font-weight: 500;
+  line-height: 1.2;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+.day,
+.reverse {
+  height: clamp(580px, 51vw, 100svh);
+  min-height: 540px;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+  padding: 0 var(--gap) 9%;
+}
+.reverse > img {
+  object-fit: cover;
+  object-position: 64% 62%;
+  z-index: -1;
+}
+.day h2 {
+  font-size: clamp(88px, 13vw, 228px);
+  letter-spacing: -0.065em;
+}
+.day p,
+.reverse p {
+  font-size: var(--product);
+  margin: 14px 0 26px;
+}
+.day nav {
+  display: flex;
+  gap: clamp(12px, 2vw, 40px);
+}
+.day button {
+  min-width: 52px;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  text-decoration: none;
+}
+.day button[aria-pressed="true"] {
+  border-bottom-color: currentColor;
+}
+.closing :focus-visible {
+  outline-color: var(--label);
+}
+.sky {
+  height: auto;
+  min-height: 0;
+}
+.pan {
+  overflow-x: auto;
+  cursor: grab;
+  user-select: none;
+  overscroll-behavior-x: contain;
+}
+.pan:active {
+  cursor: grabbing;
+}
+.lineup {
+  --cm: clamp(5.4px, 0.82svh, 8px);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: end;
+  width: max-content;
+  gap: 30px;
+  height: calc(92 * var(--cm) + 150px);
+  padding: 0 17vw 145px var(--gap);
+/* The shelf top sits 68.8% down the photo, so its height follows the products. */
+  background: #c6cdd0 url(/longshelf.webp) 0 0 / auto
+    calc((92 * var(--cm) + 5px) / 0.688) no-repeat;
+}
+.lineup h2 {
+  position: absolute;
+  top: 12%;
+  left: var(--gap);
+  font-size: clamp(62px, 8vw, 140px);
+}
+.lineup a {
+  position: relative;
+  min-width: 175px;
+  display: grid;
+  justify-items: center;
+  isolation: isolate;
+}
+.lineup a > span:last-child {
+  top: calc(100% + 21px);
+  font-size: 17px;
+}
+.skyTools {
+  position: absolute;
+  right: var(--gap);
+  top: 24px;
+  z-index: 2;
+  display: flex;
+  gap: 6px;
+}
+.skyTools button {
+  padding: 10px;
+  background: var(--label);
+  color: var(--ink);
+}
+.skyTools svg {
+  stroke-width: 1.75;
+}
+.trial {
+  display: flex;
+  align-items: center;
+  padding: 4% var(--gap);
+  justify-content: space-between;
+  height: max(680px, 90svh);
+}
+.bill {
+  width: 48%;
+  max-width: 660px;
+  background: var(--label);
+  padding: clamp(20px, 3vw, 50px);
+}
+.bill h2 {
+  font-size: clamp(42px, 5vw, 86px);
+}
+.bill p {
+  margin: 18px 0;
+}
+.bill fieldset {
+  padding: 8px 0 18px;
+  border-top: 1px solid var(--counter-edge);
+}
+.bill legend {
+  font-weight: 500;
+  padding-right: 12px;
+}
+.bill label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  margin-right: 20px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.trial > .parcel {
+  position: absolute;
+  width: 43%;
+  right: 4%;
+  bottom: 23%;
+}
+.trial .inside {
+  bottom: 36%;
+  gap: 2%;
+}
+.trial .inside .object {
+  max-width: 32%;
+}
+.reverse h2 {
+  max-width: 10ch;
+}
+.reverse p {
+  max-width: 28ch;
+}
+@media (max-width: 760px) {
+  .ask {
+    height: max(690px, 90svh);
+    padding-top: 48px;
+  }
+  .ask h2 {
+    font-size: clamp(38px, 9vw, 64px);
+    line-height: 1.2;
+  }
+  .suggestions {
+    gap: 0;
+    justify-content: space-evenly;
+    right: 0;
+    width: 100%;
+  }
+  .suggestions a {
+    min-width: 30%;
+  }
+  .suggestions a > span:last-child {
+    white-space: normal;
+    font-size: 16px;
+    top: calc(100% + 8svh);
+    padding: 5px;
+    width: 100%;
+    text-align: center;
+  }
+  .day,
+  .reverse {
+    justify-content: start;
+    padding-top: 38px;
+    min-height: 0;
+  }
+  .day p,
+  .reverse p {
+    font-size: 21px;
+    margin: 10px 0;
+  }
+  .lineup {
+    --cm: 4.3px;
+    padding-inline: 24px 90px;
+    gap: 18px;
+  }
+  .lineup h2 {
+    top: 19%;
+    font-size: 58px;
+  }
+  .skyTools {
+    top: 20px;
+  }
+  .trial {
+    display: block;
+    height: 820px;
+    padding-top: 22px;
+  }
+  .trial .bill {
+    width: 100%;
+    padding: 18px;
+  }
+  .bill fieldset {
+    padding-bottom: 8px;
+  }
+  .bill label {
+    font-size: 16px;
+    gap: 4px;
+    margin-right: 8px;
+  }
+  .trial > .parcel {
+    width: 70%;
+    right: 15%;
+    bottom: 19%;
+  }
+  .trial .inside .object {
+    max-height: 90px;
+  }
+  .reverse img {
+    object-position: 72% center;
+  }
+  .reverse p {
+    max-width: 21ch;
+  }
+}
+.closing {
+  --face: #1a1512;
+  isolation: isolate;
+  position: relative;
+  overflow: clip;
+  background: var(--face);
+  color: var(--label);
+  min-height: 100svh;
+  padding-top: clamp(560px, 46vw, 85svh);
+}
+.closing[data-on="false"] {
+  --face: #080e14;
+}
+.closingPhoto {
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(620px, 53vw, 98svh);
+  z-index: -1;
+  mask-image: linear-gradient(black 88%, transparent);
+}
+.closingPhoto img {
+  object-fit: cover;
+  object-position: 65% 54%;
+}
+.lastWords {
+  position: absolute;
+  top: 6vw;
+  left: var(--gap);
+}
+.lastWords h2 {
+  font-size: clamp(50px, 6.1vw, 108px);
+}
+.lastWords button {
+  margin-top: 22px;
+  background: var(--label);
+  color: var(--ink);
+}
+.closing nav {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 24px;
+  padding: 42px var(--gap) 12px;
+}
+.closing h3 {
+  font-size: clamp(21px, 1.7vw, 34px);
+  margin-bottom: 14px;
+  letter-spacing: -0.025em;
+}
+.closing nav a {
+  display: block;
+  font-size: clamp(18px, 1.3vw, 24px);
+  line-height: 1.8;
+  color: #d3d9db;
+  font-weight: 400;
+}
+.closing nav div:first-child {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: start;
+}
+.closing nav div:first-child h3 {
+  grid-column: 1/-1;
+}
+.closing a:hover {
+  color: white;
+}
+.engraving {
+  text-align: center;
+  padding: 0 0 24px;
+  mask-image: linear-gradient(transparent, black 16%);
+}
+.engraving .brand {
+  display: block;
+  font-size: 26vw;
+  line-height: 0.88;
+  letter-spacing: -0.065em;
+  opacity: 0.78;
+}
+.engraving p {
+  margin: 0 auto;
+  font-size: 18px;
+  padding: 0 16px;
+}
+@media (max-width: 850px) {
+  .closing:not(.compact) {
+    padding-top: 580px;
+  }
+  .closing:not(.compact) .closingPhoto {
+    height: 615px;
+  }
+  .lastWords h2 {
+    font-size: 5.6vw;
+  }
+  .closing nav {
+    grid-template-columns: 1fr 1fr;
+  }
+  .closing nav div:first-child {
+    display: block;
+  }
+  .closing nav a {
+    min-height: 40px;
+  }
+}
+@media (max-width: 600px) {
+  .closing:not(.compact) {
+    padding-top: 530px;
+  }
+  .lastWords {
+    top: 32px;
+  }
+  .lastWords h2 {
+    font-size: clamp(35px, 9.8vw, 55px);
+  }
+  .lastWords button {
+    font-size: 16px;
+    padding: 8px 12px;
+    margin-top: 15px;
+  }
+  .closing:not(.compact) .closingPhoto {
+    height: 435px;
+    top: 136px;
+    mask-image: linear-gradient(transparent, black 15%, black 89%, transparent);
+  }
+  .closingPhoto img {
+    object-position: 77% center;
+  }
+  .closing nav {
+    padding-top: 20px;
+    gap: 22px 14px;
+  }
+  .closing h3 {
+    font-size: 20px;
+  }
+  .closing nav a {
+    min-height: 44px;
+  }
+  .engraving p {
+    font-size: 16px;
+    margin-top: 12px;
+  }
+}
+.parcel {
+  container-type: inline-size;
+}
+.inside {
+  bottom: 52%;
+  height: 52%;
+  align-items: end;
+}
+.inside .object {
+  height: min(var(--size), calc(28cqw / var(--ratio)));
+}
+.trial .inside {
+  bottom: 51%;
+  inset-inline: 17%;
+  gap: 1%;
+}
+.trial .inside .object {
+  max-height: none;
+  height: min(var(--size), calc(21cqw / var(--ratio)));
+}
+.ask .suggestions a[href="/product/pen"] .object {
+  height: 1.8vw;
+}
+.suggestions a > span:last-child {
+  top: calc(100% + clamp(64px, 9svh, 102px));
+}
+@media (min-width: 761px) {
+  .ask .suggestions:has(a:nth-child(3)) {
+    width: 92%;
+    right: 4%;
+    gap: 3vw;
+  }
+  .ask .suggestions:has(a:nth-child(3)) .object {
+    max-height: 26svh;
+  }
+  .suggestions a {
+    min-width: 14vw;
+  }
+  .ask p {
+    max-width: 36ch;
+  }
+}
+@media (max-width: 760px) {
+  .ask {
+    height: 620px;
+    min-height: 620px;
+  }
+  .suggestions {
+    bottom: 24%;
+    width: 94%;
+    right: 3%;
+    gap: 4%;
+  }
+  .suggestions a {
+    width: 44%;
+  }
+  .suggestions a > span:last-child {
+    top: calc(100% + 55px);
+  }
+  .suggestions:has(a:nth-child(3)) {
+    width: 98%;
+    right: 1%;
+    gap: 2%;
+  }
+  .suggestions:has(a:nth-child(3)) a {
+    width: 32%;
+  }
+  .suggestions:has(a:nth-child(3)) a > span:last-child {
+    overflow-wrap: anywhere;
+  }
+  .day {
+    height: 555px;
+  }
+  .day > .hourWords,
+  .day nav {
+    position: relative;
+    z-index: 1;
+  }
+  .day nav {
+    gap: 16px;
+  }
+  .day button {
+    min-height: 44px;
+  }
+  .trial {
+    height: 850px;
+  }
+  .trial > .parcel {
+    width: min(80%, 360px);
+    right: 50%;
+    transform: translateX(50%);
+    bottom: 16%;
+  }
+  .bill h3 {
+    font-size: 23px;
+  }
+  .bill legend {
+    font-size: 18px;
+  }
+  .reverse {
+    height: 530px;
+  }
+  .closing nav div:first-child {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+}
+.engraving .brand:hover {
+  opacity: 0.9;
+}
+.engraving .brand {
+  background: url(/night.webp) 50% 98%/100% 1200% no-repeat;
+  background-clip: text;
+  color: transparent;
+  filter: brightness(2.9);
+  text-shadow:
+    0 -2px 2px #0003,
+    0 2px 1px #fff3;
+}
+.closing[data-on="false"] .engraving {
+  background: none;
+}
+.closing[data-on="false"] .brand {
+  background-image: url(/off.webp);
+}
+.compact {
+  padding: 0;
+  min-height: 0;
+  background: var(--face);
+}
+.compact .closingPhoto {
+  display: block;
+  height: 100%;
+  mask-image: linear-gradient(to right, transparent 43%, black 70%);
+}
+.compact .closingPhoto img {
+  object-position: 70% 50%;
+  object-fit: cover;
+}
+.compact .lastWords {
+  display: block;
+  left: auto;
+  right: 4%;
+  top: 10px;
+}
+.compact .lastWords h2 {
+  display: none;
+}
+.compact .lastWords button {
+  margin: 0;
+  padding: 8px 14px;
+}
+.compact nav {
+  width: 60%;
+  grid-template-columns: 1fr 1fr;
+  padding-block: 36px;
+  column-gap: 28px;
+}
+.compact .engraving {
+  width: 56%;
+  mask-image: none;
+}
+.compact .engraving .brand {
+  font-size: 12vw;
+}
+.compact .engraving p {
+  margin-top: 12px;
+}
+@media (max-width: 850px) {
+  .compact {
+    padding-top: 300px;
+  }
+  .compact .closingPhoto {
+    height: 340px;
+    mask-image: linear-gradient(black 85%, transparent);
+  }
+  .compact nav,
+  .compact .engraving {
+    width: 100%;
+  }
+  .compact .engraving .brand {
+    font-size: 23vw;
+  }
+  .compact .lastWords {
+    right: auto;
+    left: 5%;
+    top: 20px;
+  }
+  .compact .lastWords button {
+    font-size: 16px;
+  }
+}
+@media (max-width: 540px) {
+  .compact .closingPhoto img {
+    object-position: 85% center;
+  }
+  .compact .lastWords button {
+    width: 116px;
+    line-height: 1.1;
+  }
+}
+@media (min-width: 761px) and (max-height: 750px) {
+  .pitch {
+    top: 38%;
+  }
+  .pitch h1 {
+    font-size: min(var(--statement), 14svh);
+  }
+  .pitch p {
+    margin-top: 16px;
+  }
+  .shelf > .between:first-child {
+    padding-top: 8px;
+  }
+  .shelf h1 {
+    font-size: min(var(--statement), 10svh);
+  }
+  .shelf > .between,
+  .shelf > small {
+    padding-block: 6px;
+  }
+}
+@media (max-width: 760px) {
+  .lineup {
+    padding-right: 125px;
+  }
+}
+.suggestions a:has(.object) {
+  max-width: 42%;
+}
+.collection {
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: safe center;
+  align-items: flex-end;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-height: none;
+  gap: 24px;
+  padding: 16px 32px 6px;
+}
+.collection > div {
+  flex: none;
+  isolation: isolate;
+}
+.collection .object {
+  height: min(var(--size), 44svh, calc(40vw / var(--ratio)));
+}
+@media (max-width: 760px) {
+  .collection .object {
+    height: min(var(--size), 166px, calc(72vw / var(--ratio)));
+  }
+}
+@media (max-width: 400px) {
+  .bill label {
+    margin-right: 5px;
+  }
+  .bill {
+    line-height: 1.3;
+  }
+}
+@media (min-width: 761px) {
+}
