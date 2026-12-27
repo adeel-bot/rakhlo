@@ -1,6 +1,6 @@
 "use client";
 import { totalPrice } from "./totals";
-import { emptyBag, readBag, watchBag, writeBag } from "./bag";
+import { addUnkept, emptyBag, readBag, watchBag, writeBag } from "./bag";
 import { createContext, useContext, useId, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -13,6 +13,7 @@ const BagContext = createContext<{
   products: Product[];
   bag: Bag;
   change: (item: Product, n: number) => void;
+  keepAll: (items: Product[]) => void;
   clear: () => void;
 } | null>(null);
 export function Store({
@@ -30,9 +31,15 @@ export function Store({
       n ? item.name + " on your counter × " + n : item.name + " put back",
     );
   }
+  function keepAll(items: Product[]) {
+    const { next, added } = addUnkept(readBag(), items);
+    if (!added) return;
+    writeBag(next);
+    toast.success(`${added} ${added === 1 ? "thing" : "things"} on your counter`);
+  }
   return (
     <BagContext.Provider
-      value={{ products: catalogue, bag, change, clear: () => writeBag({}) }}
+      value={{ products: catalogue, bag, change, keepAll, clear: () => writeBag({}) }}
     >
       {children}
     </BagContext.Provider>
@@ -40,12 +47,13 @@ export function Store({
 }
 export const useProducts = () => useContext(BagContext)!.products;
 export function useBag() {
-  const { products, bag, change, clear } = useContext(BagContext)!;
+  const { products, bag, change, keepAll, clear } = useContext(BagContext)!;
   const items = products.filter((p) => bag[p.id] > 0);
   return {
     bag,
     items,
     change,
+    keepAll,
     clear,
     count: Object.values(bag).reduce((sum, n) => sum + n, 0),
     total: totalPrice(items, bag),

@@ -1,7 +1,6 @@
 .ask,
 .trial,
 .day,
-.reverse,
 .sky {
   position: relative;
   isolation: isolate;
@@ -71,8 +70,7 @@
   border-radius: 2px;
   white-space: nowrap;
 }
-.day,
-.reverse {
+.day {
   height: clamp(580px, 51vw, 100svh);
   min-height: 540px;
   display: flex;
@@ -81,17 +79,11 @@
   justify-content: center;
   padding: 0 var(--gap) 9%;
 }
-.reverse > img {
-  object-fit: cover;
-  object-position: 64% 62%;
-  z-index: -1;
-}
 .day h2 {
   font-size: clamp(88px, 13vw, 228px);
   letter-spacing: -0.065em;
 }
-.day p,
-.reverse p {
+.day p {
   font-size: var(--product);
   margin: 14px 0 26px;
 }
@@ -220,12 +212,6 @@
 .trial .inside .object {
   max-width: 32%;
 }
-.reverse h2 {
-  max-width: 10ch;
-}
-.reverse p {
-  max-width: 28ch;
-}
 @media (max-width: 760px) {
   .ask {
     height: max(690px, 90svh);
@@ -252,14 +238,12 @@
     width: 100%;
     text-align: center;
   }
-  .day,
-  .reverse {
+  .day {
     justify-content: start;
     padding-top: 38px;
     min-height: 0;
   }
-  .day p,
-  .reverse p {
+  .day p {
     font-size: 21px;
     margin: 10px 0;
   }
@@ -299,12 +283,6 @@
   }
   .trial .inside .object {
     max-height: 90px;
-  }
-  .reverse img {
-    object-position: 72% center;
-  }
-  .reverse p {
-    max-width: 21ch;
   }
 }
 .closing {
@@ -544,9 +522,6 @@
   }
   .bill legend {
     font-size: 18px;
-  }
-  .reverse {
-    height: 530px;
   }
   .closing nav div:first-child {
     display: grid;

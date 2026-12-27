@@ -1,0 +1,138 @@
+.oak {
+  max-width: 1725px;
+  margin: auto;
+  padding-bottom: 64px;
+}
+.oak h2, .reverse h2 {
+  font-size: clamp(40px, 5.4vw, 92px);
+  font-weight: 600;
+  letter-spacing: -.035em;
+  line-height: 1;
+}
+.oak-heading, .oak-heading nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px clamp(16px, 1.7vw, 26px);
+}
+.oak-heading {
+  justify-content: space-between;
+  padding: clamp(48px, 6vw, 96px) var(--gap) clamp(24px, 2.6vw, 42px);
+}
+.oak-heading nav { row-gap: 0; }
+.oak-heading a { display: flex; align-items: center; min-height: 44px; }
+.oak-heading a:last-child:not(:hover) { color: var(--string); }
+
+.oak-wall { display: grid; grid-template-columns: 1fr 1fr; overflow-x: clip; }
+.oak-half {
+  container-type: inline-size;
+  aspect-ratio: 3/4;
+  display: grid;
+  grid-template: 47.6% 47.8% / repeat(2, 50%);
+  background: url(/home/wall.webp) left / 200% 100% no-repeat;
+}
+.oak-half:last-child { background-position: right; }
+.oak-bay {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  left: 1.5%;
+}
+.oak-half:last-child .oak-bay { left: .3%; }
+.oak-photo {
+  position: relative;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  width: 94%;
+  height: min(48cqw, 100% - 72px);
+  isolation: isolate;
+  overflow: clip;
+}
+.oak-photo img:not(.tag) { filter: brightness(.95) sepia(.05); }
+.oak-photo .object:before { filter: brightness(0) blur(8px); opacity: .34; }
+.oak-photo .object:after { filter: brightness(0) blur(3px); opacity: .75; }
+.oak-label {
+  position: absolute;
+  z-index: 1;
+  top: max(100%, 107% - 26px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 14px;
+  width: max-content;
+  max-width: 94%;
+  background: var(--label);
+  padding: 6px 11px;
+  border-radius: var(--radius);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.oak-label span { color: var(--ink-soft); }
+.oak-label :is(button, .btn) {
+  grid-area: 1 / 2 / 3;
+  font-size: 16px;
+  min-height: 44px;
+  padding: 6px 12px;
+}
+@media (max-width: 1100px) {
+  .oak-half { aspect-ratio: 3 / 5.15; }
+  .oak-label {
+    top: 103%;
+    width: calc(100% - 26px);
+    padding: 4px 7px;
+    gap: 3px 5px;
+  }
+  .oak-bay:nth-child(n + 3) .oak-label { top: 104.6%; }
+  .oak-label a:first-child { grid-column: 1 / -1; }
+  .oak-label :is(button, .btn) { grid-row: 2; padding-inline: 7px; }
+  /* Leave room for a two-line ticket and the wood above the next product. */
+  .oak-photo {
+    height: min(50cqw, 100% - 130px);
+    overflow-clip-margin: 7px;
+  }
+}
+@media (max-width: 760px) {
+  .oak-heading nav {
+    display: grid;
+    grid-template-columns: repeat(4, max-content);
+    gap: 2px 16px;
+  }
+  .oak-heading nav a:last-child { grid-column: 3 / -1; justify-self: start; }
+  .oak-wall { grid-template-columns: 1fr; row-gap: 104px; }
+  .oak { padding-bottom: 110px; }
+}
+
+/* The counter starts three fifths of the way down the photograph. */
+.reverse {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: 3fr 2fr;
+  min-height: 56.25vw;
+}
+.seller-photo { position: absolute; inset: 0; z-index: -1; }
+.seller-photo img { object-fit: cover; }
+.seller-copy {
+  align-self: end;
+  margin: 32px var(--gap) 4.5vw;
+  max-width: 41%;
+}
+.reverse h2 { max-width: 9ch; }
+.reverse p {
+  max-width: 32ch;
+  font-size: clamp(18px, 1.4vw, 21px);
+  font-weight: 500;
+  line-height: 1.35;
+  margin: 18px 0 26px;
+  text-wrap: pretty;
+}
+@media (max-width: 760px) {
+  .reverse { display: block; }
+  .seller-copy { max-width: none; margin: 48px var(--gap) 32px; }
+  .seller-photo { position: relative; aspect-ratio: 1.12; }
+  .seller-photo img { object-position: right; }
+}

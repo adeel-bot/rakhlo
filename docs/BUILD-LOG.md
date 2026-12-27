@@ -247,3 +247,13 @@ All ten business rules are confirmed by Adeel.
 - Loader fix: the 404 page and the small loader both used a keyframe called `tighten`, which squashed the R. The 404 one is now `lost-tighten`.
 - Adeel approved the push of everything since d1015cc on 2026-12-27.
 - Name plate on My account: Adeel could not tell the title and the name apart. The name and Sign out now sit on a slim paper plate, as tall as a drawer and on one line, hung on red rope from a brass knob. Paper, rope and eyelets are cut from `tag.webp`, the knob is a new Astra photo (job G). Sign out lifts the plate, and only after the server says yes it slips off the knob and falls, then home opens. If it fails the plate stays and the error toast shows. Tested with a faked server reply, not with a real account.
+
+## 27 December 2026: new shop section and seller section (samples)
+
+- Commit 0c3401c is pushed and live. Pages answered correctly. Search on the live site is slow, about 2.2 seconds.
+- Adeel rejected the size section ("From 4 cm to 82 cm") because shoppers do not care about sizes. He also wants the "Now stand on this side" section improved. Rule from him: keep the store familiar.
+- Samples are in `docs/ideas/shop-section.html`: A oak wall, B one big and four small, C by category, D shop the set, Seller 1 and Seller 2. My pick is A with Seller 1. He chose A and Seller 1 for the home page, D as an extra home section after the oak wall, and B on the product page as "You may also like". Jobs H (A, Seller 1) and I (D, B) are with Astra.
+- Photo masters are in `~/.cache/rakhlo-jobs/H1`, `H2` and `H3`.
+- Built, approved by Adeel and pushed: `oak-wall` (home), `desk-set` (home, after the oak wall), the new seller section in `story.tsx` and `also-like` (every product page). `keepAll` in `shared.tsx` adds a whole set in one go. Photo masters are in `docs/masters/home/`.
+- Codex now runs on `gpt-6.2-sol` at medium effort for pictures and code. Astra and Sol share one limit, it ran out and comes back at 02:38 on 28 December. Claude finished the review, the join and the checks.
+- Not used any more, waiting for Adeel's yes to delete: `components/skyline.tsx`, `public/longshelf.webp`, `public/reverse.webp`, `public/r3/reverse.webp` and the `.sky`, `.pan`, `.lineup` and `.skyTools` rules in `story.css`, `rooms.css` and `ledge.css`.

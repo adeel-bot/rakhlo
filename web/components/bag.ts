@@ -1,5 +1,18 @@
 /** What is on the counter. Kept in the browser, so it survives a refresh and signing in. */
 type Bag = Record<string, number>;
+type Keepable = { id: string; stock: number };
+
+export function addUnkept(bag: Bag, items: readonly Keepable[]) {
+  const next = { ...bag };
+  let added = 0;
+  for (const { id, stock } of items) {
+    if (!next[id] && Math.min(5, stock) >= 1) {
+      next[id] = 1;
+      added++;
+    }
+  }
+  return { next, added };
+}
 const key = "rakhlo-counter";
 const none: Bag = {};
 const listeners = new Set<() => void>();

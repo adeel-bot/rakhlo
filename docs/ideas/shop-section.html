@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Rakhlo: ideas for the shop section</title>
+<style>
+@font-face{font-family:F;src:url(../../web/app/fonts/familjen-grotesk-latin-wght-normal.woff2);font-weight:400 700}
+:root{--wall:#d3d9db;--label:#eef1f1;--ink:#14191c;--soft:#3f4a4f;--string:#c93a22;--gap:clamp(18px,5vw,90px)}
+*{box-sizing:border-box;margin:0}body{font:500 17px/1.35 F;background:var(--wall);color:var(--ink);font-variant-numeric:tabular-nums}
+a{color:inherit;text-decoration:none}h2{font-size:clamp(44px,5.4vw,92px);line-height:1;letter-spacing:-.035em;font-weight:600}
+.btn,button{font:600 16px F;background:var(--ink);color:#fff;border:0;border-radius:2px;padding:12px 18px;cursor:pointer;display:inline-block}
+.note{background:#fff;padding:14px var(--gap);font-size:16px;color:var(--soft)}.note b{color:var(--ink)}
+section{position:relative;overflow:clip}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;padding:clamp(48px,6vw,96px) var(--gap) clamp(24px,2.6vw,42px)}
+.head nav{display:flex;gap:26px;flex-wrap:wrap;font-size:18px}.head nav a:last-child{color:var(--string)}
+.o{position:relative;display:block;isolation:isolate}.o img{display:block;width:100%}
+.o:before{content:"";position:absolute;z-index:-1;left:2%;right:-6%;bottom:-2.5%;height:9%;background:radial-gradient(closest-side,rgb(10 14 16/.62),transparent);filter:blur(4px)}
+.o:after{content:"";position:absolute;z-index:-1;inset:0;background:var(--i) center/100% 100%;transform-origin:50% 100%;transform:matrix(1,0,-.5,.13,0,0);filter:brightness(0) blur(9px);opacity:.3}
+/* A oak wall */
+.oak{position:relative;margin:0 auto;aspect-ratio:3/2;max-height:none;background:url(shop/wall.webp) center/100% 100%}
+.bay{position:absolute;display:grid;justify-items:center;align-items:end}
+.oak .tag{position:absolute;background:var(--label);padding:7px 11px;transform:translate(-50%,-30%);display:flex;gap:14px;align-items:center;white-space:nowrap;font-size:16px;line-height:1.2;box-shadow:0 2px 4px rgb(30 18 8/.4)}
+.oak .tag small{font-size:16px;display:block;color:var(--soft)}.oak .tag button{padding:9px 12px;font-size:15px}
+#A{padding-bottom:58px}.oak .o img{filter:brightness(.95) sepia(.05)}
+/* B feature grid */
+.grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:clamp(12px,1.4vw,24px);padding:0 var(--gap) clamp(48px,6vw,96px)}
+.t{display:flex;flex-direction:column}.t .p{flex:1;display:grid;place-items:end center;background:#c3cacd url(../../web/public/counter.webp) var(--x,40%) 38%/auto 178%;padding:8% 8% 11%;min-height:21vw;position:relative}
+.t.big{grid-row:span 2}.t .c{display:flex;justify-content:space-between;align-items:center;padding:12px 0 6px;line-height:1.25}
+.t.big .c{font-size:23px}.t .c small{display:block;font-size:.94em;color:var(--soft)}
+/* C categories */
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:0;background:url(../../web/public/ledge.webp) center/cover;height:min(48vw,720px);padding:0 calc(var(--gap) - 1vw)}
+.cats a{display:grid;grid-template-rows:68.2% auto;justify-items:center;text-align:center}
+.cats .o{align-self:end}.cats b{font-size:clamp(24px,2.2vw,36px);letter-spacing:-.02em;font-weight:600;display:block;margin-top:clamp(52px,7vw,106px)}
+.cats small{font-size:17px;color:var(--soft)}
+#C .head{position:absolute;z-index:1}
+#C .cats{height:min(53vw,780px)}
+/* D set */
+.set{display:grid;grid-template-columns:1.55fr 1fr;background:var(--label)}.set .ph{position:relative}.set .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.dot{position:absolute;width:34px;height:34px;margin:-17px;border-radius:50%;background:var(--label);box-shadow:0 2px 8px rgb(0 0 0/.4);display:grid;place-items:center}.dot:after{content:"";width:12px;height:12px;border-radius:50%;background:var(--string)}
+.set .ls{padding:clamp(28px,4vw,72px);display:flex;flex-direction:column;justify-content:center}.set h2{font-size:clamp(40px,4.4vw,74px);margin-bottom:26px}
+.set li{list-style:none;display:grid;grid-template-columns:58px 1fr auto;gap:16px;align-items:center;padding:11px 0;border-top:1px solid #c3cbce;font-size:18px}.set ul{padding:0;border-bottom:1px solid #c3cbce}
+.set li img{width:58px;height:50px;object-fit:contain}.set .sum{display:flex;justify-content:space-between;align-items:center;margin-top:22px;font-size:24px}
+/* sellers */
+.sell{min-height:min(56vw,860px);display:flex;flex-direction:column;justify-content:start;align-items:start;padding:clamp(60px,8.5vw,140px) var(--gap);background:url(shop/seller.webp) center/cover}
+.sell h2{max-width:9ch}.sell p{font-size:21px;margin:18px 0 26px;max-width:32ch}
+.steps{display:grid;grid-template-columns:1.25fr 1fr;background:var(--label)}.steps .im{background:url(shop/seller.webp) 86% 50%/cover;min-height:min(50vw,740px)}
+.steps .tx{padding:clamp(28px,5vw,84px);display:flex;flex-direction:column;justify-content:center;align-items:start}
+.steps ol{padding:0;list-style:none;margin:28px 0 32px;width:100%}.steps li{padding:15px 0;border-top:1px solid #c3cbce;font-size:20px}.steps li span{display:block;color:var(--soft);font-size:17px}
+@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}.t.big{grid-column:span 2}.t .p{min-height:46vw}.set,.steps{grid-template-columns:1fr}
+.cats{grid-template-columns:repeat(3,1fr);height:auto;background:none}.cats a{height:58vw;background:url(../../web/public/ledge.webp) center/auto 100%}.cats b{margin-top:14vw;font-size:22px}
+.t .c{flex-wrap:wrap;gap:8px}.sell{background-position:75% 50%}}
+</style><body><script>
+const P={lamp:["Cobalt dome lamp",18500,776,1152],vase:["Celadon vase",6000,775,1318],mug:["Speckled mug",1650,853,790],kettle:["Steel kettle",8900,990,1072],board:["Olive wood board",4200,689,1472],pack:["Canvas backpack",7800,921,1228],trainers:["White trainers",10500,1580,714],watch:["Steel watch",19500,516,1062],phones:["Over-ear headphones",15900,890,975],radio:["Table radio",13200,1082,882],desk:["Desk lamp",14900,856,1217],book:["Cloth notebook",1750,786,1100],pen:["Brass pen",3200,1975,189],keys:["Green keyboard",17900,1568,598]};
+const U="../../web/public/",rs=n=>"Rs "+n.toLocaleString("en-US");
+const o=(id,w)=>`<span class="o" style="width:${w};--i:url(${U}${id}.webp)"><img src="${U}${id}.webp" alt="${P[id][0]}"></span>`;
+const nav='<nav><a>Home</a><a>Kitchen</a><a>Carry</a><a>Wear</a><a>Listen</a><a>Work</a><a>See all 24</a></nav>';
+const lab=id=>`<span>${P[id][0]}<small>${rs(P[id][1])}</small></span><button>Keep it</button>`;
+const W=(s)=>document.write(s);
+W(`<div class="note"><b>A. The oak wall.</b> A normal product grid, but the grid is a real shelf.</div><section id="A"><div class="head"><h2>From our shelves.</h2>${nav}</div><div class="oak" id="oak"></div></section>`);
+W(`<div class="note"><b>B. One big, four small.</b> The layout every good store uses.</div><section id="B"><div class="head"><h2>Good places to start.</h2>${nav}</div><div class="grid">`+[["lamp","56%",1],["kettle","62%"],["trainers","84%"],["phones","56%"],["vase","42%"]].map(([i,w,b])=>`<div class="t ${b?"big":""}"><a class="p">${o(i,w)}</a><div class="c">${lab(i)}</div></div>`).join("")+`</div></section>`);
+W(`<div class="note"><b>C. Shop by category.</b> Six doors into the store, one tap each.</div><section id="C"><div class="head"><h2>What are you looking for?</h2></div><div class="cats">`+[["Home","lamp","66%"],["Kitchen","kettle","64%"],["Carry","pack","70%"],["Wear","trainers","84%"],["Listen","radio","78%"],["Work","desk","64%"]].map(([g,i,w])=>`<a>${o(i,w)}<span><b>${g}</b><small>4 products</small></span></a>`).join("")+`</div></section>`);
+W(`<div class="note"><b>D. Shop the set.</b> One photo, everything in it can be bought.</div><section id="D" class="set"><div class="ph"><img src="shop/set.webp" alt=""><span id="dots"></span></div><div class="ls"><h2>The evening desk.</h2><ul>`+["desk","keys","book","pen","mug"].map(i=>`<li><img src="${U}${i}.webp" alt="">${P[i][0]}<span>${rs(P[i][1])}</span></li>`).join("")+`</ul><div class="sum"><b>${rs(["desk","keys","book","pen","mug"].reduce((s,i)=>s+P[i][1],0))}</b><button>Keep all five</button></div></div></section>`);
+W(`<div class="note"><b>Seller 1. A person at the counter.</b></div><section id="S1" class="sell"><h2>Sell what you make.</h2><p>Put your products on our shelves. We take the orders and bring them to the door.</p><a class="btn">Apply to sell</a></section>`);
+W(`<div class="note"><b>Seller 2. Three plain steps.</b></div><section id="S2" class="steps"><div class="im"></div><div class="tx"><h2>Open your shop here.</h2><ol><li>Apply<span>Tell us your shop name and what you sell.</span></li><li>Get approved<span>We check every shop before it opens.</span></li><li>Start selling<span>Add your products. We deliver the orders.</span></li></ol><a class="btn">Apply to sell</a></div></section>`);
+</script><script src="shop/data.js"></script><script>
+const S=[["lamp",.52],["kettle",.62],["pack",.62],["vase",.44],["radio",.74],["trainers",.82],["phones",.55],["board",.36]];
+if(window.BAYS)oak.innerHTML=BAYS.map((b,i)=>{const [id,w]=S[i],k=b.front-(b.front-b.back)*.45;return `<a class="bay" style="left:${b.left*100}%;width:${(b.right-b.left)*100}%;top:${b.top*100}%;height:${(k-b.top)*100}%">${o(id,w*100+"%")}</a><div class="tag" style="left:${(b.left+b.right)*50}%;top:${b.front*100}%">${lab(id)}</div>`}).join("");
+if(window.SPOTS){SPOTS.book=[.84,.85];SPOTS.pen=[.715,.765]}if(window.SPOTS)dots.innerHTML=Object.values(SPOTS).map(([x,y])=>`<i class="dot" style="left:${x*100}%;top:${y*100}%"></i>`).join("");
+</script></body></html>
