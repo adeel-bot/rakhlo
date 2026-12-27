@@ -13,7 +13,7 @@ All on one branch, `ayesha/last-return-day`. Five is the minimum, more small one
 | 4 | Java: show the last return day | the change in `DeliveredItem.java` and the tests | `Show the last return day` |
 | 5 | Returns behaviour, State pattern and your check | the state machine, the activity diagram with swimlanes, the class diagram with the reason, and your check of Umar's part | `Add the return models and the State pattern` |
 
-Push after every commit, so your work is safe and the others can see it. Open the pull request after the first one and keep adding to it. For the check in commit 5, wait until that person's work is on `main`, then run `git pull origin main` on your branch.
+Push after every commit, so your work is safe and the others can see it. Open the pull request after the first one and keep adding to it. For the check in commit 5, read Umar's work in the open pull request on GitHub, under **Files changed**. You do not have to wait until it is merged.
 
 ## Your report parts
 - [ ] **Section 4, Business rules:** write out our ten agreed rules in full sentences, numbered BR-01 to BR-10, with a short reason for each.

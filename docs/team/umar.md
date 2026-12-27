@@ -13,7 +13,7 @@ All on one branch, `umar/packing-list`. Five is the minimum, more small ones are
 | 4 | Java: test a return over HTTP | `RequestReturnIntegrationTest.java` | `Test a return over HTTP` |
 | 5 | Order behaviour, Observer pattern and your check | the state machine, the activity diagram with swimlanes, the class diagram with the reason, and your check of Adeel's part | `Add the order models and the Observer pattern` |
 
-Push after every commit, so your work is safe and the others can see it. Open the pull request after the first one and keep adding to it. For the check in commit 5, wait until that person's work is on `main`, then run `git pull origin main` on your branch.
+Push after every commit, so your work is safe and the others can see it. Open the pull request after the first one and keep adding to it. For the check in commit 5, read Adeel's work in the open pull request on GitHub, under **Files changed**. You do not have to wait until it is merged.
 
 ## Your report parts
 - [ ] **FR-15 to FR-20:** packing, taking a parcel, tracking, opening it at the door, failed attempts and cancelling. Give each one a MoSCoW priority.

@@ -13,7 +13,7 @@ All on one branch, `kaynat/delivery-slot`. Five is the minimum, more small ones 
 | 4 | Java: check the delivery slot | `DeliverySlot.java`, the change in `PlaceOrder.java` and the tests | `Check the delivery slot` |
 | 5 | Strategy pattern and your check | the class diagram with the reason, and your check of Ayesha's part | `Add the Strategy pattern and check returns` |
 
-Push after every commit, so your work is safe and the others can see it. Open the pull request after the first one and keep adding to it. For the check in commit 5, wait until that person's work is on `main`, then run `git pull origin main` on your branch.
+Push after every commit, so your work is safe and the others can see it. Open the pull request after the first one and keep adding to it. For the check in commit 5, read Ayesha's work in the open pull request on GitHub, under **Files changed**. You do not have to wait until it is merged.
 
 ## Your report parts
 - [ ] **Section 1, Problem:** one or two paragraphs. Our angle: people in Pakistan pay for a parcel before they can see what is inside. In Rakhlo they open it first and pay only for what they keep.

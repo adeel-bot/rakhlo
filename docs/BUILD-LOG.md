@@ -208,3 +208,6 @@ All ten business rules are confirmed by Adeel.
 - The website now waits up to 25 seconds for the Java service, because it may be asleep. Sending an order twice is safe, the request key makes it one order.
 - A database connection that Neon closes while resting no longer stops the site.
 - Tested in a container with 1 CPU and 2 GB, the limits of the free plan: ready in 1.7 seconds, 76 MB of memory, and an order, a return and a cancelled order went through the website on a temporary database.
+- Live since 27 December 2026 at https://rakhlo-store.vercel.app.
+- `global-error.tsx` must import the same style files in the same order as `layout.tsx`. A shorter list changed the style order in the built site only, and the shelf heading touched the logo. 17 pages compared between development and the build on desktop and phone afterwards: identical.
+- Vercel Web Analytics counts visits on the live site (`<Analytics />` in `layout.tsx`).

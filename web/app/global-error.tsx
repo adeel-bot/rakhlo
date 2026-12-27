@@ -1,5 +1,9 @@
 "use client";
+// The same files in the same order as layout.tsx. A shorter list here changes the order in the built site.
 import "./globals.css";
+import "./ledge.css";
+import "./story.css";
+import "./motion.css";
 import "./rooms.css";
 /** Shown when even the shelves can't load, for example while the database is away. */
 export default function GlobalError() {

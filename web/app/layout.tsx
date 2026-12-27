@@ -1,5 +1,6 @@
 import { Store } from "../components/shared";
 import localFont from "next/font/local";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import "./ledge.css";
 import "./story.css";
@@ -30,6 +31,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
       >
         <SmoothScroll />
         <Store catalogue={await loadCatalogue()}>{children}</Store>
+        <Analytics />
       </body>
     </html>
   );

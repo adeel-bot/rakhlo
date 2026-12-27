@@ -66,7 +66,9 @@ You can start your Java task early if you are waiting for someone.
 1. Make your own branch, for example `git switch -c kaynat/delivery-slot`.
 2. Your file splits your work into **5 commits**. Do them in that order, each with a clear message, such as "Check the delivery slot".
 3. Push with `git push -u origin kaynat/delivery-slot` and open a pull request on GitHub.
-4. The person who checks you (section 9 above) reads it. Adeel merges it.
+4. Keep pushing to the same branch. New commits appear in the same pull request, so you need only one.
+5. The person who checks you (section 9 above) reads it there. When all 5 commits are in, write "Ready" as a comment and Adeel merges it with "Create a merge commit", which keeps your commits in your name.
+6. A red Vercel check on your pull request is normal. Only Adeel's commits go online.
 
 Put report text in `docs/report/`, for example `docs/report/06-place-order.md`. Put diagrams in `docs/report/diagrams/`, both the picture and the file you can edit. draw.io is free and works well, and PlantUML is good if a coding agent helps you.
 
