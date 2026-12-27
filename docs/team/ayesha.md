@@ -19,7 +19,7 @@ Push after every commit, so your work is safe and the others can see it. Open th
 - [ ] **Section 4, Business rules:** write out our ten agreed rules in full sentences, numbered BR-01 to BR-10, with a short reason for each.
 - [ ] **FR-09 to FR-14:** asking for a return, the seller's decision, pickup, inspection, refund, and seeing the status. Give each one a MoSCoW priority.
 - [ ] **NFR-03 and NFR-04:** security and privacy. For example, a customer can never see or return another customer's item.
-- [ ] **Section 6:** fully dressed use case **Request Return**, with the main path and at least 3 alternatives: too late, already asked, the item was not kept.
+- [ ] **Section 6:** fully dressed use case **UC-02 Request Return**, with the main path and at least 3 alternatives: too late, already asked, the item was not kept.
 - [ ] **Section 8:** a system sequence diagram and a detailed sequence diagram of Request Return. Yours is the one with the **alt**: allowed or refused.
 - [ ] **Section 11:** the **state machine** of a return (Requested, Approved, Picked Up, Inspected, Refunded, Rejected). The exact moves are in `returnMoves` in `web/server/rules.ts`. Also an **activity diagram with swimlanes** for Customer, Seller, Delivery Agent, Warehouse Staff and Administrator.
 - [ ] **Section 12, State:** a class diagram of `OrderState` and `DeliveredItem`, and why we chose it.

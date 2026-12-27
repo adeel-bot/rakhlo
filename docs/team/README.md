@@ -31,7 +31,7 @@ Every minimum from the PDF, the 24 requirement titles, the file names and the pe
 
 ## Adeel's list
 - [ ] FR-21 to FR-24 and two NFRs: seller approval, products, users and roles
-- [ ] Fully dressed use case: Approve Seller
+- [ ] Fully dressed use case: UC-04 Approve Seller
 - [ ] Prototype with feedback from a classmate **outside our group**
 - [ ] Domain model, architecture note, package diagram, design class diagram
 - [ ] Traceability matrix, final PDF and slides

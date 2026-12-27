@@ -46,6 +46,33 @@ The titles are fixed, so our diagrams and the traceability matrix fit together. 
 
 NFR-01 speed and NFR-02 ease of use (Kaynat), NFR-03 security and NFR-04 privacy (Ayesha), NFR-05 reliability and NFR-06 use on a phone (Umar), NFR-07 changeability and NFR-08 testability (Adeel).
 
+## Use case numbers
+The PDF asks for numbers on requirements only. We number the use cases too, so the diagram, the texts and the traceability matrix point to the same thing. Always write number and name, such as "UC-01 Place Order".
+
+| No. | Use case | Main actor | Requirements | Detail |
+|---|---|---|---|---|
+| UC-01 | Place Order | Customer | FR-04 to FR-08 | Fully dressed, Java, Kaynat |
+| UC-02 | Request Return | Customer | FR-09, FR-14 | Fully dressed, Java, Ayesha |
+| UC-03 | Deliver Order | Delivery Agent | FR-16, FR-18 | Fully dressed, Umar |
+| UC-04 | Approve Seller | Administrator | FR-22 | Fully dressed, Adeel |
+| UC-05 | Browse Products | Customer | FR-01 to FR-03 | Diagram only |
+| UC-06 | Pay | Customer | FR-07 | Diagram only, included by UC-01 |
+| UC-07 | Track Order | Customer | FR-17 | Diagram only |
+| UC-08 | Cancel Order | Customer | FR-20 | Diagram only |
+| UC-09 | Pack Order | Warehouse Staff | FR-15 | Diagram only |
+| UC-10 | Check Items | Customer | FR-18 | Diagram only, included by UC-03 |
+| UC-11 | Record Failed Attempt | Delivery Agent | FR-19 | Diagram only, extends UC-03 |
+| UC-12 | Approve Return | Seller | FR-10 | Diagram only |
+| UC-13 | Pick Up Return | Delivery Agent | FR-11 | Diagram only |
+| UC-14 | Inspect Return | Warehouse Staff | FR-12 | Diagram only |
+| UC-15 | Issue Refund | Administrator | FR-13 | Diagram only |
+| UC-16 | Apply to Sell | Seller | FR-22 | Diagram only |
+| UC-17 | Edit Product | Seller | FR-23 | Diagram only |
+| UC-18 | Count Stock | Warehouse Staff | FR-23 | Diagram only |
+| UC-19 | Change Role | Administrator | FR-24 | Diagram only |
+| UC-20 | See Sales | Administrator | FR-24 | Diagram only |
+| UC-21 | Sign In | Everyone | FR-21 | Diagram only, included by everything except UC-05 |
+
 ## Peer review checklist (section 9)
 Copy this into `09-check-<your name>.md` and answer every line with yes or no and a short note:
 1. Does every diagram have a title?

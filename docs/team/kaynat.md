@@ -21,7 +21,7 @@ Push after every commit, so your work is safe and the others can see it. Open th
 - [ ] **Section 3, Scope:** the 5 modules, and what is out of scope. Real card payments are out of scope, because we only have a test card.
 - [ ] **FR-01 to FR-08:** catalog, search, "My counter" (the cart), checkout and payment. Give each one a MoSCoW priority.
 - [ ] **NFR-01 and NFR-02:** speed, and how easy the shop is to use. Write numbers that can be tested, not "fast".
-- [ ] **Section 6:** fully dressed use case **Place Order**, with the main path and at least 3 alternatives: an item is short, cash above Rs 50,000, more than 5 of one product.
+- [ ] **Section 6:** fully dressed use case **UC-01 Place Order**, with the main path and at least 3 alternatives: an item is short, cash above Rs 50,000, more than 5 of one product.
 - [ ] **Section 8:** a system sequence diagram and a detailed sequence diagram of Place Order. Yours is the one with the **loop**: the service goes over every product and reserves its stock.
 - [ ] **Section 12, Strategy:** a class diagram of `PaymentPolicy`, `CashOnDelivery` and `TestCard`, and why we chose it.
 

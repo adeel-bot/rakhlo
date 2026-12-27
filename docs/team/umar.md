@@ -18,7 +18,7 @@ Push after every commit, so your work is safe and the others can see it. Open th
 ## Your report parts
 - [ ] **FR-15 to FR-20:** packing, taking a parcel, tracking, opening it at the door, failed attempts and cancelling. Give each one a MoSCoW priority.
 - [ ] **NFR-05 and NFR-06:** reliability, and working on a rider's phone. Write numbers that can be tested.
-- [ ] **Section 6:** fully dressed use case **Deliver Order**, with the main path and at least 3 alternatives: one item is wrong, everything is refused, nobody is home. Also join everyone's use cases into **the use case diagram**, with include and extend.
+- [ ] **Section 6:** fully dressed use case **UC-03 Deliver Order**, with the main path and at least 3 alternatives: one item is wrong, everything is refused, nobody is home. Also join everyone's use cases into **the use case diagram**, with include and extend.
 - [ ] **Section 8:** a system sequence diagram and a detailed sequence diagram of Deliver Order. The customer checks every item, then the order becomes Accepted, Partly Accepted or Refused.
 - [ ] **Section 11:** the **state machine** of an order. The exact moves are in `orderMoves` in `web/server/rules.ts`. Also an **activity diagram with swimlanes** from Placed to Accepted, for Customer, Warehouse Staff and Delivery Agent.
 - [ ] **Section 12, Observer:** a class diagram of `OrderEvents`, `OrderListener` and the listeners, and why we chose it.
@@ -95,7 +95,7 @@ Go part by part. Read each result, change what you do not agree with and commit 
 
 **Moves between order states:** see `orderMoves` in `rules.ts`. Accepted, Partly Accepted, Refused and Cancelled are final.
 
-**Use cases for the diagram:** Browse Products, Place Order, Pay, Cancel Order, Track Order, Request Return (Customer). Approve Return, Edit Product, Apply to Sell (Seller). Pack Order, Inspect Return, Count Stock (Warehouse Staff). Deliver Order, Check Items, Record Failed Attempt, Pick Up Return (Delivery Agent). Approve Seller, Issue Refund, Change Role, See Sales (Administrator). Place Order includes Pay. Deliver Order includes Check Items. Record Failed Attempt extends Deliver Order. Everything except browsing needs Sign In.
+**Use cases for the diagram**, with the numbers from [the checklist](pdf-checklist.md#use-case-numbers): Browse Products, Place Order, Pay, Cancel Order, Track Order, Request Return (Customer). Approve Return, Edit Product, Apply to Sell (Seller). Pack Order, Inspect Return, Count Stock (Warehouse Staff). Deliver Order, Check Items, Record Failed Attempt, Pick Up Return (Delivery Agent). Approve Seller, Issue Refund, Change Role, See Sales (Administrator). Place Order includes Pay. Deliver Order includes Check Items. Record Failed Attempt extends Deliver Order. Everything except browsing needs Sign In.
 
 **Files to make** in `docs/report/`, one per part:
 - `05-requirements-umar.md`: FR-15 to FR-20, NFR-05, NFR-06
