@@ -1,0 +1,11 @@
+digraph Returns {
+  // Title: Design class diagram, part 4: domain classes of Request Return
+  graph [fontname="Liberation Serif", nodesep=0.35, ranksep=0.5];
+  node [fontname="Liberation Serif", fontsize=12, shape=record, color=black];
+  edge [fontname="Liberation Serif", fontsize=12, color=black, arrowhead=vee, labeldistance=2.2, labelangle=40];
+  DeliveredItem [shape=plain, label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5"><tr><td>«record»<br/>DeliveredItem</td></tr><tr><td align="left" balign="left"><u>+ RETURN_DAYS: int = 7</u><br/>- id: UUID<br/>- customerId: String<br/>- state: OrderState<br/>- kept: Boolean<br/>- acceptedAt: Instant</td></tr><tr><td align="left" balign="left">+ requestReturn(reason: ReturnReason, clock: Clock): ReturnRequest</td></tr></table>>];
+  OrderState [shape=plain, label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5"><tr><td>«enumeration»<br/>OrderState</td></tr><tr><td align="left" balign="left">PLACED, PACKED, WITH_RIDER, AT_DOOR,<br/>ACCEPTED, PARTLY_ACCEPTED, REFUSED, CANCELLED<br/>- label: String</td></tr><tr><td align="left" balign="left">~ checkReturnable(kept: Boolean): void<br/>+ label(): String<br/><u>+ of(label: String): OrderState</u></td></tr></table>>];
+  ReturnReason [shape=plain, label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5"><tr><td>«enumeration»<br/>ReturnReason</td></tr><tr><td align="left" balign="left">DAMAGED, DIFFERENT, WRONG_ITEM<br/>- label: String</td></tr><tr><td align="left" balign="left">+ label(): String<br/><u>+ of(label: String): ReturnReason</u></td></tr></table>>];
+  ReturnRequest [label="{«record»\nReturnRequest|- id: UUID\l- orderItemId: UUID\l- customerId: String\l- reason: ReturnReason\l}"];
+  DeliveredItem -> OrderState [headlabel="1"]; DeliveredItem -> ReturnRequest [style=dashed]; ReturnRequest -> ReturnReason [headlabel="1"];
+}

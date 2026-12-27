@@ -1,0 +1,30 @@
+digraph DomainModel {
+  // Title: Domain model of Rakhlo. Build: dot -Tpng -Gdpi=200 domain-model.dot -o domain-model.png
+  graph [fontname="Liberation Serif", rankdir=LR, nodesep=0.55, ranksep=0.95, splines=true];
+  node [fontname="Liberation Serif", fontsize=13, shape=record, style=solid, color=black];
+  edge [fontname="Liberation Serif", fontsize=12, dir=none, color=black, labeldistance=2.4, labelangle=22];
+  User [label="User|name\lemail\lrole\l"];
+  Shop [label="Shop|name\lsells\lstate\ldecidedAt\l"];
+  ProductGroup [label="ProductGroup|name\lposition\l"];
+  Product [label="Product|name\lmaterial\lprice\lstock\lheight\llisted\l"];
+  DeliveryAddress [label="DeliveryAddress|fullName\lstreet\lcity\lphone\l"];
+  Order [label="Order|number\lstate\ldeliverySlot\lfailedAttempts\lplacedAt\lacceptedAt\l"];
+  OrderLine [label="OrderLine|name\lunitPrice\lquantity\lkept\l"];
+  OrderEvent [label="OrderEvent|state\lnote\ltime\l"];
+  Payment [label="Payment|method\lstate\lamount\l"];
+  ReturnRequest [label="ReturnRequest|number\lreason\lstate\lcondition\linspectionNotes\l"];
+  Refund [label="Refund|amount\ltime\l"];
+  User -> DeliveryAddress [label=" saves ", taillabel="1", headlabel="0..*"];
+  User -> Shop [label=" owns ", taillabel="1", headlabel="0..1"];
+  User -> Shop [label=" decides on ", taillabel="0..1", headlabel="0..*"];
+  User -> Order [label=" places ", taillabel="1", headlabel="0..*"];
+  User -> Order [label=" delivers ", taillabel="0..1", headlabel="0..*"];
+  Shop -> Product [label=" sells ", taillabel="1", headlabel="0..*"];
+  ProductGroup -> Product [label=" contains ", taillabel="1", headlabel="0..*"];
+  Order -> OrderLine [label=" has ", taillabel="1", headlabel="1..*", dir=both, arrowtail=diamond, arrowhead=none];
+  Order -> OrderEvent [label=" records ", taillabel="1", headlabel="1..*", dir=both, arrowtail=diamond, arrowhead=none];
+  Order -> Payment [label=" is paid by ", taillabel="1", headlabel="1"];
+  Product -> OrderLine [label=" is ordered in ", taillabel="1", headlabel="0..*"];
+  OrderLine -> ReturnRequest [label=" is returned by ", taillabel="1", headlabel="0..1"];
+  ReturnRequest -> Refund [label=" leads to ", taillabel="1", headlabel="0..1"];
+}

@@ -1,0 +1,24 @@
+digraph Ordering {
+  // Title: Design class diagram, part 3: domain classes of Place Order
+  graph [fontname="Liberation Serif", nodesep=0.35, ranksep=0.5];
+  node [fontname="Liberation Serif", fontsize=12, shape=record, color=black];
+  edge [fontname="Liberation Serif", fontsize=12, color=black, arrowhead=vee, labeldistance=2.2, labelangle=40];
+  Order [shape=plain, label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5"><tr><td>«record»<br/>Order</td></tr><tr><td align="left" balign="left">- id: UUID<br/>- customerId: String<br/>- requestKey: UUID<br/>- lines: List&lt;OrderLine&gt;<br/>- address: DeliveryAddress<br/>- deliverySlot: String<br/>- payment: PaymentPolicy<br/>- total: int</td></tr><tr><td align="left" balign="left"><u>+ place(customerId: String, requestKey: UUID, lines: List&lt;OrderLine&gt;,</u><br/><u>address: DeliveryAddress, deliverySlot: String, payment: PaymentPolicy): Order</u></td></tr></table>>];
+  OrderLine [label="{«record»\nOrderLine|- id: UUID\l- productId: String\l- name: String\l- unitPrice: int\l- quantity: int\l|+ total(): long\l}"];
+  DeliveryAddress [label="{«record»\nDeliveryAddress|- fullName: String\l- street: String\l- city: String\l- phone: String\l}"];
+  PaymentPolicy [shape=plain, label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5"><tr><td>«interface»<br/>PaymentPolicy</td></tr><tr><td align="left" balign="left">+ method(): String<br/>+ openingState(): String<br/>+ check(total: long): void<br/><u>+ named(method: String): PaymentPolicy</u></td></tr></table>>];
+  CashOnDelivery [shape=plain, label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5"><tr><td>CashOnDelivery</td></tr><tr><td align="left" balign="left"><u>~ NAME: String</u><br/><u>+ LIMIT: int = 50000</u></td></tr><tr><td align="left" balign="left">+ method(): String<br/>+ openingState(): String<br/>+ check(total: long): void</td></tr></table>>];
+  TestCard [shape=plain, label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5"><tr><td>TestCard</td></tr><tr><td align="left" balign="left"><u>~ NAME: String</u></td></tr><tr><td align="left" balign="left">+ method(): String<br/>+ openingState(): String<br/>+ check(total: long): void</td></tr></table>>];
+  Basket [shape=plain, label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5"><tr><td>Basket</td></tr><tr><td align="left" balign="left"><u>+ MAX_PER_PRODUCT: int = 5</u><br/><u>- MAX_LINES: int = 50</u><br/>- quantities: SortedMap&lt;String, Integer&gt;</td></tr><tr><td align="left" balign="left">+ Basket(lines: List&lt;Line&gt;)<br/>+ quantities(): Map&lt;String, Integer&gt;<br/>+ productIds(): List&lt;String&gt;</td></tr></table>>];
+  Line [label="{«record»\nBasket.Line|- productId: String\l- quantity: int\l}"];
+  Product [label="{«record»\nProduct|- id: String\l- name: String\l- price: int\l- stock: int\l- listed: boolean\l|+ reserve(quantity: int): Product\l}"];
+  RuleViolation [label="{RuleViolation|+ RuleViolation(message: String)\l}"];
+  RuntimeException [label="{RuntimeException}"];
+  Order -> OrderLine [dir=both, arrowtail=diamond, arrowhead=none, headlabel="1..*"];
+  Order -> DeliveryAddress [headlabel="1"]; Order -> PaymentPolicy [headlabel="1"];
+  Basket -> Line [style=dashed];
+  Product -> RuleViolation [style=dashed, label=" throws"];
+  Line -> RuntimeException [style=invis]; Basket -> Product [style=invis, minlen=0];
+  PaymentPolicy -> CashOnDelivery [dir=back, arrowtail=onormal, style=dashed, arrowhead=none]; PaymentPolicy -> TestCard [dir=back, arrowtail=onormal, style=dashed, arrowhead=none];
+  RuntimeException -> RuleViolation [dir=back, arrowtail=onormal, arrowhead=none];
+}

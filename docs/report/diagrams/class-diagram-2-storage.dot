@@ -1,0 +1,21 @@
+digraph Storage {
+  // Title: Design class diagram, part 2: storage
+  graph [fontname="Liberation Serif", nodesep=0.35, ranksep=0.5];
+  node [fontname="Liberation Serif", fontsize=12, shape=record, color=black];
+  edge [fontname="Liberation Serif", fontsize=12, color=black, arrowhead=vee, labeldistance=2.2, labelangle=40];
+  Transactions [label="{«interface»\nTransactions|+ run(work: Function\<Repositories, T\>): T\l}"];
+  Repositories [label="{«record»\nTransactions.Repositories|- products: ProductRepository\l- orders: OrderRepository\l- returns: ReturnRepository\l}"];
+  ProductRepository [label="{«interface»\nProductRepository|+ lock(sortedIds: List\<String\>): List\<Product\>\l+ saveStock(product: Product): void\l}"];
+  OrderRepository [label="{«interface»\nOrderRepository|+ findByRequest(customerId: String, requestKey: UUID): Optional\<Receipt\>\l+ address(addressId: UUID, customerId: String): Optional\<DeliveryAddress\>\l+ add(order: Order): Optional\<Receipt\>\l+ deliveredItem(orderItemId: UUID, customerId: String): Optional\<DeliveredItem\>\l}"];
+  ReturnRepository [label="{«interface»\nReturnRepository|+ add(request: ReturnRequest): Optional\<Receipt\>\l}"];
+  PostgresStore [label="{PostgresStore|- source: DataSource\l|+ PostgresStore(source: DataSource)\l+ run(work: Function\<Repositories, T\>): T\l}"];
+  Session [label="{«record»\nPostgresStore.Session|- connection: Connection\l}"];
+  MemoryStore [label="{MemoryStore|- products: Map\<String, Product\>\l- addresses: Map\<UUID, OwnedAddress\>\l- delivered: Map\<UUID, DeliveredItem\>\l- orders: List\<Order\>\l- returns: List\<ReturnRequest\>\l|+ run(work: Function\<Repositories, T\>): T\l+ put(product: Product): void\l+ product(id: String): Product\l+ orders(): List\<Order\>\l}"];
+  Transactions -> Repositories [style=dashed];
+  Repositories -> ProductRepository; Repositories -> OrderRepository; Repositories -> ReturnRepository;
+  edge [dir=back, arrowtail=onormal, style=dashed, arrowhead=none];
+  Transactions -> PostgresStore; Transactions -> MemoryStore;
+  ProductRepository -> Session; OrderRepository -> Session; ReturnRepository -> Session;
+  ProductRepository -> MemoryStore; OrderRepository -> MemoryStore; ReturnRepository -> MemoryStore;
+  edge [dir=forward, arrowhead=vee, style=dashed]; PostgresStore -> Session;
+}

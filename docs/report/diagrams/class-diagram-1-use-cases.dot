@@ -1,0 +1,22 @@
+digraph UseCases {
+  // Title: Design class diagram, part 1: use cases
+  graph [fontname="Liberation Serif", nodesep=0.35, ranksep=0.5];
+  node [fontname="Liberation Serif", fontsize=12, shape=record, color=black];
+  edge [fontname="Liberation Serif", fontsize=12, color=black, arrowhead=vee, labeldistance=2.2, labelangle=40];
+  OrderApi [label="{OrderApi|- token: byte[*]\l- placeOrder: PlaceOrder\l- requestReturn: RequestReturn\l|+ OrderApi(token: String, placeOrder: PlaceOrder, requestReturn: RequestReturn)\l+ create(): Javalin\l- placeOrder(ctx: Context): void\l- requestReturn(ctx: Context): void\l- customer(ctx: Context): String\l}"];
+  PlaceOrder [label="{PlaceOrder|- transactions: Transactions\l- events: OrderEvents\l|+ PlaceOrder(transactions: Transactions, events: OrderEvents)\l+ run(command: Command): Receipt\l- earlier(command: Command): Optional\<Receipt\>\l- place(command: Command, basket: Basket, payment: PaymentPolicy,\l    repositories: Repositories): Placed\l}"];
+  RequestReturn [label="{RequestReturn|- transactions: Transactions\l- events: OrderEvents\l- clock: Clock\l|+ RequestReturn(transactions: Transactions, events: OrderEvents, clock: Clock)\l+ run(command: Command): Receipt\l}"];
+  PlaceCommand [label="{«record»\nPlaceOrder.Command|- customerId: String\l- requestKey: UUID\l- addressId: UUID\l- deliverySlot: String\l- paymentMethod: String\l- lines: List\<Basket.Line\>\l}"];
+  ReturnCommand [label="{«record»\nRequestReturn.Command|- customerId: String\l- orderItemId: UUID\l- reason: String\l}"];
+  Receipt [label="{«record»\nReceipt|- id: UUID\l- number: int\l}"];
+  OrderEvents [label="{OrderEvents|- listeners: List\<OrderListener\>\l|+ OrderEvents(listeners: OrderListener[*])\l~ tell(news: Consumer\<OrderListener\>): void\l}"];
+  OrderListener [label="{«interface»\nOrderListener|+ placed(order: Order, receipt: Receipt): void\l+ returnRequested(request: ReturnRequest, receipt: Receipt): void\l}"];
+  ActivityLog [label="{ActivityLog|+ placed(order: Order, receipt: Receipt): void\l+ returnRequested(request: ReturnRequest, receipt: Receipt): void\l}"];
+  Transactions [label="{«interface»\nTransactions|see part 2\l}"];
+  OrderApi -> PlaceOrder; OrderApi -> RequestReturn;
+  PlaceOrder -> Transactions; RequestReturn -> Transactions; PlaceOrder -> OrderEvents; RequestReturn -> OrderEvents;
+  PlaceOrder -> PlaceCommand [style=dashed]; RequestReturn -> ReturnCommand [style=dashed];
+  PlaceOrder -> Receipt [style=dashed]; RequestReturn -> Receipt [style=dashed];
+  OrderEvents -> OrderListener [headlabel="0..*"];
+  OrderListener -> ActivityLog [dir=back, arrowtail=onormal, style=dashed, arrowhead=none];
+}

@@ -257,3 +257,9 @@ All ten business rules are confirmed by Adeel.
 - Built, approved by Adeel and pushed: `oak-wall` (home), `desk-set` (home, after the oak wall), the new seller section in `story.tsx` and `also-like` (every product page). `keepAll` in `shared.tsx` adds a whole set in one go. Photo masters are in `docs/masters/home/`.
 - Codex now runs on `gpt-6.2-sol` at medium effort for pictures and code. Astra and Sol share one limit, it ran out and comes back at 02:38 on 28 December. Claude finished the review, the join and the checks.
 - Not used any more, waiting for Adeel's yes to delete: `components/skyline.tsx`, `public/longshelf.webp`, `public/reverse.webp`, `public/r3/reverse.webp` and the `.sky`, `.pan`, `.lineup` and `.skyTools` rules in `story.css`, `rooms.css` and `ledge.css`.
+
+## Report, by Claude (27 December 2026)
+- The text of each section is in `docs/report/*.md`, the diagrams are `docs/report/diagrams/*.dot`. Draw one again with `dot -Tpng -Gdpi=200 name.dot -o name.png`.
+- `docs/report/build/build.mjs` joins everything into `Group2_ECommerceStore_Report.docx` and `.pdf`. Run `npm install` once in that folder, then `npm run build`. A part that is not handed in yet is named with its owner, and appears by itself once its file exists.
+- Format chosen by Adeel: plain official document, black only, no long dashes, no divider lines.
+- Open for Adeel: the feedback log of a classmate and the check of Kaynat's part.
