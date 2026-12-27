@@ -176,7 +176,7 @@ All ten business rules are confirmed by Adeel.
 ## Tables and going online, by Claude (27 December 2026)
 - `web/drizzle/0000_first_tables.sql` creates the 14 tables. Checked on a temporary in-memory Postgres, together with the main SQL statements that `PostgresStore.java` uses. Adeel applies it to Neon himself, because the command reads the password.
 - The production build passes in a clean copy with no settings. `/screens` is hidden there, as planned.
-- Vercel: import the repository and set the Root Directory to `web`. The Java service cannot run on Vercel, so it needs its own host or runs on a laptop for the demo.
+- Vercel: see `docs/DEPLOY.md`. The website and the Java service go online together.
 - Known small issue: an unknown address shows the right "nothing here" page, but answers 200 instead of 404.
 
 ## Real data on the customer side, by Claude (27 December 2026)
@@ -201,3 +201,10 @@ All ten business rules are confirmed by Adeel.
 - On a slow connection start the site with `NODE_OPTIONS="--dns-result-order=ipv4first --network-family-autoselection-attempt-timeout=3000"`, or Google sign-in can time out.
 - The record player's arm is now rendered in 3D to match the photo. `docs/arm/README.md` explains how to make it again.
 - `docs/team/pdf-checklist.md` lists everything the project PDF asks for, with owners and file names. Each teammate's file has a plan of 5 commits and a part for their coding agent.
+
+## Getting ready to go online, by Claude (27 December 2026)
+- The site and the Java service go online as one Vercel project, see `vercel.json` and `docs/DEPLOY.md`. The Java service stays private and the website reaches it through a service binding.
+- `HOST` and `PORT` are optional settings of the Java service. Without them it stays on 127.0.0.1:7070 as before.
+- The website now waits up to 25 seconds for the Java service, because it may be asleep. Sending an order twice is safe, the request key makes it one order.
+- A database connection that Neon closes while resting no longer stops the site.
+- Tested in a container with 1 CPU and 2 GB, the limits of the free plan: ready in 1.7 seconds, 76 MB of memory, and an order, a return and a cancelled order went through the website on a temporary database.

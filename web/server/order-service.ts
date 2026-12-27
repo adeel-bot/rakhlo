@@ -19,7 +19,8 @@ export async function callOrderService(path: "/orders" | "/returns", userId: str
     },
     body: JSON.stringify(body),
     cache: "no-store",
-    signal: AbortSignal.timeout(10_000),
+    // Online, the service sleeps when nobody orders and needs a moment to wake up.
+    signal: AbortSignal.timeout(25_000),
   });
   const answer: unknown = await response.json();
   // 422 is a broken business rule, and its message is written for the customer.

@@ -17,7 +17,13 @@ public final class Main {
         var events = new OrderEvents(new ActivityLog());
         var clock = Clock.system(ZoneId.of("Asia/Karachi"));
         new OrderApi(setting("ORDER_SERVICE_TOKEN"), new PlaceOrder(store, events),
-                new RequestReturn(store, events, clock)).create().start("127.0.0.1", 7070);
+                new RequestReturn(store, events, clock)).create()
+                .start(setting("HOST", "127.0.0.1"), Integer.parseInt(setting("PORT", "7070")));
+    }
+
+    private static String setting(String name, String usual) {
+        String value = System.getenv(name);
+        return value == null || value.isBlank() ? usual : value;
     }
 
     private static String setting(String name) {
