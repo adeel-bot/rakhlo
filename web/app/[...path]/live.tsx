@@ -7,28 +7,44 @@ import {
   LiveOrder,
   LiveOrders,
   LiveReturn,
-  LiveSignIn,
 } from "../../components/live";
-import { desks } from "../../components/desks";
+import { desks, type Desk } from "../../components/desks";
 import { deskPage } from "./desk";
-import { canSignIn, getMe } from "../../server/access";
+import { getMe } from "../../server/access";
 import { myAddresses, myOrders } from "../../server/my-orders";
+import { Shop } from "../../components/shop";
+import { Header } from "../../components/hero";
+import { Closing } from "../../components/closing";
+import { screens } from "../../components/screens";
+import { Work } from "../../components/work";
+import { routes } from "../../components/routes";
+import { isLive, loadCatalogue } from "../../server/catalogue";
 
-const mine = ["account", "addresses", "checkout", "orders", "return"];
-/** Sample screens that have a real page once the database is connected. */
-const replaced = ["placed", "tracking", "open", "return-status"];
+type Area = Desk | "account" | "addresses" | "checkout" | "orders" | "return";
 
-/** The real version of a customer page, or null when there is none. */
-export async function livePage(path: string[]) {
-  const [area, id, more] = path;
-  if (area in desks) return deskPage(path);
-  if (area === "signin") {
-    if (id && id !== "checkout") notFound();
-    return <LiveSignIn ready={canSignIn()} next={id ? "/checkout" : "/account"} />;
-  }
-  if (replaced.includes(area)) redirect("/orders");
-  if (!mine.includes(area)) return null;
-  if (more || (id && (!["orders", "return"].includes(area) || !z.uuid().safeParse(id).success))) notFound();
+export function privatePage(area: Area) {
+  return async function Page({ params }: { params: Promise<{ path?: string[] }> }) {
+    const path = (await params).path ?? [];
+    const [page, id] = path;
+    if (Object.hasOwn(desks, area)) {
+      if (isLive()) return <Shop>{await deskPage([area, ...path])}</Shop>;
+      const known = Object.values(routes).flat().includes(area + "/" + page);
+      if (!known || path.length > 2 || (id && (area !== "seller" || page !== "edit" ||
+        !(await loadCatalogue()).some((p) => p.id === id)))) notFound();
+      return <Shop><Work role={area as Desk} page={page} id={id} /></Shop>;
+    }
+    if (path.length > 1 || (page && (!isLive() || !z.uuid().safeParse(page).success))) notFound();
+    return (
+      <Shop>
+        <Header />
+        {isLive() ? await customerPage(area, page) : screens[area]}
+        <Closing compact />
+      </Shop>
+    );
+  };
+}
+
+async function customerPage(area: Area, id?: string) {
   const me = await getMe();
   if (!me) redirect(area === "checkout" ? "/signin/checkout" : "/signin");
   if (area === "account") return <LiveAccount name={me.name} role={me.role} />;
@@ -40,7 +56,7 @@ export async function livePage(path: string[]) {
     return id ? <LiveOrder order={orders[0]} /> : <LiveOrders orders={orders} />;
   }
   if (!id) redirect("/orders");
-  const order = (await myOrders(me.id)).find((o) => o.items.some((i) => i.id === id));
+  const [order] = await myOrders(me.id, undefined, id);
   if (!order) notFound();
   return <LiveReturn item={order.items.find((i) => i.id === id)!} orderId={order.id} />;
 }

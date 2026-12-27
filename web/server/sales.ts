@@ -6,7 +6,7 @@ import { pakistanDay, startOfDay, tally, type Ending } from "./tally";
 
 /* The Administrator's numbers. Pages check the role before they call these. */
 
-const value = sql<number>`sum(${orderItems.unitPrice} * ${orderItems.quantity})::int`;
+const value = sql`sum(${orderItems.unitPrice} * ${orderItems.quantity})`.mapWith(Number);
 const pieces = sql<number>`sum(${orderItems.quantity})::int`;
 
 /** Orders placed from one day up to another, split by how each item ended. */

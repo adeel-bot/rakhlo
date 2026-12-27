@@ -19,8 +19,7 @@ body {
 h1,
 h2,
 h3,
-.name,
-.brand {
+.name {
   letter-spacing: -0.03em;
   line-height: 1.04;
   overflow-wrap: anywhere;
@@ -73,11 +72,13 @@ header a {
 }
 .brand {
   font-size: 30px;
-  font-weight: 700;
-  letter-spacing: -0.06em;
 }
 header nav {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .stage {
   position: relative;
@@ -290,18 +291,14 @@ select {
   width: 100%;
   max-width: 100%;
   min-width: 0;
-  border: 1px solid var(--ink-soft);
+  border: 1px solid var(--counter-edge);
+  border-bottom-color: var(--ink-soft);
+  min-height: 46px;
   background: var(--label);
   padding: 11px 13px;
   border-radius: 2px;
   font: inherit;
   font-weight: 400;
-}
-.shelf input[type="search"] {
-  width: min(100%, 360px);
-}
-.shelf select {
-  width: auto;
 }
 label {
   display: block;
@@ -894,10 +891,6 @@ td button,
 .shipment span {
   font-size: var(--control);
 }
-.brand {
-  font-family: var(--logo);
-  font-variation-settings: "wdth" 125;
-}
 a:hover,
 .plain:hover,
 .copy > a:not(.btn):hover,
@@ -1002,8 +995,7 @@ button:not(.plain):focus-visible,
   background: transparent;
   color: var(--ink);
 }
-[aria-current="page"]:not(:hover),
-.shelf button[aria-pressed="true"]:not(:hover) {
+[aria-current="page"]:not(:hover) {
   text-decoration: underline;
   text-underline-offset: 5px;
 }

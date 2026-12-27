@@ -1,4 +1,5 @@
 "use client";
+import { AccountChest } from "./account-chest";
 import { useState } from "react";
 import Link from "next/link";
 import { products, money } from "./catalogue";
@@ -296,45 +297,39 @@ export function Account({ addresses = false }: { addresses?: boolean }) {
     "12 Garden Road, Lahore",
     "8 Lake Street, Karachi",
   ]);
+  if (!addresses) {
+    return (
+      <AccountChest name="Samia Khan" apply>
+        <Link href="/signin">Sign in</Link>
+      </AccountChest>
+    );
+  }
   return (
     <Panel
-      title={addresses ? "Addresses" : "My account"}
-      kind={addresses ? "sheet" : "wall"}
-      flip={addresses}
+      title="Addresses"
+      kind="sheet"
+      flip
       scene={<ObjectPhoto item={products[1]} size="min(36svh,40vw)" />}
     >
-      {addresses ? (
-        <>
-          {saved.map((a, i) => (
-            <div key={i} className="between line">
-              {a}
-              <Confirm
-                action="Remove address"
-                what={a}
-                onConfirm={() => set(saved.filter((_, j) => j !== i))}
-              />
-            </div>
-          ))}
-          {!saved.length && <p>No delivery addresses yet.</p>}
-          <Popup title="Add address">
-            <SampleForm
-              fields={address}
-              action="Save address"
-              success="Address added."
-              onSave={(v) => set([...saved, v.f1 + ", " + v.f2])}
-            />
-          </Popup>
-        </>
-      ) : (
-        <>
-          <h3>Samia Khan</h3>
-          <Link href="/orders">My orders</Link>
-          <Link href="/addresses">Delivery addresses</Link>
-          <Link href="/counter">My counter</Link>
-          <Link href="/seller/apply">Apply to sell</Link>
-          <Link href="/signin">Sign in</Link>
-        </>
-      )}
+      {saved.map((a, i) => (
+        <div key={i} className="between line">
+          {a}
+          <Confirm
+            action="Remove address"
+            what={a}
+            onConfirm={() => set(saved.filter((_, j) => j !== i))}
+          />
+        </div>
+      ))}
+      {!saved.length && <p>No delivery addresses yet.</p>}
+      <Popup title="Add address">
+        <SampleForm
+          fields={address}
+          action="Save address"
+          success="Address added."
+          onSave={(v) => set([...saved, v.f1 + ", " + v.f2])}
+        />
+      </Popup>
     </Panel>
   );
 }

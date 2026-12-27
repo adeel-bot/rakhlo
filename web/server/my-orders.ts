@@ -1,5 +1,5 @@
 import "server-only";
-import { and, asc, desc, eq, inArray } from "drizzle-orm";
+import { and, asc, desc, eq, exists, inArray } from "drizzle-orm";
 import { getDb } from "./db";
 import { addresses, orderEvents, orderItems, orders, payments, returns } from "./schema";
 
@@ -13,16 +13,21 @@ const day = new Intl.DateTimeFormat("en-GB", {
 });
 export async function myAddresses(userId: string) {
   const rows = await getDb().select().from(addresses).where(eq(addresses.userId, userId));
-  return rows.map((a) => ({ id: a.id, label: `${a.fullName}, ${a.street}, ${a.city}` }));
+  return rows.map((a) => ({ id: a.id, label: `${a.fullName}, ${a.street}, ${a.city} · ${a.phone}` }));
 }
 /** Every query starts from the customer, so nobody can open another person's order. */
-export async function myOrders(userId: string, orderId?: string) {
+export async function myOrders(userId: string, orderId?: string, itemId?: string) {
   const db = getDb();
   const found = await db
     .select()
     .from(orders)
     .innerJoin(payments, eq(payments.orderId, orders.id))
-    .where(and(eq(orders.customerId, userId), orderId ? eq(orders.id, orderId) : undefined))
+    .where(and(
+      eq(orders.customerId, userId),
+      orderId ? eq(orders.id, orderId) : undefined,
+      itemId ? exists(db.select().from(orderItems)
+        .where(and(eq(orderItems.orderId, orders.id), eq(orderItems.id, itemId)))) : undefined,
+    ))
     .orderBy(desc(orders.placedAt))
     .limit(50);
   const ids = found.map((row) => row.orders.id);

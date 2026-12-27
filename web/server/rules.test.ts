@@ -45,6 +45,7 @@ test("rule 5: every item must be checked, with no unknown items", () => {
   assert.throws(() => settleDelivery("At Door", items, ["lamp"], ["lamp"]), RuleError);
   assert.throws(() => settleDelivery("At Door", items, ["lamp"], ["lamp", "lamp"]), RuleError);
   assert.throws(() => settleDelivery("At Door", items, ["chair"], all), RuleError);
+  assert.throws(() => settleDelivery("At Door", items, ["lamp"], [...all, "lamp"]), RuleError);
   assert.throws(() => settleDelivery("At Door", [], [], []), RuleError);
 });
 test("rule 6: no payment before the door and never twice", () => {
@@ -60,6 +61,7 @@ test("rule 9: first failure keeps the order, second cancels it", () => {
   assert.deepEqual(failDelivery("With Rider", 0), { attempts: 1, state: "With Rider" });
   assert.deepEqual(failDelivery("With Rider", 1), { attempts: 2, state: "Cancelled" });
   assert.throws(() => failDelivery("Placed", 0), RuleError);
+  assert.throws(() => failDelivery("With Rider", 1, 0), RuleError);
 });
 test("rule 10: only approved shops can list", () => {
   assert.doesNotThrow(() => assertCanList("Approved"));

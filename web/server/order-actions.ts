@@ -18,6 +18,7 @@ import { orderEvents, orderItems, orders, payments, products } from "./schema";
 const uuid = z.uuid();
 const failure = z.object({
   orderId: uuid,
+  attempts: z.number().int().min(0).max(1),
   reason: z.enum(failures),
 });
 const delivery = z.object({
@@ -107,11 +108,11 @@ export async function arriveAtDoor(orderId: string) {
 }
 export async function recordFailedAttempt(input: z.input<typeof failure>) {
   return attempt(async () => {
-    const { orderId, reason } = failure.parse(input);
+    const { orderId, attempts, reason } = failure.parse(input);
     const me = await requireRole("Delivery Agent");
     await getDb().transaction(async (tx) => {
       const order = await lockRiderOrder(tx, orderId, me.id);
-      const next = failDelivery(order.state, order.failedAttempts);
+      const next = failDelivery(order.state, order.failedAttempts, attempts);
       await save(tx, orderId, next.state, me.id, { failedAttempts: next.attempts }, reason);
       if (next.state === "Cancelled") await undoOrder(tx, orderId);
     });

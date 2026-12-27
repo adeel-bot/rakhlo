@@ -9,7 +9,9 @@ import {
 } from "./customer";
 import { Panel, Parcel, Summary } from "./shared";
 import { SampleForm } from "./forms";
-import { Missing, Status } from "./status";
+import { Lost } from "./lost";
+import "../app/lost.css";
+import { Status } from "./status";
 import { ObjectPhoto } from "./scene";
 import { products } from "./catalogue";
 import Loading from "../app/loading";
@@ -76,16 +78,7 @@ export const screens: Record<string, React.ReactNode> = {
       <Link href="/orders">My orders</Link>
     </Panel>
   ),
-  signin: (
-    <Panel title="Sign in" scene={<Parcel />}>
-      <p>See your orders and addresses. This preview uses a sample account.</p>
-      <Link className="btn" href="/account">
-        Continue as Samia
-      </Link>
-      <button disabled>Google sign-in unavailable in preview</button>
-    </Panel>
-  ),
-  "404": <Missing />,
+  "404": <Lost />,
   "no-access": (
     <Status title="This counter is for staff.">
       <p>

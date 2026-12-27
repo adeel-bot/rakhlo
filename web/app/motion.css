@@ -84,18 +84,19 @@ html.lenis body {
 .closing {
   transition: background-color 1.6s;
 }
+/* The same small copies the photos above them use, so a phone fetches each one once. */
 @media (max-width: 760px) {
   .hour.morning {
-    background: url(/morning.webp) top left/auto 100% no-repeat;
+    background: url("/_next/image?url=%2Fr3%2Fmorning.webp&w=828&q=90") top left/auto 100% no-repeat;
   }
   .hour.noon {
-    background: url(/noon.webp) top left/auto 100% no-repeat;
+    background: url("/_next/image?url=%2Fr3%2Fnoon.webp&w=828&q=90") top left/auto 100% no-repeat;
   }
   .hour.gold {
-    background: url(/gold.webp) top left/auto 100% no-repeat;
+    background: url("/_next/image?url=%2Fgold.webp&w=828&q=90") top left/auto 100% no-repeat;
   }
   .hour.night {
-    background: url(/off.webp) top left/auto 100% no-repeat;
+    background: url("/_next/image?url=%2Foff.webp&w=828&q=90") top left/auto 100% no-repeat;
   }
   .hourPhoto {
     --x: 0.71;
@@ -160,23 +161,4 @@ html.lenis body {
   opacity: 0.32;
   mix-blend-mode: overlay;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55 .8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 1.6 0 0 0 -.35'/%3E%3C/filter%3E%3Crect width='420' height='420' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-.engraving .brand,
-.engraving .brand:hover,
-.closing[data-on="false"] .engraving .brand {
-  background: none;
-  color: #0d0a08;
-  opacity: 1;
-  filter: none;
-  text-shadow:
-    0 -1px 2px #000,
-    0 3px 1px #ffcf8f66,
-    2px 4px 3px #ffb8602e;
-  transition: text-shadow 1.6s;
-}
-.closing[data-on="false"] .engraving .brand {
-  text-shadow:
-    0 -1px 2px #000,
-    0 2px 1px #a9c3dc55,
-    2px 3px 3px #a9c3dc1c;
 }

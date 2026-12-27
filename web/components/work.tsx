@@ -1,8 +1,9 @@
 "use client";
 import Image from "next/image";
+import { Logo } from "./logo";
 import Link from "next/link";
 import { useState } from "react";
-import { brand, products, groups, money } from "./catalogue";
+import { products, groups, money } from "./catalogue";
 import { ObjectPhoto } from "./scene";
 import {
   Confirm,
@@ -14,6 +15,7 @@ import {
   sample,
 } from "./shared";
 import { SampleForm } from "./forms";
+import { Groups } from "./groups";
 import { Inspect } from "./customer";
 import { desks, type Desk } from "./desks";
 
@@ -152,6 +154,10 @@ function Content({
     item = products.find((p) => p.id === id) || products[0];
   const jobs = tasks[key];
   const mug = <ObjectPhoto item={products[2]} size="min(22svh,36vw)" />;
+  if (page === "groups")
+    return <Groups preview rows={groups.map((name) => ({
+      id: name, name, products: products.filter((p) => p.group === name).length,
+    }))} />;
   if (page === "delivery") return <Inspect rider />;
   if (page === "pack") return <Packing />;
   if (page === "apply")
@@ -409,27 +415,6 @@ function Content({
           ]}
         />
       )}
-      {page === "groups" && (
-        <>
-          <Popup title="Add group">
-            <SampleForm
-              fields={[{ label: "Group name" }]}
-              action="Save group"
-              success="Sample group added."
-            />
-          </Popup>
-          <JobTable
-            columns={["Group", "Products", "Shelf"]}
-            rows={groups.map((g) => [
-              g,
-              products.filter((p) => p.group === g).length,
-              <Link key={g} href={"/shelf/" + g}>
-                View
-              </Link>,
-            ])}
-          />
-        </>
-      )}
     </main>
   );
 }
@@ -463,7 +448,7 @@ export function Work({
     <div className={"work " + role}>
       <header className="staffBar">
         <Link href="/" className="brand">
-          {brand}
+          <Logo />
         </Link>
         <span>{desks[role][0]}</span>
         <nav aria-label={desks[role][0] + " pages"}>

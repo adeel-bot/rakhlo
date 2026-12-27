@@ -5,9 +5,9 @@ import { createContext, useContext, useId, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { AlertDialog, Dialog } from "radix-ui";
-import { toast, Toaster } from "sonner";
+import { toast } from "sonner";
 import { products, money, type Product } from "./catalogue";
-import { ObjectPhoto } from "./scene";
+import { ObjectPhoto, shareWithShadow } from "./scene";
 type Bag = Record<string, number>;
 const BagContext = createContext<{
   products: Product[];
@@ -24,7 +24,7 @@ export function Store({
 }) {
   const bag = useSyncExternalStore(watchBag, readBag, emptyBag);
   function change(item: Product, n: number) {
-    if (n < 0 || n > Math.min(5, item.stock)) return;
+    if (n < 0 || (n > Math.min(5, item.stock) && n >= (bag[item.id] ?? 0))) return;
     writeBag({ ...bag, [item.id]: n });
     toast.success(
       n ? item.name + " on your counter × " + n : item.name + " put back",
@@ -35,7 +35,6 @@ export function Store({
       value={{ products: catalogue, bag, change, clear: () => writeBag({}) }}
     >
       {children}
-      <Toaster position="top-center" offset={84} mobileOffset={76} />
     </BagContext.Provider>
   );
 }
@@ -48,7 +47,7 @@ export function useBag() {
     items,
     change,
     clear,
-    count: items.reduce((s, p) => s + bag[p.id], 0),
+    count: Object.values(bag).reduce((sum, n) => sum + n, 0),
     total: totalPrice(items, bag),
   };
 }
@@ -109,20 +108,28 @@ export function Confirm({
 }
 export function Popup({
   title,
+  label,
+  open,
+  onOpenChange,
+  busy,
   children,
 }: {
   title: string;
+  label?: string;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  busy?: boolean;
   children: React.ReactNode;
 }) {
   return (
-    <Dialog.Root>
-      <Dialog.Trigger>{title}</Dialog.Trigger>
+    <Dialog.Root open={open} onOpenChange={onOpenChange}>
+      <Dialog.Trigger aria-label={label}>{title}</Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="veil" />
         <Dialog.Content className="modal" aria-describedby={undefined}>
-          <Dialog.Title>{title}</Dialog.Title>
+          <Dialog.Title>{label ?? title}</Dialog.Title>
           {children}
-          <Dialog.Close className="plain">Close</Dialog.Close>
+          <Dialog.Close disabled={busy} className="plain">Close</Dialog.Close>
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>
@@ -141,6 +148,7 @@ export function Tag() {
     />
   );
 }
+const toParcel = shareWithShadow("--box");
 export const sample = products.slice(0, 2);
 export function Parcel({
   state = "tied",
@@ -155,9 +163,10 @@ export function Parcel({
   return (
     <div
       className="parcel"
-      style={{ "--box": "url(" + src + ")" } as React.CSSProperties}
+      style={{ "--box": lazy ? "none" : "url(" + src + ")" } as React.CSSProperties}
     >
       <Image
+        ref={lazy ? toParcel : undefined}
         loading={lazy ? "lazy" : "eager"}
         unoptimized
         src={src}

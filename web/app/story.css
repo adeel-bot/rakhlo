@@ -381,9 +381,7 @@
 .engraving .brand {
   display: block;
   font-size: 26vw;
-  line-height: 0.88;
-  letter-spacing: -0.065em;
-  opacity: 0.78;
+  height: 0.88em;
 }
 .engraving p {
   margin: 0 auto;
@@ -555,98 +553,103 @@
     grid-template-columns: 1fr;
   }
 }
-.engraving .brand:hover {
-  opacity: 0.9;
-}
-.engraving .brand {
-  background: url(/night.webp) 50% 98%/100% 1200% no-repeat;
-  background-clip: text;
-  color: transparent;
-  filter: brightness(2.9);
-  text-shadow:
-    0 -2px 2px #0003,
-    0 2px 1px #fff3;
-}
-.closing[data-on="false"] .engraving {
-  background: none;
-}
-.closing[data-on="false"] .brand {
-  background-image: url(/off.webp);
-}
-.compact {
+/* Every page but home: one photo. Links hang on the wall, the name is cut into the stone front. */
+.closing.compact {
+  --photo: 56.28vw;
+  --face: #090909;
   padding: 0;
-  min-height: 0;
-  background: var(--face);
+  min-height: 46.5vw;
+  display: flex;
+  flex-direction: column;
 }
 .compact .closingPhoto {
-  display: block;
-  height: 100%;
-  mask-image: linear-gradient(to right, transparent 43%, black 70%);
+  inset: auto 0 0;
+  height: var(--photo);
+  mask-image: none;
 }
 .compact .closingPhoto img {
-  object-position: 70% 50%;
-  object-fit: cover;
+  object-position: 67% 50%;
 }
 .compact .lastWords {
-  display: block;
   left: auto;
-  right: 4%;
-  top: 10px;
+  right: var(--gap);
+  top: 28px;
 }
 .compact .lastWords h2 {
   display: none;
 }
 .compact .lastWords button {
   margin: 0;
-  padding: 8px 14px;
 }
 .compact nav {
   width: 60%;
-  grid-template-columns: 1fr 1fr;
-  padding-block: 36px;
-  column-gap: 28px;
+  grid-template-columns: 1.5fr 1.1fr 1.1fr 1fr;
+  gap: 32px 28px;
+  padding: clamp(32px, 4vw, 76px) 0 calc(var(--photo) * 0.4) var(--gap);
 }
-.compact .engraving {
-  width: 56%;
+.compact .engraving,
+.closing.compact[data-on="false"] .engraving {
+  position: absolute;
+  inset: auto var(--gap) 0;
+  height: calc(var(--photo) * 0.127);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0;
+  background: none;
   mask-image: none;
 }
+.compact .engraving::before,
+.compact .engraving::after {
+  content: none;
+}
 .compact .engraving .brand {
-  font-size: 12vw;
+  font-size: calc(var(--photo) * 0.125);
+  height: 1em;
 }
 .compact .engraving p {
-  margin-top: 12px;
+  margin: 0;
+  padding: 0;
+  color: #cbbfae;
 }
-@media (max-width: 850px) {
-  .compact {
-    padding-top: 300px;
+@media (max-width: 1180px) {
+  .compact nav {
+    width: 56%;
+    grid-template-columns: 1fr 1fr;
   }
-  .compact .closingPhoto {
-    height: 340px;
-    mask-image: linear-gradient(black 85%, transparent);
+}
+@media (max-width: 760px) {
+  .closing.compact {
+    --photo: 400px;
   }
-  .compact nav,
-  .compact .engraving {
+  .compact nav {
     width: 100%;
-  }
-  .compact .engraving .brand {
-    font-size: 23vw;
+    padding: 36px var(--gap) 0;
   }
   .compact .lastWords {
     right: auto;
-    left: 5%;
-    top: 20px;
+    left: var(--gap);
+    top: auto;
+    bottom: 262px;
   }
   .compact .lastWords button {
-    font-size: 16px;
+    width: 128px;
+    line-height: 1.15;
+    text-align: left;
   }
-}
-@media (max-width: 540px) {
-  .compact .closingPhoto img {
-    object-position: 85% center;
+  .compact .engraving,
+  .closing.compact[data-on="false"] .engraving {
+    position: static;
+    display: block;
+    height: auto;
+    padding: 24px var(--gap) calc(var(--photo) - 40px);
+    text-align: left;
   }
-  .compact .lastWords button {
-    width: 116px;
-    line-height: 1.1;
+  .compact .engraving .brand {
+    position: absolute;
+    left: var(--gap);
+    bottom: 1px;
   }
 }
 @media (min-width: 761px) and (max-height: 750px) {

@@ -1,6 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import { z } from "zod";
 import { desks, type Desk } from "../../components/desks";
+import { Groups } from "../../components/groups";
 import { InventoryPage, SalesPage } from "../../components/live-admin";
 import * as Live from "../../components/live-desk";
 import { screens } from "../../components/screens";
@@ -17,11 +18,11 @@ const photos = (items: { productId: string }[]) => items.slice(0, 2).map((i) => 
 /** The real staff pages. The role is checked here, and again by every action. */
 export async function deskPage([area, page, id, more]: string[]) {
   const role = area as Desk;
+  if (more || !desks[role].slice(1).some((name) => name.toLowerCase() === page)) notFound();
   const me = await getMe();
   if (!me) redirect("/signin");
   const applying = role === "seller" && page === "apply";
   if (applying ? me.role !== "Customer" && me.role !== "Seller" : me.role !== desks[role][0]) return screens["no-access"];
-  if (more) notFound();
   const content = await build(role, page, id, me.id);
   if (!content) notFound();
   return (
@@ -105,11 +106,7 @@ async function build(role: Desk, page: string, id: string | undefined, me: strin
         />
       );
     case "seller/returns":
-      return (
-        <Live.SellerReturns
-          rows={await desk.returnsIn(["Requested", "Approved", "Picked Up", "Inspected", "Refunded", "Rejected"], { ownerId: me })}
-        />
-      );
+      return <Live.SellerReturns rows={await desk.sellerReturns(me)} />;
     case "seller/apply":
       return <Live.Apply shop={await desk.shopOf(me)} />;
     case "warehouse/queue": {
@@ -142,18 +139,20 @@ async function build(role: Desk, page: string, id: string | undefined, me: strin
     case "warehouse/pack": {
       const order = await desk.orderById(uuid!);
       if (order && order.state !== "Placed") redirect("/warehouse/queue");
-      return order ? <Live.Pack order={order} /> : null;
+      return order ? <Live.Pack order={{ id: order.id, number: order.number, items: order.items }} /> : null;
     }
     case "warehouse/stock":
       return <Live.Stock rows={await desk.stockList()} />;
     case "warehouse/inspect": {
       const [item] = await desk.returnsIn(["Picked Up"], { id: uuid });
       if (!item) redirect("/warehouse/queue");
-      return <Live.InspectReturn item={item} />;
+      const { id, number, name, productId, reason, quantity } = item;
+      return <Live.InspectReturn item={{ id, number, name, productId, reason, quantity }} />;
     }
     case "rider/stops": {
       const [mine, packed] = await Promise.all([desk.riderOrders(me), desk.ordersIn("Packed")]);
-      return <Live.Stops mine={mine} packed={packed} />;
+      const available = packed.map(({ id, number, city, slot }) => ({ id, number, city, slot }));
+      return <Live.Stops mine={mine} packed={available} />;
     }
     case "rider/delivery": {
       // Only this rider's own parcels are looked at.
@@ -230,7 +229,7 @@ async function build(role: Desk, page: string, id: string | undefined, me: strin
     case "admin/refunds":
       return <Live.Refunds rows={await desk.returnsIn(["Inspected"])} />;
     case "admin/groups":
-      return <Live.Groups rows={await desk.groupList()} />;
+      return <Groups rows={await desk.groupList()} />;
     default:
       return null;
   }

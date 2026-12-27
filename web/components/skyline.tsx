@@ -32,6 +32,7 @@ export function Skyline() {
     const el = viewport.current!;
     el.scrollBy({ left: el.clientWidth * 0.76 * direction, behavior: "smooth" });
   }
+  if (!line.length) return null;
   return (
     <section className="sky">
       <div className="skyTools">

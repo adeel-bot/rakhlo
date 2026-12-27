@@ -211,3 +211,39 @@ All ten business rules are confirmed by Adeel.
 - Live since 27 December 2026 at https://rakhlo-store.vercel.app.
 - `global-error.tsx` must import the same style files in the same order as `layout.tsx`. A shorter list changed the style order in the built site only, and the shelf heading touched the logo. 17 pages compared between development and the build on desktop and phone afterwards: identical.
 - Vercel Web Analytics counts visits on the live site (`<Analytics />` in `layout.tsx`).
+
+- Round 3 — morning.png and morning.webp, 1672×941 native, WebP quality 92.
+
+- Round 3 — noon.png and noon.webp, 1672×941 native, WebP quality 92.
+
+- Round 3 — reverse.png and reverse.webp, 1672×941 native, WebP quality 92.
+
+- Round 3 — phone-plate.png and phone-plate.webp, 936×1680 native, WebP quality 92.
+
+## Speed, footer and new photos (27 December 2026)
+
+- `/shelf`, `/shelf/<group>` and `/product/<id>` have their own routes and are built ahead of time, refreshed at most every minute. Before, each visit was made on the server in Washington. Wrong addresses under both answer 404.
+- Photos are saved again as lighter WebP (8.0 MB to 4.3 MB). The first versions are in git at d1015cc. Shadows of small photos wait for their photo, because CSS pictures ignore lazy loading.
+- `.webp` files may stay in the browser for a day. A changed photo needs a new file name to show at once.
+- Page weight, desktop then phone: home 3310 to 1626 and 3357 to 1129 KB, shelf 2241 to 1584 and 1999 to 911 KB. Measured on this computer, not on the live site.
+- Footer on every page but home is one photo: links on the wall, the name cut into the stone front.
+- New `morning` and `noon` photos are used. `reverse` was no better and `phone-plate` has a smudged band, so both stay unused.
+- Three Codex jobs run in copies without secrets in `~/.cache/rakhlo-jobs`: A loader, `/api/products` and boxes, B bug hunt, groups and 404, C sign-in page. Each writes `CODEX-REPORT.md`. Claude reviews and merges them.
+- Job D, same rules: a 404 page of its own. A loose red string spells 404 and "Pull the string" ties it around a real product.
+- **Logo decided by Adeel: A, "One string"** (docs/ideas/logo-ideas.html). The R is one red string, tied once. Job E draws the final logo, icons and `StringLoader`. Job A's loader keeps its first visit timing but gets this mark.
+- Adeel wants the loader fully animated: twisted thread that rolls as it runs in. Home gets it as a whole page once per session and it ends as the header logo. Between pages a small quick R, only after 150 ms. Job E owns both, job A's first visit loader is not used.
+- Jobs B and C are reviewed and merged on this computer. Checks: types, lint, 16 web tests and one build pass. Job B's fixes: stock counts and failed attempts are compared before saving, repeated checks at the door are refused, staff pages only receive the customer details they need, old order lines can be returned, large totals no longer overflow. Its list of open findings is in the job report. Sign-in has its own route, other private pages too, and wrong addresses answer 404.
+- Jobs A and D are merged too: search, filters, sorting and paging run through `/api/products`, groups through `/api/groups/all`, and the 404 page is the loose red string. `components/shop.tsx` gives a page the whole catalogue, the shelf only gets its own list. Tested with a throwaway Postgres: search with odd input, the whole staff flow from order to refund, stale stock counts, duplicate group names, access by the wrong role. Fixed on the way: a group with a space or "&" in its name had no shelf page.
+- Job E (logo and both loaders) was cut off by a restart and resumed with `pE3.md`. Still to do: merge it, use the new logo on sign-in and the 404 page, check every page, show Adeel the loader and ask before committing or pushing.
+- Adeel's decision on the loaders: once the logo starts it always finishes. Home about 2.4 s fixed (skippable, once per session), between pages one full round of about 0.9 s, only on pages that make you wait. Brief: `pE4.md`.
+- Astra hit its usage limit during job E, reset at 21:37 on 2026-12-27. The next brief is `pE5.md` (art direction, timings, leftovers). Adeel stopped the timer and will say when to start: resume the id in `E.id` with that brief.
+- Job E is merged: logo A "One string" on every page, tab and phone icons, the full page loader on the home page (about 2.6 s, once per visit) and the small loader between slow pages. I kept the rope look while the string pulls the letters in. Checked: types, lint, 20 tests, build, 13 pages at 390, 768, 1024 and 1440 px in Chrome. Not checked: Safari, Firefox, a real phone, real Google sign-in. Everything is uncommitted, waiting for Adeel's yes. The clean test copy is `~/.cache/rakhlo-jobs/clean`, started on port 3196.
+- Account page: Adeel's idea is a chest of drawers seen from the side, opened as stairs, with a ball of the logo string that rolls down when touched and leaves its thread behind. The drawers are the links. First without a cat. Job F, brief `pF.md` in the jobs folder. The big update before it (logo, loaders, sign-in, 404, search) is still uncommitted, he has not said yes to a push.
+- The realism rule from Adeel is at the top of the final brief, `pF2.md`. Session id in `F.id`.
+- Adeel's photo rules (sheen, slight age, placement, shadow, camera) were added in `pF3.md`, same session.
+- Adeel runs his own dev server on localhost:3000 and looks there. Don't start extra servers for him. My preview on 3196 is stopped.
+- Drawers round 1 reviewed: idea, ball, light and motion are good. Sent back in `pF4.md`: joints, chest side, thread, shadows, loading, second click.
+- Drawers finished and merged (round 2): `web/components/account-chest.tsx`, `account-roll.ts`, `account.css`, pictures in `web/public/account/`, originals in `docs/masters/account/`. My own edits after the merge: softer ball shadow that gets lighter with height, title in line with the logo again, more room between labels and chest. Types, lint, 20 tests and a clean build pass. Checked at 360, 390, 768, 1024, 1440 and 1920 wide, quick clicks, turning around halfway, Back and reduced motion. A cat could start the ball through the same button later.
+- Loader fix: the 404 page and the small loader both used a keyframe called `tighten`, which squashed the R. The 404 one is now `lost-tighten`.
+- Adeel approved the push of everything since d1015cc on 2026-12-27.
+- Name plate on My account: Adeel could not tell the title and the name apart. The name and Sign out now sit on a slim paper plate, as tall as a drawer and on one line, hung on red rope from a brass knob. Paper, rope and eyelets are cut from `tag.webp`, the knob is a new Astra photo (job G). Sign out lifts the plate, and only after the server says yes it slips off the knob and falls, then home opens. If it fails the plate stays and the error toast shows. Tested with a faked server reply, not with a real account.

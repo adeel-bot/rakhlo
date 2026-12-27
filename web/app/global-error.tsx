@@ -5,6 +5,7 @@ import "./ledge.css";
 import "./story.css";
 import "./motion.css";
 import "./rooms.css";
+import "./logo.css";
 /** Shown when even the shelves can't load, for example while the database is away. */
 export default function GlobalError() {
   return (

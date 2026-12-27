@@ -1,0 +1,148 @@
+header:has(+ .lost) a {
+  min-width: 44px;
+}
+.lost + .closing nav a { min-height: 44px; }
+.lost {
+  position: relative;
+  isolation: isolate;
+  margin-top: -76px;
+  padding-top: 76px;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  background: var(--label);
+}
+.lost::before {
+  content: "";
+  position: absolute;
+  inset: -14% 0 0;
+  z-index: -1;
+  background: url(/r3/stone.webp) center / max(100%, 220svh) 100% no-repeat;
+  opacity: .55;
+}
+.lost-scene {
+  position: relative;
+  overflow: clip;
+  height: calc(61svh - 76px);
+  min-height: 240px;
+  container-type: size;
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+  place-items: center;
+}
+.lost-loose {
+  width: min(86vw, 277cqh);
+  max-width: none;
+  overflow: visible;
+  transform-origin: center 70%;
+}
+.lost-copy {
+  margin: auto;
+  padding: 32px var(--gap) 24px;
+}
+.lost h1 {
+  font-size: clamp(40px, min(4.6vw, 9svh), 84px);
+  text-wrap: balance;
+}
+.lost p {
+  margin: 16px auto 24px;
+  max-width: none;
+  text-wrap: balance;
+}
+.lost nav, .lost a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+.lost nav {
+  gap: 2vw;
+  flex-wrap: wrap;
+}
+.lost-catch {
+  position: absolute;
+  bottom: 60px;
+  height: calc(100% - 72px);
+  container-type: size;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: end;
+}
+.lost-knot {
+  position: absolute;
+  overflow: visible;
+  top: 62%;
+  transform: translateY(-50%);
+}
+.lost-catch .object {
+  isolation: isolate;
+}
+.lost-label {
+  position: absolute;
+  bottom: 4px;
+  font-size: var(--control);
+  font-weight: 500;
+}
+.lost-label a {
+  background: var(--label);
+  padding: 6px 14px;
+  gap: 12px;
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+}
+@media (scripting: none) {
+  /* Without hydration the streamed sample stays inside its hidden boundary. */
+  @layer base {
+    body > [hidden]:has(> .lost) { display: block !important; }
+  }
+  .lost button { display: none; }
+}
+@media (max-width: 680px) {
+  .lost { margin-top: -64px; padding-top: 64px; }
+  .lost-scene { height: calc(53svh - 64px); }
+  .lost::before { top: -38%; background-position: 36% center; background-size: 235svh 100%; }
+  .lost-loose {
+    width: 108%;
+    transform: translateX(-5%) scaleY(1.43);
+    transform-origin: center;
+  }
+  .lost-copy { padding: 22px 5% 12px; }
+  .lost p { margin: 14px auto 18px; line-height: 1.3; }
+  .lost nav { gap: 6px 28px; }
+  .lost button { width: 100%; }
+}
+.lost-scene:has(.lost-catch) .lost-loose { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .lost-scene:has(.lost-catch) .lost-loose {
+    animation: lost-tighten .5s cubic-bezier(.2,.75,.2,1) both;
+  }
+  .lost-catch {
+    animation: draw-in 1s .32s cubic-bezier(.2,.75,.2,1) both;
+  }
+  .lost-wrap { animation: found .14s .68s both; }
+  .lost-knot mask path { animation: wrap .48s .76s ease-out both; }
+  .lost-tails { animation: found .16s 1.16s both; }
+  .lost-label a {
+    animation: found .24s 1.16s both;
+  }
+}
+@keyframes lost-tighten {
+  0% { opacity: 1; }
+  75% { opacity: 1; transform: scale(1.35,.035); }
+  100% { opacity: 0; transform: scale(1.55,.035) translateX(-25%); }
+}
+@keyframes draw-in {
+  from { transform: translateX(90vw); }
+  to { transform: translateX(0); }
+}
+@keyframes wrap {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes found {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.lost-parcel { position: relative; }

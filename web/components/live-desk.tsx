@@ -136,6 +136,7 @@ export function EditListing({ item, groups }: { item: StockRow; groups: { id: st
             name: v.f0,
             groupId: groups.find((g) => g.name === v.f1)!.id,
             price: Number(v.f2),
+            previousStock: item.stock,
             stock: Number(v.f3),
           });
           if (result.ok) router.push("/seller/products");
@@ -177,7 +178,7 @@ export function Apply({ shop }: { shop?: { name: string; state: string } }) {
     </Panel>
   );
 }
-export function SellerReturns({ rows }: { rows: DeskReturn[] }) {
+export function SellerReturns({ rows }: { rows: Pick<DeskReturn, "id" | "number" | "state" | "productId" | "name" | "reason" | "amount">[] }) {
   return (
     <Jobs
       title="Returns"
@@ -206,7 +207,7 @@ export function SellerReturns({ rows }: { rows: DeskReturn[] }) {
 }
 
 /* Warehouse Staff */
-export function Pack({ order }: { order: DeskOrder }) {
+export function Pack({ order }: { order: Pick<DeskOrder, "id" | "number" | "items"> }) {
   const [checked, check] = useState<string[]>([]);
   const { busy, send } = useSend();
   const router = useRouter();
@@ -264,7 +265,7 @@ export function Stock({ rows }: { rows: StockRow[] }) {
               action="Record count"
               success={"Count saved for " + p.name + "."}
               send={async (v) => {
-                const result = await recordCount({ productId: p.id, stock: Number(v.f0) });
+                const result = await recordCount({ productId: p.id, previousStock: p.stock, stock: Number(v.f0) });
                 if (result.ok) router.refresh();
                 return result;
               }}
@@ -275,13 +276,13 @@ export function Stock({ rows }: { rows: StockRow[] }) {
     </main>
   );
 }
-export function InspectReturn({ item }: { item: DeskReturn }) {
+export function InspectReturn({ item }: { item: Pick<DeskReturn, "id" | "number" | "name" | "productId" | "reason" | "quantity"> }) {
   const router = useRouter();
   const photo = pick(useProducts(), item.productId);
   return (
     <Panel title={"Inspect return " + item.number} kind="sheet" scene={<ObjectPhoto item={photo} size="min(34svh,36vw)" />}>
       <p>
-        {item.name} · The customer says: {item.reason.toLowerCase()}.
+        {item.name} × {item.quantity} · The customer says: {item.reason.toLowerCase()}.
       </p>
       <SampleForm
         fields={[{ label: "Condition", options: [...conditions] }, { label: "Notes for the refund" }]}
@@ -302,7 +303,7 @@ export function InspectReturn({ item }: { item: DeskReturn }) {
 }
 
 /* Delivery Agent */
-export function Stops({ mine, packed }: { mine: DeskOrder[]; packed: DeskOrder[] }) {
+export function Stops({ mine, packed }: { mine: DeskOrder[]; packed: Pick<DeskOrder, "id" | "number" | "city" | "slot">[] }) {
   return (
     <Jobs
       title="Today’s stops"
@@ -320,7 +321,7 @@ export function Stops({ mine, packed }: { mine: DeskOrder[]; packed: DeskOrder[]
           key: o.id,
           ids: ["parcel"],
           ref: String(o.number),
-          name: o.address,
+          name: o.city,
           note: o.slot,
           action: (
             <Do
@@ -365,7 +366,7 @@ export function Delivery({ order }: { order: DeskOrder }) {
         <>
           <p>Let the customer open the box and check each item. They pay only for what is right.</p>
           {order.items.map((i) => (
-            <fieldset className="line" key={i.id}>
+            <fieldset className="line" key={i.id} disabled={busy}>
               <legend>
                 {i.name} × {i.quantity} · {money(i.price * i.quantity)}
               </legend>
@@ -415,6 +416,7 @@ export function Delivery({ order }: { order: DeskOrder }) {
             send={async (v) => {
               const result = await recordFailedAttempt({
                 orderId: order.id,
+                attempts: order.attempts,
                 reason: v.f0 as (typeof failures)[number],
               });
               if (result.ok) router.push("/rider/stops");
@@ -435,7 +437,7 @@ export function Pickups({ rows }: { rows: DeskReturn[] }) {
         key: r.id,
         ids: [r.productId],
         ref: String(r.number),
-        name: r.customer + " · " + r.name,
+        name: r.customer + " · " + r.name + " × " + r.quantity,
         note: r.address + " · " + r.phone,
         action: (
           <Do label="Picked up" busyLabel="Saving..." done={"Return " + r.number + " is with you."} work={() => pickUpReturn(r.id)} />
@@ -541,22 +543,5 @@ export function Refunds({ rows }: { rows: DeskReturn[] }) {
         ),
       }))}
     />
-  );
-}
-export function Groups({ rows }: { rows: { id: string; name: string; products: number }[] }) {
-  return (
-    <main className="desk">
-      <h1>Groups</h1>
-      <JobTable
-        columns={["Group", "Products", "Shelf"]}
-        rows={rows.map((g) => [
-          g.name,
-          g.products,
-          <Link key={g.id} href={"/shelf/" + g.name}>
-            View
-          </Link>,
-        ])}
-      />
-    </main>
   );
 }

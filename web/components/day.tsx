@@ -14,6 +14,12 @@ const hours = [
   ["6 pm", "gold", "Put a record on.", "Turntable and headphones in golden light"],
   ["11 pm", "night", "One more page before bed.", "Cobalt lamp lighting the counter"],
 ] as const;
+const photos = {
+  morning: "/r3/morning.webp",
+  noon: "/r3/noon.webp",
+  gold: "/gold.webp",
+  night: "/r3/night-on.webp",
+};
 const evening = 2;
 
 export function Day() {
@@ -117,7 +123,7 @@ export function Day() {
                   <Image fill sizes="100vw" quality={90} src="/off.webp" alt="" />
                 )}
                 <div className="frameLight" ref={image === "night" ? lamp : undefined}>
-                  <Image fill sizes="100vw" quality={90} src={image === "night" ? "/r3/night-on.webp" : "/" + image + ".webp"} alt={description} />
+                  <Image fill sizes="100vw" quality={90} src={photos[image]} alt={description} />
                 </div>
                 {i === evening && (
                   <Turntable

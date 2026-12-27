@@ -1,7 +1,10 @@
+"use client";
+
+import { useContext, useEffect } from "react";
+import { Waiting } from "../components/page-loader";
+
 export default function Loading() {
-  return (
-    <main className="stage status" aria-busy="true">
-      <p role="status">Setting out the counter…</p>
-    </main>
-  );
+  const begin = useContext(Waiting);
+  useEffect(begin, [begin]);
+  return null;
 }

@@ -3,21 +3,24 @@ import Link from "next/link";
 import { Search, UserRound } from "lucide-react";
 import { useState } from "react";
 import { ObjectPhoto } from "./scene";
-import { groups, brand, money, pick } from "./catalogue";
+import { useGroups } from "./shop-menu";
+import { Logo } from "./logo";
+import { money, pick } from "./catalogue";
 import { Keep, Tag, useBag, useProducts } from "./shared";
 export function Header() {
+  const groups = useGroups();
   const { count } = useBag();
   return (
     <header>
       <Link href="/" className="brand">
-        {brand}
+        <Logo />
       </Link>
       <Link aria-label="Search" href="/shelf">
         <Search size={21} strokeWidth={1.75} />
       </Link>
       <nav>
         {groups.map((g) => (
-          <Link key={g} href={"/shelf/" + g}>
+          <Link key={g} href={"/shelf/" + encodeURIComponent(g)}>
             {g}
           </Link>
         ))}

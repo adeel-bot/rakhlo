@@ -1,12 +1,14 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { Logo } from "./logo";
 import Link from "next/link";
 import Image from "next/image";
 import { Power } from "lucide-react";
-import { brand, groups } from "./catalogue";
+import { useGroups } from "./shop-menu";
+import { brand } from "./catalogue";
 import { useLamp } from "./motion";
-const columns = [
-  ["Shop", groups.map((g) => [g, "/shelf/" + g])],
+const columns = (groups: string[]) => [
+  ["Shop", groups.map((g) => [g, "/shelf/" + encodeURIComponent(g)])],
   [
     "Your orders",
     [
@@ -26,6 +28,7 @@ const columns = [
   ],
 ] as const;
 export function Closing({ compact = false }: { compact?: boolean }) {
+  const groups = useGroups();
   const [on, set] = useState(true);
   const [arrived, arrive] = useState(false);
   const photo = useRef<HTMLDivElement>(null);
@@ -70,7 +73,7 @@ export function Closing({ compact = false }: { compact?: boolean }) {
         </button>
       </div>
       <nav aria-label="Footer">
-        {columns.map(([title, links]) => (
+        {columns(groups).map(([title, links]) => (
           <div key={title}>
             <h3>{title}</h3>
             {links.map(([name, url]) => (
@@ -83,7 +86,7 @@ export function Closing({ compact = false }: { compact?: boolean }) {
       </nav>
       <div className="engraving">
         <Link href="/" className="brand">
-          {brand}
+          <Logo finish="engraved" />
         </Link>
         <p>Student project. Products and prices are examples.</p>
       </div>

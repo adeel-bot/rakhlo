@@ -1,7 +1,8 @@
 "use client";
-import { Suspense, useRef, useState } from "react";
+import { AccountChest } from "./account-chest";
+import { useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { createAuthClient } from "better-auth/react";
 import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
@@ -16,7 +17,7 @@ import type { Role } from "../server/rules";
 import type { MyOrder } from "../server/my-orders";
 import { cancelOrder } from "../server/order-actions";
 
-const auth = createAuthClient();
+export const auth = createAuthClient();
 const workplaces: Partial<Record<Role, [string, string]>> = {
   Seller: ["/seller/today", "My shop"],
   "Warehouse Staff": ["/warehouse/queue", "Warehouse"],
@@ -26,54 +27,18 @@ const workplaces: Partial<Record<Role, [string, string]>> = {
 type Address = { id: string; label: string };
 const lost = "That didn’t work. Check your connection and try again.";
 
-/** Says what happened when Google sent the visitor back without signing in. */
-function SignInProblem() {
-  const error = useSearchParams().get("error");
-  if (!error) return null;
-  return (
-    <p role="alert">
-      <strong>
-        {error === "access_denied"
-          ? "You cancelled the Google sign-in."
-          : "Google sign-in didn’t finish. Please try again."}
-      </strong>
-    </p>
-  );
-}
-export function LiveSignIn({ ready, next }: { ready: boolean; next: string }) {
-  const [busy, setBusy] = useState(false);
-  async function signIn() {
-    setBusy(true);
-    const { error } = await auth.signIn
-      .social({
-        provider: "google",
-        callbackURL: next,
-        errorCallbackURL: next === "/checkout" ? "/signin/checkout" : "/signin",
-      })
-      .catch(() => ({ error: true }));
-    // On success the browser is already leaving for Google.
-    if (error) {
-      toast.error("Google sign-in didn’t open. Please try again.");
-      setBusy(false);
-    }
-  }
-  return (
-    <Panel title="Sign in" scene={<Parcel />}>
-      <Suspense>
-        <SignInProblem />
-      </Suspense>
-      <p>See your orders and addresses. What you kept stays on your counter.</p>
-      <button disabled={!ready || busy} onClick={signIn}>
-        {busy && <Loader2 className="animate-spin" />}
-        {busy ? "Opening Google..." : ready ? "Continue with Google" : "Google sign-in isn’t set up yet"}
-      </button>
-    </Panel>
-  );
-}
 export function LiveAccount({ name, role }: { name: string; role: Role }) {
   const work = workplaces[role];
   const [busy, setBusy] = useState(false);
+  const [gone, setGone] = useState(false);
+  const left = useRef(false);
   const router = useRouter();
+  function leave() {
+    if (left.current) return;
+    left.current = true;
+    router.push("/");
+    router.refresh();
+  }
   async function signOut() {
     setBusy(true);
     const { error } = await auth.signOut().catch(() => ({ error: true }));
@@ -82,22 +47,18 @@ export function LiveAccount({ name, role }: { name: string; role: Role }) {
       setBusy(false);
       return;
     }
-    router.push("/");
-    router.refresh();
+    // The name plate drops first. The timer only helps if its animation never ends.
+    setGone(true);
+    setTimeout(leave, 1500);
   }
   return (
-    <Panel title="My account" scene={<ObjectPhoto item={samples[1]} size="min(36svh,40vw)" />}>
-      <h3>{name}</h3>
-      {work && <Link href={work[0]}>{work[1]}</Link>}
-      <Link href="/orders">My orders</Link>
-      <Link href="/addresses">Delivery addresses</Link>
-      <Link href="/counter">My counter</Link>
-      {role === "Customer" && <Link href="/seller/apply">Apply to sell</Link>}
-      <button disabled={busy} onClick={signOut}>
+    <AccountChest name={name} work={work} apply={role === "Customer"}
+      state={gone ? "gone" : busy ? "busy" : undefined} onGone={leave}>
+      <button className="plain" disabled={busy} onClick={signOut}>
         {busy && <Loader2 className="animate-spin" />}
-        {busy ? "Signing out..." : "Sign out"}
+        {busy ? "Leaving..." : "Sign out"}
       </button>
-    </Panel>
+    </AccountChest>
   );
 }
 function AddAddress() {

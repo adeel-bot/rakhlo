@@ -89,6 +89,7 @@ export function settleDelivery(
   const known = new Set(items.map((item) => item.id));
   if (
     !items.length ||
+    checkedIds.length !== checked.size ||
     checked.size !== known.size ||
     [...known].some((id) => !checked.has(id))
   )
@@ -109,7 +110,9 @@ export function settleDelivery(
 
 export const maxAttempts = 2;
 /** Rule 9: the second failed attempt cancels the order. */
-export function failDelivery(state: OrderState, attemptsSoFar: number) {
+export function failDelivery(state: OrderState, attemptsSoFar: number, expected = attemptsSoFar) {
+  if (attemptsSoFar !== expected)
+    throw new RuleError("An attempt was already recorded. Reload before trying again.");
   if (state !== "With Rider")
     throw new RuleError("Only an order with the rider can have a failed attempt.");
   const attempts = attemptsSoFar + 1;

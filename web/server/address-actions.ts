@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { attempt, requireRole } from "./access";
 import { getDb } from "./db";
+import { RuleError } from "./rules";
 import { addresses } from "./schema";
 
 const line = z.string().trim().min(1).max(100);
@@ -26,9 +27,12 @@ export async function removeAddress(id: string) {
   return attempt(async () => {
     const addressId = z.uuid().parse(id);
     const me = await requireRole();
-    await getDb()
+    const removed = await getDb()
       .delete(addresses)
-      .where(and(eq(addresses.id, addressId), eq(addresses.userId, me.id)));
+      .where(and(eq(addresses.id, addressId), eq(addresses.userId, me.id)))
+      .returning({ id: addresses.id });
+    if (!removed.length) throw new RuleError("That address was not found.");
     revalidatePath("/addresses");
+    revalidatePath("/checkout");
   });
 }

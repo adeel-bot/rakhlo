@@ -1,6 +1,23 @@
+"use client";
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import type { Product } from "./catalogue";
+
+/**
+ * Gives the shadow its picture once the photo is here. CSS pictures ignore
+ * lazy loading, so naming it earlier would fetch every photo on the page.
+ */
+export function shareWithShadow(name: string) {
+  return (img: HTMLImageElement | null) => {
+    if (!img) return;
+    const share = () =>
+      img.parentElement?.style.setProperty(name, "url(" + img.getAttribute("src") + ")");
+    if (img.complete && img.naturalWidth) share();
+    img.addEventListener("load", share);
+    return () => img.removeEventListener("load", share);
+  };
+}
+const toObject = shareWithShadow("--img");
 
 export function ObjectPhoto({
   item,
@@ -17,13 +34,14 @@ export function ObjectPhoto({
       className="object"
       style={
         {
-          "--img": "url(" + src + ")",
+          ...(small ? {} : { "--img": "url(" + src + ")" }),
           "--ratio": item.width / item.height,
           "--size": size,
         } as CSSProperties
       }
     >
       <Image
+        ref={small ? toObject : undefined}
         unoptimized
         src={src}
         alt={item.name}

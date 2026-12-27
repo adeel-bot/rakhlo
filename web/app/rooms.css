@@ -142,7 +142,7 @@
 }
 .sheet input:not([type="radio"], [type="checkbox"]),
 .sheet select {
-  background: #fff;
+  background: var(--label);
 }
 .copy fieldset.line {
   padding: 16px 0 6px;
@@ -205,22 +205,6 @@
   .ledge .object,
   .ledge article:has(a[href="/product/pen"]) .object {
     height: min(var(--size), calc(13.5vw / var(--ratio)));
-  }
-  .edgeLabel {
-    max-width: calc(100% - 10px);
-    width: auto;
-  }
-}
-@media (min-width: 851px) and (max-width: 1720px) {
-  .edgeLabel {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding-bottom: 0;
-  }
-  .edgeLabel button {
-    border: 0;
-    border-top: 1px solid var(--counter-edge);
   }
 }
 @media (max-width: 850px) {

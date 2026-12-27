@@ -1,0 +1,232 @@
+.wordmark {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--ink);
+}
+.string-mark {
+  color: var(--string);
+}
+.wordmark[data-finish="light"] {
+  color: var(--label);
+}
+.wordmark:is([data-finish="mono"], [data-finish="engraved"]),
+.wordmark:is([data-finish="mono"], [data-finish="engraved"]) .string-mark {
+  color: inherit;
+}
+/* Match the old type's advance without changing the bar or its hit targets. */
+header .brand,
+.signin .brand {
+  width: 3.5em;
+}
+.engraving .brand {
+  display: grid;
+  place-items: center;
+  color: #100c09;
+  filter: drop-shadow(0 -1px 1px #0009) drop-shadow(0 max(1.5px, 0.009em) max(0.6px, 0.004em) #ffcf8f80);
+  transition: filter 1.6s, color 1.6s;
+}
+.engraving .wordmark {
+  width: 94vw;
+}
+.compact .engraving .wordmark {
+  width: 3.55em;
+}
+.closing[data-on="false"] .engraving .brand {
+  color: #080b10;
+  filter: drop-shadow(0 -1px 1px #0009) drop-shadow(0 max(1.5px, 0.008em) max(0.6px, 0.004em) #a9c3dc66);
+}
+
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  overflow: clip;
+  pointer-events: none;
+  background: var(--wall);
+}
+.page-loader[data-leaving] .string-loader { visibility: hidden; }
+.page-loader[data-leaving] {
+  animation: leave-counter 150ms forwards;
+}
+@keyframes leave-counter {
+  to { opacity: 0; }
+}
+.string-loader {
+  --round: 0.9s;
+  --repeat: infinite;
+  width: 120px;
+  color: var(--ink);
+}
+@media (max-width: 760px) {
+  .string-loader { width: 96px; }
+
+}
+.string-loader svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.knot {
+  transform-origin: 90px 182px;
+  animation-name: tighten;
+}
+.draw, .overpass {
+  stroke-dasharray: 100 220;
+}
+.lead .draw { animation-name: feed; }
+.bowl .draw { animation-name: wind; }
+.leg .draw { animation-name: turn; }
+.overpass { animation-name: cross; stroke-dasharray: 50 220; }
+.tail .draw { animation-name: release; }
+.plies, .thread > use { animation-name: flatten; }
+.plies path, .rope path + path { animation-name: twist; }
+.string-loader :is(.draw, .overpass, .plies, .plies path, .rope path, .thread > use, .knot, .signature, .wipe, .sweep, .leg, .lead) {
+  animation-duration: var(--round);
+  animation-delay: var(--seek, 0s);
+  animation-play-state: var(--play, running);
+  animation-iteration-count: var(--repeat);
+  animation-fill-mode: both;
+  animation-timing-function: linear;
+}
+@keyframes feed {
+  0% { stroke-dashoffset: 101; }
+  2% { stroke-dashoffset: 29; }
+  9% { stroke-dashoffset: 5; }
+  13% { stroke-dashoffset: 0; }
+  16% { stroke-dashoffset: -73; }
+  22% { stroke-dashoffset: -96; }
+  29%, 100% { stroke-dashoffset: -101; }
+}
+@keyframes wind {
+  0%, 13% { stroke-dashoffset: 103; }
+  19% { stroke-dashoffset: 74; }
+  30% { stroke-dashoffset: 33; }
+  36% { stroke-dashoffset: 9; }
+  40%, 72% { stroke-dashoffset: 0; }
+  87%, 100% { stroke-dashoffset: var(--unwind, -103); }
+}
+@keyframes turn {
+  0%, 40% { stroke-dashoffset: 105; }
+  46% { stroke-dashoffset: 74; }
+  54% { stroke-dashoffset: 10; }
+  57%, 87% { stroke-dashoffset: 0; }
+  94%, 100% { stroke-dashoffset: var(--unwind, -105); }
+}
+@keyframes cross {
+  0%, 42% { stroke-dashoffset: 50; }
+  46% { stroke-dashoffset: 24; }
+  51.25%, 100% { stroke-dashoffset: -18; }
+}
+@keyframes release {
+  0%, 78% { stroke-dashoffset: 101; }
+  84% { stroke-dashoffset: 94; }
+  90% { stroke-dashoffset: 32; }
+  94% { stroke-dashoffset: 0; }
+  99% { stroke-dashoffset: -28; }
+  100% { stroke-dashoffset: -101; }
+}
+@keyframes flatten {
+  0%, 52% { opacity: var(--shade, 1); }
+  78%, 100% { opacity: calc(var(--return, 1) * var(--shade, 1)); }
+  62%, 72% { opacity: 0; }
+}
+@keyframes twist {
+  from { stroke-dashoffset: var(--phase, 0); }
+  to { stroke-dashoffset: calc(var(--phase, 0) - 324); }
+}
+@keyframes tighten {
+  0%, 52% { transform: scale(1.035); }
+  63%, 100% { transform: scale(1); }
+}
+.leg {
+  transform-origin: -6px 107px;
+  animation-name: settle-end;
+}
+@keyframes settle-end {
+  0%, 50%, 59%, 100% { transform: rotate(0); }
+  55% { transform: rotate(-3deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .string-loader * { animation: none !important; }
+  .lead, .tail, .plies, .thread > use { display: none; }
+  .overpass { stroke-dashoffset: -18; }
+}
+
+.opening {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: clip;
+  place-items: center;
+}
+.opening[data-active] { display: grid; }
+body:has(.opening[data-active]) :is(main, footer) { interactivity: inert; }
+body:has(.opening[data-active]) .hero .wordmark { visibility: hidden; }
+.opening .stage {
+  position: absolute;
+  inset: 0;
+}
+/* Bring the stone up behind the knot. The horizon clears the bowl. */
+.opening .stage::before {
+  background-position: center bottom;
+  background-size: 100% 136%;
+}
+.opening .handover {
+  --unwind: 0;
+  --return: 0;
+  --size-knot: 1.035;
+  position: absolute;
+  bottom: 20%;
+  width: min(82vw, 880px, 110svh);
+  transform-origin: top left;
+}
+@media (max-width: 680px) and (orientation: portrait) {
+  .opening .stage::before { background-size: 100% 165%; }
+  .opening .handover {
+    --size-knot: 2.55;
+    bottom: 32%;
+    width: 86vw;
+  }
+}
+.handover .string-loader {
+  --round: 2s;
+  --repeat: 1;
+  width: 100%;
+}
+.handover > [aria-hidden] { display: none; }
+.opening[data-active="tied"] .string-loader svg { display: none; }
+.opening[data-active="tied"] .handover > [aria-hidden] { display: block; }
+.opening :is(.knot, .signature) {
+  transform-origin: 90px 182px;
+  animation-name: sign;
+}
+.opening :is(.plies, .thread > use) { animation-name: smooth-thread; }
+.wipe { animation-name: write-name; }
+.sweep { animation-name: pull-end; }
+@keyframes smooth-thread {
+  0%, 58% { opacity: var(--shade, 1); }
+  68%, 100% { opacity: 0; }
+}
+@keyframes sign {
+  0%, 57% { transform: translateX(374px) scale(var(--size-knot)); }
+  58% { transform: translateX(374px) scale(var(--size-knot)); animation-timing-function: cubic-bezier(.4,0,.2,1); }
+  73%, 100% { transform: none; }
+}
+@keyframes write-name {
+  0%, 62% { transform: translateX(0); }
+  75%, 100% { transform: translateX(845px); }
+}
+@keyframes pull-end {
+  0%, 60% { stroke-dashoffset: 15; }
+  75%, 100% { stroke-dashoffset: -101; }
+}
+/* Without React's reveal script the streamed home section stays hidden. */
+@media (scripting: none) {
+  @layer base {
+    body > div[hidden]:has(> .opening) { display: block !important; }
+  }
+}

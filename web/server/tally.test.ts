@@ -39,3 +39,10 @@ test("a day starts at midnight in Pakistan", () => {
   assert.equal(pakistanDay(new Date("2027-01-01T10:00:00Z"), 1), "2026-12-31");
   assert.equal(startOfDay("2026-12-28").toISOString(), "2026-12-27T19:00:00.000Z");
 });
+
+test("43 five-piece sales at the listing limit exceed a 32-bit total", () => {
+  const amount = 43 * 5 * 9_999_999;
+  const result = tally([line("lamp", "kept", amount, 215)]);
+  assert.equal(result.parts.kept, 2_149_999_785);
+  assert.equal(result.products[0].amount, result.ordered);
+});

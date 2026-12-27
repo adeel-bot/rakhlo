@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { calm } from "./motion";
 import { tunes } from "./record";
@@ -25,6 +25,17 @@ export function Turntable({
   onToggle: () => void;
 }) {
   const svg = useRef<SVGSVGElement>(null);
+  // The arm waits until the page itself has loaded.
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const go = () => setReady(true);
+    if (document.readyState === "complete") {
+      const soon = setTimeout(go);
+      return () => clearTimeout(soon);
+    }
+    window.addEventListener("load", go);
+    return () => window.removeEventListener("load", go);
+  }, []);
   const spin = useRef<gsap.core.Tween | null>(null);
   const arm = useRef({ swing: rest });
 
@@ -138,10 +149,10 @@ export function Turntable({
         <path d="M985 586V573" stroke="#f0d9b5" strokeWidth="2" strokeLinecap="round" />
       </g>
       <g className="arm" opacity="0">
-        <image href="/arm-plate.webp" x="1100" y="515" width="130" height="135" />
+        <image href={ready ? "/arm-plate.webp" : undefined} x="1100" y="515" width="130" height="135" />
         <g className="turn">
           <svg className="pose" x="1010" y="515" width="200" height="135" viewBox="0 0 200 135">
-            <image href="/arm-swing.webp" width="1400" height="270" />
+            <image href={ready ? "/arm-swing.webp" : undefined} width="1400" height="270" />
           </svg>
         </g>
       </g>

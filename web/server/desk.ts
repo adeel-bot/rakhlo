@@ -25,6 +25,7 @@ async function findOrders(where: SQL | undefined, newestFirst = false) {
     number: o.number,
     state: o.state,
     name: o.fullName,
+    city: o.city,
     address: `${o.street}, ${o.city}`,
     phone: o.phone,
     slot: o.deliverySlot,
@@ -101,13 +102,20 @@ export async function returnsIn(states: ReturnState[], only: { ownerId?: string;
         only.id ? eq(returns.id, only.id) : undefined,
       ),
     )
-    .orderBy(asc(returns.createdAt))
+    .orderBy(desc(eq(returns.state, "Requested")), asc(returns.createdAt))
     .limit(100);
   return rows.map(({ price, quantity, street, city, ...r }) => ({
     ...r,
     quantity,
     amount: price * quantity,
     address: `${street}, ${city}`,
+  }));
+}
+// Client components receive every prop in the page response, even unused fields.
+export async function sellerReturns(ownerId: string) {
+  const rows = await returnsIn(["Requested", "Approved", "Picked Up", "Inspected", "Refunded", "Rejected"], { ownerId });
+  return rows.map(({ id, number, state, productId, name, reason, amount }) => ({
+    id, number, state, productId, name, reason, amount,
   }));
 }
 export type DeskReturn = Awaited<ReturnType<typeof returnsIn>>[number];
