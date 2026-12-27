@@ -1,6 +1,7 @@
 "use client";
 import { totalPrice } from "./totals";
-import { createContext, useContext, useState, useId } from "react";
+import { emptyBag, readBag, watchBag, writeBag } from "./bag";
+import { createContext, useContext, useId, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { AlertDialog, Dialog } from "radix-ui";
@@ -9,32 +10,44 @@ import { products, money, type Product } from "./catalogue";
 import { ObjectPhoto } from "./scene";
 type Bag = Record<string, number>;
 const BagContext = createContext<{
+  products: Product[];
   bag: Bag;
   change: (item: Product, n: number) => void;
+  clear: () => void;
 } | null>(null);
-export function Store({ children }: { children: React.ReactNode }) {
-  const [bag, set] = useState<Bag>({});
+export function Store({
+  catalogue,
+  children,
+}: {
+  catalogue: Product[];
+  children: React.ReactNode;
+}) {
+  const bag = useSyncExternalStore(watchBag, readBag, emptyBag);
   function change(item: Product, n: number) {
     if (n < 0 || n > Math.min(5, item.stock)) return;
-    set((prev) => ({ ...prev, [item.id]: n }));
+    writeBag({ ...bag, [item.id]: n });
     toast.success(
       n ? item.name + " on your counter × " + n : item.name + " put back",
     );
   }
   return (
-    <BagContext.Provider value={{ bag, change }}>
+    <BagContext.Provider
+      value={{ products: catalogue, bag, change, clear: () => writeBag({}) }}
+    >
       {children}
-      <Toaster position="bottom-left" />
+      <Toaster position="top-center" offset={84} mobileOffset={76} />
     </BagContext.Provider>
   );
 }
+export const useProducts = () => useContext(BagContext)!.products;
 export function useBag() {
-  const { bag, change } = useContext(BagContext)!;
+  const { products, bag, change, clear } = useContext(BagContext)!;
   const items = products.filter((p) => bag[p.id] > 0);
   return {
     bag,
     items,
     change,
+    clear,
     count: items.reduce((s, p) => s + bag[p.id], 0),
     total: totalPrice(items, bag),
   };
@@ -62,7 +75,10 @@ export function Confirm({
   what,
   onConfirm,
   detail = "This cannot be undone.",
+  calm = false,
 }: {
+  /** For a confirmed step that is not destructive. */
+  calm?: boolean;
   action: string;
   what: string;
   onConfirm: () => void;
@@ -70,7 +86,7 @@ export function Confirm({
 }) {
   return (
     <AlertDialog.Root>
-      <AlertDialog.Trigger className="danger">{action}</AlertDialog.Trigger>
+      <AlertDialog.Trigger className={calm ? undefined : "danger"}>{action}</AlertDialog.Trigger>
       <AlertDialog.Portal>
         <AlertDialog.Overlay className="veil" />
         <AlertDialog.Content className="modal">
@@ -80,7 +96,9 @@ export function Confirm({
           </AlertDialog.Description>
           <div className="row">
             <AlertDialog.Cancel className="plain">Cancel</AlertDialog.Cancel>
-            <AlertDialog.Action className="danger" onClick={onConfirm}>
+            <AlertDialog.Action
+              className={calm ? undefined : "danger"}
+              onClick={onConfirm}>
               {action}
             </AlertDialog.Action>
           </div>
@@ -225,7 +243,7 @@ export function Panel({
 /** A small piece of the counter with the real items on it, for staff lists. */
 export function Stand({ ids }: { ids: string[] }) {
   const items = ids.flatMap((id) => products.find((p) => p.id === id) ?? []);
-  const tallest = Math.max(...items.map((p) => p.cm));
+  const tallest = Math.max(1, ...items.map((p) => p.cm));
   return (
     <span className="stage standTile" aria-hidden="true">
       {ids[0] === "parcel" ? (

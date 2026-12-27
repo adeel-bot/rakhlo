@@ -450,3 +450,35 @@
     white-space: normal;
   }
 }
+.job h3 small {
+  margin-top: 4px;
+  font-weight: 400;
+}
+.quiet {
+  font-size: var(--product);
+  color: var(--ink-soft);
+}
+/* The loading screen stands alone, without a header above it. */
+.status[aria-busy] {
+  margin-top: 0;
+}
+@media (max-width: 760px) {
+  .job > .row,
+  .job > button {
+    grid-column: 2;
+    margin: 8px 0 12px;
+    justify-self: start;
+  }
+  .job:has(> .row, > button) .standTile {
+    height: 100%;
+    min-height: 124px;
+  }
+}
+.person {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .desk td:nth-child(2) {
+    white-space: normal;
+  }
+}

@@ -2,24 +2,26 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { products } from "./catalogue";
+import type { Product } from "./catalogue";
+import { useProducts } from "./shared";
 import { ObjectPhoto } from "./scene";
 
-const line = [...products].sort((a, b) => a.cm - b.cm);
-const last = line.length - 1;
 /** Height at a point along the shelf, read between the two nearest products. */
-function heightAt(progress: number) {
+function heightAt(line: Product[], progress: number) {
+  if (line.length < 2) return line[0]?.cm ?? 0;
+  const last = line.length - 1;
   const place = progress * last;
   const i = Math.min(last - 1, Math.floor(place));
   return line[i].cm + (line[i + 1].cm - line[i].cm) * (place - i);
 }
 export function Skyline() {
+  const line = [...useProducts()].sort((a, b) => a.cm - b.cm);
   const ruler = useRef<HTMLInputElement>(null);
   const reading = useRef<HTMLOutputElement>(null);
   function read() {
     const el = viewport.current!;
     const progress = el.scrollLeft / (el.scrollWidth - el.clientWidth || 1);
-    const text = Math.round(heightAt(Math.min(1, Math.max(0, progress)))) + " cm";
+    const text = Math.round(heightAt(line, Math.min(1, Math.max(0, progress)))) + " cm";
     ruler.current!.value = String(progress * 1000);
     ruler.current!.setAttribute("aria-valuetext", text);
     reading.current!.textContent = text;
@@ -33,7 +35,7 @@ export function Skyline() {
   return (
     <section className="sky">
       <div className="skyTools">
-        <output ref={reading}>{line[0].cm} cm</output>
+        <output ref={reading}>{line[0]?.cm ?? 0} cm</output>
         <input
           ref={ruler}
           type="range"
@@ -41,7 +43,7 @@ export function Skyline() {
           max="1000"
           defaultValue="0"
           aria-label="Move along the shelf by height"
-          aria-valuetext={line[0].cm + " cm"}
+          aria-valuetext={(line[0]?.cm ?? 0) + " cm"}
           onChange={(e) => {
             const el = viewport.current!;
             el.scrollLeft =

@@ -56,12 +56,14 @@ const returnMoves: Record<ReturnState, readonly ReturnState[]> = {
   Rejected: [],
 };
 export function moveOrder(from: OrderState, to: OrderState) {
+  if (from === to) throw new RuleError(`This order is already ${to}.`);
   if (!orderMoves[from].includes(to))
     throw new RuleError(`An order that is ${from} cannot become ${to}.`);
   return to;
 }
 /** Rule 8 is in this table: only an Inspected return can be Refunded. */
 export function moveReturn(from: ReturnState, to: ReturnState) {
+  if (from === to) throw new RuleError(`This return is already ${to}.`);
   if (!returnMoves[from].includes(to))
     throw new RuleError(`A return that is ${from} cannot become ${to}.`);
   return to;

@@ -1,9 +1,9 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { products, groups, money, type Product } from "./catalogue";
+import { groups, money, pick, type Product } from "./catalogue";
 import { ObjectPhoto } from "./scene";
-import { Keep, Tag, useBag, Bench, Popup } from "./shared";
+import { Keep, Tag, useBag, useProducts, Bench, Popup } from "./shared";
 
 const perRow = 6;
 function drawnWidth(p: Product) {
@@ -14,6 +14,7 @@ export function Shelf({ initial = "" }: { initial?: string }) {
     [group, filter] = useState(initial),
     [order, sort] = useState("Shelf order");
   const { bag } = useBag();
+  const products = useProducts();
   const list = groups
     .flatMap((g) => products.filter((p) => p.group === g))
     .filter(
@@ -146,8 +147,8 @@ export function Shelf({ initial = "" }: { initial?: string }) {
 export function ProductView({ item }: { item: Product }) {
   const [compare, set] = useState(false);
   const { bag } = useBag();
-  const mug = products[2],
-    reference = item === mug ? products[0] : mug;
+  const products = useProducts();
+  const reference = pick(products, item.id === "mug" ? "lamp" : "mug");
   const objects = compare ? [item, reference] : [item];
   const max = Math.max(...objects.map((p) => p.cm));
   const width = objects.reduce(

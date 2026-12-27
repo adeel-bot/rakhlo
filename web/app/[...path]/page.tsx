@@ -1,10 +1,13 @@
 import { Closing } from "../../components/closing";
 import { notFound } from "next/navigation";
-import { products, groups } from "../../components/catalogue";
+import { groups } from "../../components/catalogue";
+import { isLive, loadCatalogue } from "../../server/catalogue";
+import { livePage } from "./live";
 import { Header } from "../../components/hero";
 import { Shelf, ProductView } from "../../components/shelf";
 import { screens } from "../../components/screens";
-import { Work, type Desk } from "../../components/work";
+import type { Desk } from "../../components/desks";
+import { Work } from "../../components/work";
 import { routes } from "../../components/routes";
 export default async function Page({
   params,
@@ -12,10 +15,15 @@ export default async function Page({
   params: Promise<{ path: string[] }>;
 }) {
   const path = (await params).path;
+  const products = await loadCatalogue();
   const [area, section, id] = path;
   const route = path.join("/");
   const item = products.find((p) => p.id === section);
   let content = Object.hasOwn(screens, route) ? screens[route] : null;
+  const live =
+    isLive() && !["shelf", "product"].includes(area)
+      ? await livePage(path)
+      : null;
   if (
     area === "shelf" &&
     path.length <= 2 &&
@@ -37,6 +45,7 @@ export default async function Page({
         products.some((p) => p.id === id)))
   )
     content = <Work role={area as Desk} page={section} id={id} />;
+  content = live ?? content;
   if (!content) notFound();
   const staff = ["seller", "warehouse", "rider", "admin"].includes(area);
   return (

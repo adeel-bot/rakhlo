@@ -1,5 +1,6 @@
 "use server";
 import { and, eq } from "drizzle-orm";
+import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { attempt, requireRole } from "./access";
 import { getDb } from "./db";
@@ -58,6 +59,7 @@ export async function decideShop(input: z.input<typeof decision>) {
           .set({ role: "Seller" })
           .where(and(eq(user.id, shop.ownerId), eq(user.role, "Customer")));
     });
+    revalidatePath("/", "layout");
   });
 }
 export async function updateListing(input: z.input<typeof listing>) {
@@ -72,6 +74,7 @@ export async function updateListing(input: z.input<typeof listing>) {
       .where(and(eq(products.id, productId), eq(products.shopId, shop.id)))
       .returning({ id: products.id });
     if (!changed.length) throw new RuleError("That product was not found.");
+    revalidatePath("/", "layout");
   });
 }
 export async function recordCount(input: z.input<typeof count>) {
@@ -84,6 +87,7 @@ export async function recordCount(input: z.input<typeof count>) {
       .where(eq(products.id, productId))
       .returning({ id: products.id });
     if (!changed.length) throw new RuleError("That product was not found.");
+    revalidatePath("/", "layout");
   });
 }
 export async function changeRole(input: z.input<typeof roleChange>) {

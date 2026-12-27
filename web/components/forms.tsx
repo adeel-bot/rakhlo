@@ -27,12 +27,17 @@ export function SampleForm({
   success,
   after,
   onSave,
+  send,
 }: {
   fields: Field[];
   action: string;
   success: string;
   after?: [string, string];
   onSave?: (v: Record<string, string>) => void;
+  /** Sends to the server. A failed send keeps what was typed. */
+  send?: (
+    v: Record<string, string>,
+  ) => Promise<{ ok: true } | { ok: false; message: string }>;
 }) {
   const id = useId();
   const [done, set] = useState<Record<string, string> | null>(null);
@@ -109,7 +114,16 @@ export function SampleForm({
   return (
     <form
       noValidate
-      onSubmit={handleSubmit((v) => {
+      onSubmit={handleSubmit(async (v) => {
+        if (send) {
+          const result = await send(v).catch(() => ({
+            ok: false as const,
+            message: "That didn’t work. Check your connection and try again.",
+          }));
+          if (result.ok) toast.success(success);
+          else toast.error(result.message);
+          return;
+        }
         onSave?.(v);
         set(v);
         toast.success(success);
@@ -130,8 +144,8 @@ export function SampleForm({
             {options ? (
               <select {...props}>
                 <option value="">Choose one</option>
-                {options.map((o) => (
-                  <option key={o}>{o}</option>
+                {options.map((o, n) => (
+                  <option key={n}>{o}</option>
                 ))}
               </select>
             ) : kind === "file" ? (

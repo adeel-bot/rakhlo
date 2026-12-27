@@ -7,11 +7,12 @@ export const groups = [
   "Listen",
   "Work",
 ] as const;
-export const money = (n: number) => "Rs " + n.toLocaleString("en-US");
+/** The space cannot break, so a price always stays on one line. */
+export const money = (n: number) => "Rs\u00a0" + n.toLocaleString("en-US");
 export type Product = {
   id: string;
   name: string;
-  group: (typeof groups)[number];
+  group: string;
   width: number;
   height: number;
   cm: number;
@@ -285,3 +286,9 @@ export const products: Product[] = [
     material: "ABS",
   },
 ];
+/** A product by name of its photo. One that is no longer listed shows as sold out. */
+export const pick = (from: Product[], id: string): Product =>
+  from.find((p) => p.id === id) ?? {
+    ...products.find((p) => p.id === id)!,
+    stock: 0,
+  };

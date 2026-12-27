@@ -15,31 +15,8 @@ import {
 } from "./shared";
 import { SampleForm } from "./forms";
 import { Inspect } from "./customer";
+import { desks, type Desk } from "./desks";
 
-export const desks = {
-  seller: [
-    "Seller",
-    "Today",
-    "Products",
-    "Add",
-    "Edit",
-    "Orders",
-    "Returns",
-    "Apply",
-  ],
-  warehouse: ["Warehouse Staff", "Queue", "Pack", "Stock", "Inspect"],
-  rider: ["Delivery Agent", "Stops", "Delivery", "Failed", "Pickups"],
-  admin: [
-    "Administrator",
-    "Today",
-    "Users",
-    "Approvals",
-    "Orders",
-    "Refunds",
-    "Groups",
-  ],
-};
-export type Desk = keyof typeof desks;
 const actors = ["Customer", ...Object.values(desks).map((d) => d[0])];
 const tasks: Record<string, [string, string, string, string, string[]][]> = {
   "seller/today": [
@@ -74,7 +51,7 @@ const titles: Record<string, string> = {
   refunds: "Refunds",
   groups: "Groups",
 };
-function JobTable({
+export function JobTable({
   columns,
   rows,
 }: {
@@ -468,14 +445,19 @@ function ConfirmRefund() {
     />
   );
 }
+/** Pages that are opened from a list, or that a real seller does not need. */
+const opened = ["Pack", "Inspect", "Delivery", "Failed", "Apply"];
 export function Work({
   role,
   page,
   id,
+  children,
 }: {
   role: Desk;
   page: string;
   id?: string;
+  /** The real page. Without it the sample screen is shown. */
+  children?: React.ReactNode;
 }) {
   return (
     <div className={"work " + role}>
@@ -488,6 +470,7 @@ export function Work({
         {desks[role]
           .slice(1)
           .filter((x) => !["Edit", "Add"].includes(x))
+          .filter((x) => !children || !opened.includes(x))
           .map((x) => (
             <Link
               key={x}
@@ -500,7 +483,7 @@ export function Work({
         </nav>
         <Link href="/shelf">Go to the shop</Link>
       </header>
-      <Content role={role} page={page} id={id} />
+      {children ?? <Content role={role} page={page} id={id} />}
     </div>
   );
 }

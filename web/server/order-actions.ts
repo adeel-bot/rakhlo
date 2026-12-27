@@ -1,6 +1,8 @@
 "use server";
 import { and, eq, sql } from "drizzle-orm";
+import { revalidatePath } from "next/cache";
 import { z } from "zod";
+import { failures } from "./choices";
 import { attempt, requireRole } from "./access";
 import { getDb, type Tx } from "./db";
 import {
@@ -16,7 +18,7 @@ import { orderEvents, orderItems, orders, payments, products } from "./schema";
 const uuid = z.uuid();
 const failure = z.object({
   orderId: uuid,
-  reason: z.enum(["No answer", "Address not found", "Road closed"]),
+  reason: z.enum(failures),
 });
 const delivery = z.object({
   orderId: uuid,
@@ -70,6 +72,7 @@ export async function cancelOrder(orderId: string) {
       await save(tx, id, cancelByCustomer(order.state), me.id);
       await undoOrder(tx, id);
     });
+    revalidatePath("/", "layout");
   });
 }
 export async function packOrder(orderId: string) {
@@ -112,6 +115,7 @@ export async function recordFailedAttempt(input: z.input<typeof failure>) {
       await save(tx, orderId, next.state, me.id, { failedAttempts: next.attempts }, reason);
       if (next.state === "Cancelled") await undoOrder(tx, orderId);
     });
+    revalidatePath("/", "layout");
   });
 }
 /**

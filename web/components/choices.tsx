@@ -2,9 +2,9 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
-import { products, groups, money } from "./catalogue";
+import { groups, money, pick } from "./catalogue";
 import { ObjectPhoto } from "./scene";
-import { Parcel } from "./shared";
+import { Parcel, useProducts } from "./shared";
 import { totalPrice } from "./totals";
 
 const uses = [
@@ -44,13 +44,15 @@ function Choice({
   );
 }
 export function Ask() {
+  const products = useProducts();
   const [group, setGroup] = useState(1),
     [budget, setBudget] = useState(1);
   const available = products
     .filter((p) => p.group === groups[group] && p.stock)
     .sort((a, b) => a.price - b.price);
   const matches = available.filter((p) => p.price < limits[budget]).slice(0, 3);
-  const shown = matches.length ? matches : available.slice(0, 1);
+  const closest = available.length ? available : [pick(products, "mug")];
+  const shown = matches.length ? matches : closest.slice(0, 1);
   const scale = Math.max(
     ...shown.map((p) =>
       p.id === "pen" ? p.cm : Math.max(p.cm, (p.cm * p.width) / p.height),
@@ -109,10 +111,9 @@ export function Ask() {
     </section>
   );
 }
-const example = ["vase", "tote", "phones"].map((id) =>
-  products.find((p) => p.id === id)!,
-);
 export function Bill() {
+  const products = useProducts();
+  const example = ["vase", "tote", "phones"].map((id) => pick(products, id));
   const [wrong, mark] = useState<string[]>([]);
   const kept = example.filter((p) => !wrong.includes(p.id));
   const total = totalPrice(kept);

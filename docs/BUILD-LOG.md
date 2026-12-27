@@ -172,3 +172,23 @@ All ten business rules are confirmed by Adeel.
 - `web/server/order-service.ts` and `customer-actions.ts` call it from the server only.
 - Setting names: DATABASE_URL (same one as Next.js), ORDER_SERVICE_URL, ORDER_SERVICE_TOKEN (32 characters or more). The Java program reads them from its environment, not from a `.env` file.
 - Not tested: `PostgresStore` against a real database. Return photos are not saved, because there is no file storage yet.
+
+## Tables and going online, by Claude (27 December 2026)
+- `web/drizzle/0000_first_tables.sql` creates the 14 tables. Checked on a temporary in-memory Postgres, together with the main SQL statements that `PostgresStore.java` uses. Adeel applies it to Neon himself, because the command reads the password.
+- The production build passes in a clean copy with no settings. `/screens` is hidden there, as planned.
+- Vercel: import the repository and set the Root Directory to `web`. The Java service cannot run on Vercel, so it needs its own host or runs on a laptop for the demo.
+- Known small issue: an unknown address shows the right "nothing here" page, but answers 200 instead of 404.
+
+## Real data on the customer side, by Claude (27 December 2026)
+- With `DATABASE_URL` the shelves, prices and stock come from the database, and account, addresses, checkout, orders and returns are real. Without it the site shows the sample screens.
+- The driver is now `pg` in place of the Neon one. It works with Neon and also with a normal Postgres, which made testing possible.
+- `web/server/seed.ts` adds the house shop, 6 groups and 24 products. Rows that exist are left alone.
+- The counter is kept in the browser, so it survives a refresh and signing in.
+- Tested in a browser with a temporary Postgres and the running Java service: keep, address, place (double click makes one order), another customer cannot open it, return, cancel gives stock back, sold out message, sign out. Sessions were made by hand, so the Google step itself is not tested yet.
+- Still sample data: every Seller, Warehouse Staff, Delivery Agent and Administrator page.
+
+## Real data on the staff side, by Claude (27 December 2026)
+- `web/server/desk.ts` reads the work for each role, `web/app/[...path]/desk.tsx` checks the role and picks the page, `web/components/live-desk.tsx` draws it.
+- One order was taken through every role in a browser on a temporary database: placed, packed, taken, one failed attempt, partly accepted, returned, approved, picked up, inspected and refunded. Wrong roles, a second rider and another seller were all kept out.
+- Not built: adding a new product and return photos, because both need file storage. Adding a group. Sellers edit existing products.
+- Items sent back at the door are counted by hand on the Stock page.

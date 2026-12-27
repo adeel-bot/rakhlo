@@ -2,6 +2,7 @@
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { attempt, requireRole } from "./access";
+import { conditions } from "./choices";
 import { getDb, type Tx } from "./db";
 import { RuleError, moveReturn } from "./rules";
 import { orderItems, products, refunds, returns, shops } from "./schema";
@@ -10,7 +11,7 @@ const uuid = z.uuid();
 const decision = z.object({ returnId: uuid, approve: z.boolean() });
 const inspection = z.object({
   returnId: uuid,
-  condition: z.enum(["Chipped rim", "Intact", "Other damage"]),
+  condition: z.enum(conditions),
   notes: z.string().trim().min(1).max(500),
 });
 async function lockReturn(tx: Tx, id: string) {

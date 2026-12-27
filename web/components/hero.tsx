@@ -3,8 +3,8 @@ import Link from "next/link";
 import { Search, UserRound } from "lucide-react";
 import { useState } from "react";
 import { ObjectPhoto } from "./scene";
-import { products, groups, brand, money } from "./catalogue";
-import { Keep, Tag, useBag } from "./shared";
+import { groups, brand, money, pick } from "./catalogue";
+import { Keep, Tag, useBag, useProducts } from "./shared";
 export function Header() {
   const { count } = useBag();
   return (
@@ -32,7 +32,8 @@ export function Header() {
 export function Hero() {
   const [index, setIndex] = useState(0);
   const { bag } = useBag();
-  const featured = [products[0], products[1], products[2]];
+  const products = useProducts();
+  const featured = ["lamp", "vase", "mug"].map((id) => pick(products, id));
   const item = featured[index],
     next = featured[(index + 1) % 3];
   const size = (cm: number) => "max(56px,calc(var(--scale) * " + cm + " / 46))";
