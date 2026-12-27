@@ -1,7 +1,7 @@
 "use client";
-import { useRef, useState } from "react";
+import { Suspense, useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { createAuthClient } from "better-auth/react";
 import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
@@ -26,12 +26,30 @@ const workplaces: Partial<Record<Role, [string, string]>> = {
 type Address = { id: string; label: string };
 const lost = "That didn’t work. Check your connection and try again.";
 
+/** Says what happened when Google sent the visitor back without signing in. */
+function SignInProblem() {
+  const error = useSearchParams().get("error");
+  if (!error) return null;
+  return (
+    <p role="alert">
+      <strong>
+        {error === "access_denied"
+          ? "You cancelled the Google sign-in."
+          : "Google sign-in didn’t finish. Please try again."}
+      </strong>
+    </p>
+  );
+}
 export function LiveSignIn({ ready, next }: { ready: boolean; next: string }) {
   const [busy, setBusy] = useState(false);
   async function signIn() {
     setBusy(true);
     const { error } = await auth.signIn
-      .social({ provider: "google", callbackURL: next })
+      .social({
+        provider: "google",
+        callbackURL: next,
+        errorCallbackURL: next === "/checkout" ? "/signin/checkout" : "/signin",
+      })
       .catch(() => ({ error: true }));
     // On success the browser is already leaving for Google.
     if (error) {
@@ -41,6 +59,9 @@ export function LiveSignIn({ ready, next }: { ready: boolean; next: string }) {
   }
   return (
     <Panel title="Sign in" scene={<Parcel />}>
+      <Suspense>
+        <SignInProblem />
+      </Suspense>
       <p>See your orders and addresses. What you kept stays on your counter.</p>
       <button disabled={!ready || busy} onClick={signIn}>
         {busy && <Loader2 className="animate-spin" />}

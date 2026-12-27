@@ -192,3 +192,12 @@ All ten business rules are confirmed by Adeel.
 - One order was taken through every role in a browser on a temporary database: placed, packed, taken, one failed attempt, partly accepted, returned, approved, picked up, inspected and refunded. Wrong roles, a second rider and another seller were all kept out.
 - Not built: adding a new product and return photos, because both need file storage. Adding a group. Sellers edit existing products.
 - Items sent back at the door are counted by hand on the Stock page.
+
+## Sales, stock, sign-in message and the record player, by Claude (27 December 2026)
+- **Sales** (`/admin/sales`): an order counts as a sale only when the customer keeps the item. Everything ordered is split into kept, on the way, sent back at the door, refunded and cancelled, so the parts always add up. The sums are in `web/server/tally.ts` with 3 tests. Days follow Pakistan time.
+- **Stock** (`/admin/stock`): every product with pieces on the shelf, in open orders, kept in 30 days and worth. 3 or fewer is running low (`lowStock` in `choices.ts`). Counting stays with Warehouse Staff.
+- Both were checked against 8 made-up orders with totals worked out by hand, on a temporary database.
+- A failed or cancelled Google sign-in now returns to our own sign-in page with a message.
+- On a slow connection start the site with `NODE_OPTIONS="--dns-result-order=ipv4first --network-family-autoselection-attempt-timeout=3000"`, or Google sign-in can time out.
+- The record player's arm is now rendered in 3D to match the photo. `docs/arm/README.md` explains how to make it again.
+- `docs/team/pdf-checklist.md` lists everything the project PDF asks for, with owners and file names. Each teammate's file has a plan of 5 commits and a part for their coding agent.

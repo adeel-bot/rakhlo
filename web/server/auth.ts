@@ -22,6 +22,8 @@ function create() {
         clientSecret: setting("GOOGLE_CLIENT_SECRET"),
       },
     },
+    // A failed sign-in comes back to our own page, not the library's error page.
+    onAPIError: { errorURL: new URL("/signin", setting("BETTER_AUTH_URL")).href },
     user: {
       additionalFields: {
         // input: false means nobody can choose their own role while signing in.

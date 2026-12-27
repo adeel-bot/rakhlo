@@ -471,6 +471,8 @@ export function Work({
           .slice(1)
           .filter((x) => !["Edit", "Add"].includes(x))
           .filter((x) => !children || !opened.includes(x))
+          // These two need real orders, so the sample screens leave them out.
+          .filter((x) => children || role !== "admin" || !["Sales", "Stock"].includes(x))
           .map((x) => (
             <Link
               key={x}

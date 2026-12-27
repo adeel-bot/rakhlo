@@ -1,11 +1,14 @@
 import { notFound, redirect } from "next/navigation";
 import { z } from "zod";
 import { desks, type Desk } from "../../components/desks";
+import { InventoryPage, SalesPage } from "../../components/live-admin";
 import * as Live from "../../components/live-desk";
 import { screens } from "../../components/screens";
 import { Work } from "../../components/work";
 import { getMe } from "../../server/access";
+import { lowStock } from "../../server/choices";
 import * as desk from "../../server/desk";
+import { inventory, ranges, salesFor, type Range } from "../../server/sales";
 
 const names = (items: { name: string; quantity: number }[]) =>
   items.map((i) => (i.quantity > 1 ? i.quantity + " × " : "") + i.name).join(", ");
@@ -34,7 +37,7 @@ async function build(role: Desk, page: string, id: string | undefined, me: strin
   if (page === "pack" || page === "inspect" || page === "delivery" || page === "failed") {
     if (!id) redirect(role === "rider" ? "/rider/stops" : "/warehouse/queue");
     if (!uuid) return null;
-  } else if (id && page !== "edit") return null;
+  } else if (id && page !== "edit" && page !== "sales") return null;
 
   switch (role + "/" + page) {
     case "seller/today": {
@@ -67,7 +70,7 @@ async function build(role: Desk, page: string, id: string | undefined, me: strin
                 href: "/seller/orders",
               })),
             ...stock
-              .filter((p) => p.stock <= 3)
+              .filter((p) => p.stock <= lowStock)
               .map((p) => ({
                 key: p.id,
                 ids: [p.id],
@@ -161,11 +164,13 @@ async function build(role: Desk, page: string, id: string | undefined, me: strin
     case "rider/pickups":
       return <Live.Pickups rows={await desk.returnsIn(["Approved"])} />;
     case "admin/today": {
-      const [refunds, shops, orders] = await Promise.all([
+      const [refunds, shops, orders, stock] = await Promise.all([
         desk.returnsIn(["Inspected"]),
         desk.waitingShops(),
         desk.ordersIn("With Rider", "At Door"),
+        desk.stockList(),
       ]);
+      const short = stock.filter((p) => p.stock <= lowStock).sort((a, b) => a.stock - b.stock);
       return (
         <Live.Jobs
           title="Today"
@@ -187,6 +192,18 @@ async function build(role: Desk, page: string, id: string | undefined, me: strin
               note: s.owner,
               href: "/admin/approvals",
             })),
+            ...(short.length
+              ? [
+                  {
+                    key: "stock",
+                    ids: short.slice(0, 2).map((p) => p.id),
+                    ref: short.length + (short.length === 1 ? " product" : " products"),
+                    name: "Running low or sold out",
+                    note: short.slice(0, 2).map((p) => p.name).join(", ") + (short.length > 2 ? "…" : ""),
+                    href: "/admin/stock",
+                  },
+                ]
+              : []),
             ...orders.map((o) => ({
               key: o.id,
               ids: ["parcel"],
@@ -199,6 +216,11 @@ async function build(role: Desk, page: string, id: string | undefined, me: strin
         />
       );
     }
+    case "admin/sales":
+      if (id && !Object.hasOwn(ranges, id)) return null;
+      return <SalesPage sales={await salesFor((id ?? "30") as Range)} />;
+    case "admin/stock":
+      return <InventoryPage rows={await inventory()} />;
     case "admin/users":
       return <Live.Users rows={await desk.people()} me={me} />;
     case "admin/approvals":

@@ -14,6 +14,8 @@ export const desks = {
   admin: [
     "Administrator",
     "Today",
+    "Sales",
+    "Stock",
     "Users",
     "Approvals",
     "Orders",

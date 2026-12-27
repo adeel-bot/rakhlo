@@ -11,6 +11,8 @@ Everyone owns one story from start to finish: the requirements, a use case, its 
 
 ## Who does which report section
 
+Every minimum from the PDF, the 24 requirement titles, the file names and the peer review checklist are in [What the project PDF asks for](pdf-checklist.md).
+
 | Section in the PDF | Owner |
 |---|---|
 | 1 Problem, 2 Actors, 3 Scope | Kaynat |
@@ -62,13 +64,15 @@ You can start your Java task early if you are waiting for someone.
 
 ## How to hand in work
 1. Make your own branch, for example `git switch -c kaynat/delivery-slot`.
-2. Commit small steps with a clear message, such as "Check the delivery slot". Several honest commits are better than one large one.
+2. Your file splits your work into **5 commits**. Do them in that order, each with a clear message, such as "Check the delivery slot".
 3. Push with `git push -u origin kaynat/delivery-slot` and open a pull request on GitHub.
 4. The person who checks you (section 9 above) reads it. Adeel merges it.
 
-Put report text in `docs/report/`, for example `docs/report/06-place-order.md`. Put diagrams in `docs/report/diagrams/`, both the picture and the file you can edit. draw.io is free and works well.
+Put report text in `docs/report/`, for example `docs/report/06-place-order.md`. Put diagrams in `docs/report/diagrams/`, both the picture and the file you can edit. draw.io is free and works well, and PlantUML is good if a coding agent helps you.
 
 ## Rules for everyone
+- You may use a coding agent. Your own file ends with everything it needs. You still read, understand and commit the work yourself.
+- Show your draft diagrams to the instructor in class before you finish them.
 - Do your own part and commit it yourself. Nobody commits for someone else.
 - Use exactly the names from [the shared names](../CODEX-BRIEF.md#shared-names): "Delivery Agent", not "Rider" or "Courier". The PDF takes marks for names that do not match.
 - Every diagram has a title.

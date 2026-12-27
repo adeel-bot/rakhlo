@@ -482,3 +482,269 @@
     white-space: normal;
   }
 }
+/* The Administrator's Sales and Stock pages */
+.figures {
+  font-variant-numeric: tabular-nums;
+}
+.figures > .between {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+  grid-column: 1 / -1;
+}
+.figures h2 {
+  font-size: var(--product);
+  margin: 26px 0 14px;
+}
+.figures small {
+  display: block;
+  font-weight: 400;
+}
+.pick {
+  display: flex;
+  border: 1px solid var(--counter-edge);
+  background: var(--label);
+}
+.pick > * {
+  min-height: 44px;
+  padding: 9px 18px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--control);
+}
+.pick > [aria-current],
+.pick > [aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--label);
+}
+.total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px 22px;
+  max-width: none;
+  margin: 0;
+}
+.total strong {
+  font-size: clamp(2.6rem, 5vw, 5.4rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+.ending {
+  background: var(--label);
+  padding: clamp(18px, 2.4vw, 38px);
+}
+.strip {
+  display: flex;
+  gap: 3px;
+  height: 74px;
+  margin: 28px 0 22px;
+}
+.strip i {
+  flex: 1 1 0;
+  min-width: 5px;
+}
+.ending i {
+  background: var(--counter);
+}
+/* The red string marks what is yours, here as on every parcel. */
+.ending i.kept {
+  background: linear-gradient(var(--string), var(--string)) center / 100% 4px no-repeat var(--ink);
+}
+.ending i.onTheWay {
+  background: transparent;
+  border: 2px solid var(--ink);
+}
+.ending i.back {
+  background: var(--counter-edge);
+}
+.ending i.refunded {
+  background: repeating-linear-gradient(135deg, var(--ink-soft) 0 3px, var(--counter) 3px 8px);
+}
+.ending dl {
+  display: grid;
+  grid-template-columns: repeat(5, auto);
+  justify-content: space-between;
+  gap: 14px 24px;
+  margin: 0;
+}
+.ending dt {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.ending dt i {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.ending dd {
+  margin: 4px 0 0;
+  font-size: var(--reading);
+  font-weight: 600;
+}
+.chart {
+  background: var(--label);
+  padding: 16px clamp(18px, 2.4vw, 38px) 18px;
+}
+.chart .ceiling {
+  display: block;
+  border-bottom: 1px dashed var(--counter-edge);
+  color: var(--ink-soft);
+}
+.chart ol {
+  display: flex;
+  height: 200px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 2px solid var(--ink);
+}
+.desk .chart li {
+  flex: 1;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  position: relative;
+  padding: 0;
+  border: 0;
+}
+.chart li i {
+  width: 100%;
+  max-width: 64px;
+  background: var(--ink-soft);
+}
+.chart li:is(:hover, :focus-visible) i {
+  background: var(--ink);
+}
+.chart li > span {
+  position: absolute;
+  bottom: 100%;
+  z-index: 2;
+  padding: 6px 12px;
+  white-space: nowrap;
+  background: var(--ink);
+  color: var(--label);
+  visibility: hidden;
+  pointer-events: none;
+}
+.chart li:is(:hover, :focus) > span {
+  visibility: visible;
+}
+.chart li:nth-child(-n + 4):not(:only-child) > span {
+  left: 0;
+}
+.chart li:nth-last-child(-n + 4):not(:only-child) > span {
+  left: auto;
+  right: 0;
+}
+.chart .ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  color: var(--ink-soft);
+}
+.figures td:not(:first-child),
+.figures th:not(:first-child) {
+  text-align: right;
+}
+.figures .inventory :is(td, th):nth-child(2) {
+  text-align: left;
+}
+.marks {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.marks b {
+  min-width: 2ch;
+  text-align: right;
+}
+.marks > span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.marks i {
+  width: 3px;
+  height: 20px;
+  background: var(--ink-soft);
+}
+.marks.low,
+.out {
+  color: var(--danger);
+}
+.marks.low i {
+  background: var(--danger);
+}
+@media (max-width: 760px) {
+  .pick {
+    width: 100%;
+  }
+  .pick > * {
+    flex: 1;
+    padding-inline: 8px;
+    white-space: nowrap;
+  }
+  .strip {
+    height: 56px;
+  }
+  .ending dl {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .ending dl > div {
+    display: flex;
+    justify-content: space-between;
+    padding: 9px 0;
+  }
+  .ending dd {
+    margin: 0;
+  }
+  .figures .marks > span,
+  .inventory :is(td, th):nth-child(4),
+  .inventory :is(td, th):nth-child(5) {
+    display: none;
+  }
+}
+.figures table {
+  width: 100%;
+}
+.figures :is(td, th):first-child {
+  width: 36%;
+}
+.pick > * {
+  text-decoration: none;
+}
+.staffBar > a:first-child {
+  white-space: nowrap;
+  flex: none;
+}
+@media (min-width: 761px) and (max-width: 1180px) {
+  .staffBar {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+  .staffBar > a:last-child {
+    margin-left: auto;
+  }
+  .staffBar nav {
+    order: 3;
+    width: 100%;
+    margin: 0;
+    gap: 22px;
+  }
+}
+.pick > a[aria-current] {
+  text-decoration: none;
+}
+@media (max-width: 760px) {
+  .figures :is(td, th):first-child {
+    width: 52%;
+  }
+}
