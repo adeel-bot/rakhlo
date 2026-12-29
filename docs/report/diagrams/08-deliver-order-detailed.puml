@@ -1,0 +1,58 @@
+@startuml
+title UC-03 Deliver Order: detailed sequence diagram
+skinparam shadowing false
+actor "Delivery Agent" as DA
+boundary "live-desk.tsx" as UI
+control "order-actions.ts" as OA
+participant "access.ts" as AC
+participant "rules.ts" as RU
+database "Database" as DB
+
+DA -> UI : Take parcel
+UI -> OA : takeOrder(orderId)
+OA -> AC : requireRole("Delivery Agent")
+AC --> OA : me
+OA -> DB : lockOrder(tx, id)
+DB --> OA : order (Packed)
+OA -> RU : moveOrder(state, "With Rider")
+RU --> OA : "With Rider"
+OA -> DB : save(state, riderId = me.id, history)
+
+alt someone is home
+  DA -> UI : I'm at the door
+  UI -> OA : arriveAtDoor(orderId)
+  OA -> AC : requireRole("Delivery Agent")
+  OA -> DB : lockRiderOrder(tx, id, me.id)
+  OA -> RU : moveOrder(state, "At Door")
+  OA -> DB : save(state, history)
+  loop for every item
+    DA -> UI : Right or Wrong
+  end
+  DA -> UI : finish
+  UI -> OA : finishDelivery({orderId, items})
+  OA -> AC : requireRole("Delivery Agent")
+  OA -> DB : lockRiderOrder(tx, id, me.id)
+  OA -> DB : read order items
+  OA -> RU : settleDelivery(state, items, keptIds, checkedIds)
+  RU -> RU : moveOrder(state, next)
+  RU --> OA : {state, due}
+  OA -> DB : set kept on every item
+  alt due > 0
+    OA -> DB : payment = Paid, amount = due
+  else nothing kept
+    OA -> DB : payment = Released, amount = 0
+  end
+  OA -> DB : save(state, acceptedAt, history)
+else nobody is home
+  DA -> UI : Record failed attempt
+  UI -> OA : recordFailedAttempt({orderId, attempts, reason})
+  OA -> AC : requireRole("Delivery Agent")
+  OA -> DB : lockRiderOrder(tx, id, me.id)
+  OA -> RU : failDelivery(state, failedAttempts, attempts)
+  RU --> OA : {attempts, state}
+  OA -> DB : save(state, failedAttempts, reason)
+  opt state is Cancelled
+    OA -> DB : undoOrder(tx, id): stock back, payment Released
+  end
+end
+@enduml

@@ -1,0 +1,24 @@
+@startuml
+title UC-03 Deliver Order: system sequence diagram
+skinparam shadowing false
+actor "Delivery Agent" as DA
+participant "Rakhlo" as R
+DA -> R : take the order
+R --> DA : order is With Rider
+alt someone is home
+  DA -> R : I am at the door
+  R --> DA : order is At Door, items and prices
+  loop for every item
+    DA -> DA : mark Right or Wrong
+  end
+  DA -> R : finish the delivery (marked items)
+  R --> DA : Accepted, Partly Accepted or Refused
+else nobody is home
+  DA -> R : record failed attempt (reason)
+  alt first attempt
+    R --> DA : order stays With Rider
+  else second attempt
+    R --> DA : order is Cancelled
+  end
+end
+@enduml
