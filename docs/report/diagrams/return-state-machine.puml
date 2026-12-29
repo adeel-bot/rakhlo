@@ -1,0 +1,15 @@
+@startuml
+title State Machine - Return
+hide empty description
+skinparam dpi 160
+[*] --> Requested : Customer requests return\n[accepted, kept, within 7 days, not asked before]
+Requested --> Approved : Seller approves
+Requested --> Rejected : Seller rejects
+Approved --> PickedUp : Delivery Agent collects item
+state "Picked Up" as PickedUp
+PickedUp --> Inspected : Warehouse Staff inspect item
+Inspected --> Refunded : Administrator refunds
+Inspected --> Rejected : Administrator rejects
+Refunded --> [*]
+Rejected --> [*]
+@enduml

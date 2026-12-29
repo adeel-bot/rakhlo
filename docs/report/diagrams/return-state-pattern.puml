@@ -1,0 +1,34 @@
+@startuml
+title State Pattern - OrderState and DeliveredItem
+skinparam dpi 160
+hide empty members
+class DeliveredItem <<record, context>> {
+  - id : UUID
+  - customerId : String
+  - state : OrderState
+  - kept : Boolean
+  - acceptedAt : Instant
+  + RETURN_DAYS : int = 7 {static}
+  + lastReturnDay(shopZone : ZoneId) : LocalDate
+  + requestReturn(reason : ReturnReason, clock : Clock) : ReturnRequest
+}
+abstract class OrderState <<enum>> {
+  PLACED, PACKED, WITH_RIDER, AT_DOOR,
+  ACCEPTED, PARTLY_ACCEPTED, REFUSED, CANCELLED
+  --
+  ~ checkReturnable(kept : Boolean) : void
+  + label() : String
+}
+class ACCEPTED <<constant>> {
+  ~ checkReturnable(kept) : void
+}
+class PARTLY_ACCEPTED <<constant>> {
+  ~ checkReturnable(kept) : void
+}
+DeliveredItem --> "1" OrderState : state
+OrderState <|-- ACCEPTED
+OrderState <|-- PARTLY_ACCEPTED
+note bottom of OrderState : Default: refuse.\n"You can return an item only after you accept it."
+note bottom of ACCEPTED : Always allows.
+note bottom of PARTLY_ACCEPTED : Allows only a kept item.
+@enduml
