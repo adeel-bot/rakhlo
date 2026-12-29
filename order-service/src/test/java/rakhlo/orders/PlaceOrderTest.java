@@ -102,6 +102,24 @@ class PlaceOrderTest {
         assertEquals("Authorised", store.orders().getFirst().payment().openingState());
     }
 
+    @Test void bothRealDeliverySlotsWork() {
+        for (String slot : List.of("Tomorrow, 9 am to noon", "Tomorrow, 3 to 6 pm")) {
+            placeOrder.run(new PlaceOrder.Command("samia", UUID.randomUUID(), address, slot, CASH,
+                    List.of(line("vase", 1))));
+        }
+        assertEquals(2, store.orders().size());
+    }
+
+    @Test void unknownOrMissingDeliverySlotIsRefusedAndStockStays() {
+        for (String slot : new String[] {"Yesterday", "Tomorrow", "", null}) {
+            var e = assertThrows(RuleViolation.class, () -> placeOrder.run(new PlaceOrder.Command(
+                    "samia", UUID.randomUUID(), address, slot, CASH, List.of(line("vase", 1)))), slot);
+            assertEquals("Choose one of the delivery times shown.", e.getMessage());
+        }
+        assertEquals(3, store.product("vase").stock());
+        assertTrue(store.orders().isEmpty());
+    }
+
     @Test void someoneElsesAddressIsRefused() {
         assertThrows(RuleViolation.class, () -> place("ali", UUID.randomUUID(), CASH, line("lamp", 1)));
         assertEquals(6, store.product("lamp").stock());
@@ -134,9 +152,9 @@ class PlaceOrderTest {
             @Override public void placed(Order order, Receipt receipt) { heard.add(receipt.number()); }
         };
         var loud = new PlaceOrder(store, new OrderEvents(broken, good));
-        loud.run(new PlaceOrder.Command("samia", UUID.randomUUID(), address, "Tomorrow", CASH, List.of(line("lamp", 1))));
+        loud.run(new PlaceOrder.Command("samia", UUID.randomUUID(), address, "Tomorrow, 9 am to noon", CASH, List.of(line("lamp", 1))));
         assertThrows(RuleViolation.class, () -> loud.run(new PlaceOrder.Command("samia", UUID.randomUUID(), address,
-                "Tomorrow", CASH, List.of(line("shawl", 1)))));
+                "Tomorrow, 9 am to noon", CASH, List.of(line("shawl", 1)))));
         assertEquals(List.of(1001), heard);
     }
 }
