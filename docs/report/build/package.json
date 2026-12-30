@@ -2,6 +2,12 @@
   "name": "rakhlo-report",
   "private": true,
   "type": "module",
-  "scripts": { "build": "node build.mjs" },
-  "dependencies": { "docx": "^9.21.0" }
+  "scripts": {
+    "build": "node build.mjs",
+    "slides": "node slides.mjs"
+  },
+  "dependencies": {
+    "docx": "^9.21.0",
+    "pptxgenjs": "^4.0.1"
+  }
 }
