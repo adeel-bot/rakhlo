@@ -1,4 +1,6 @@
-# 6. Use Case: Request Return
+# UC-02 Request Return
+
+## UC-02 Request Return
 
 | Field | Description |
 |---|---|
@@ -13,7 +15,7 @@
 | Related requirements | FR-09, NFR-03, NFR-04 |
 | Related business rules | BR-05, BR-07 |
 
-## Main success scenario
+### Main success scenario
 
 1. The Customer selects an item from an earlier order and asks to return it.
 2. The System shows the reasons: Damaged, Different from the listing, Wrong item.
@@ -24,7 +26,7 @@
 7. The System saves the return in the Requested state. No return may already exist for this item.
 8. The System records that a return was requested and shows the Customer the return number.
 
-## Alternative flows
+### Alternative flows
 
 **3a. No valid reason is chosen**
 1. The System says "Choose a reason for the return."
@@ -49,13 +51,3 @@
 **7a. A return was already requested for this item**
 1. The System says "You already asked to return this item."
 2. The use case ends.
-
-## Diagrams
-
-System sequence diagram:
-
-![System sequence diagram of Request Return](diagrams/request-return-ssd.png)
-
-Detailed sequence diagram:
-
-![Detailed sequence diagram of Request Return](diagrams/request-return-sequence.png)

@@ -1,4 +1,4 @@
-. Business Rules
+# Business Rules
 
 These are the ten rules of the Rakhlo store. The system must always follow them.
 

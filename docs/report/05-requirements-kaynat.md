@@ -2,7 +2,7 @@
 
 **Priority (MoSCoW):** Must = the system cannot work without it. Should = important, but the system works without it. Could = useful if time allows.
 
-## Functional Requirements
+## Functional requirements FR-01 to FR-08
 
 | ID | Requirement | Priority | How to check |
 |---|---|---|---|
@@ -15,7 +15,7 @@
 | FR-07 | The system shall place an order only if every item is in stock, reserve all the stock together, and create only one order if the same request is sent twice. | Must | If one item is short, no order is made and no stock changes. |
 | FR-08 | The system shall accept cash on delivery for totals up to Rs 50,000 and require the test card above that. A test card is authorised at checkout and charged only for the items kept. | Must | Cash is accepted at Rs 50,000 and refused at Rs 50,001. |
 
-## Non-Functional Requirements
+## Non-functional requirements NFR-01 and NFR-02
 
 | ID | Type | Requirement | Priority | How to check |
 |---|---|---|---|---|

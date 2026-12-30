@@ -1,9 +1,9 @@
 /**
  * Joins the text files in docs/report into one Word file and one PDF.
- * Run "npm install" once in this folder, then "npm run build". It needs LibreOffice.
+ * Run "npm install" once in this folder, then "npm run build". It needs LibreOffice, Poppler and ffmpeg.
  *
  * Text files use simple Markdown: ## and ### headings, paragraphs, "1." lists, tables,
- * **bold**, and pictures as ![Title](diagrams/name.png). A line "Table: Title" before a
+ * "- " lists, **bold**, and pictures as ![Title](diagrams/name.png). A line "Table: Title" before a
  * table gives it a title. The first line starting with # is only for the reader.
  */
 import { execFileSync } from "node:child_process";
@@ -49,7 +49,7 @@ const portraitWidth = page.width - margin * 2;
 const landscapeWidth = page.height - margin * 2;
 
 function runs(text, base = {}) {
-  return text.split(/(\*\*[^*]+\*\*)/).filter(Boolean).map((part) =>
+  return text.replaceAll("`", "").split(/(\*\*[^*]+\*\*)/).filter(Boolean).map((part) =>
     part.startsWith("**") ? new d.TextRun({ ...base, text: part.slice(2, -2), bold: true }) : new d.TextRun({ ...base, text: part }));
 }
 const para = (text, options = {}, base) => new d.Paragraph({ spacing: { after: 140, line: 276 }, ...options, children: runs(text, base) });
@@ -115,6 +115,7 @@ function build(pages) {
       for (let n = 0; n < lines.length; n++) {
         const text = lines[n].trim();
         const item = /^\d+\. (.*)/.exec(text);
+        const bullet = /^- (.*)/.exec(text);
         if (!item && text) list = null;
         if (!text || text.startsWith("# ")) continue;
         if (text === "<!-- landscape -->") turned = true, turn(true);
@@ -122,6 +123,7 @@ function build(pages) {
         else if (text.startsWith("### ")) heading(3, text.slice(4));
         else if (text.startsWith("## ")) heading(2, `${no}.${++sub} ${text.slice(3)}`);
         else if (item) add(para(item[1], { numbering: { reference: "steps", level: 0, instance: (list ??= ++lists) }, spacing: { after: 80, line: 276 } }));
+        else if (bullet) add(para(bullet[1], { numbering: { reference: "bullets", level: 0 }, spacing: { after: 80, line: 276 } }));
         else if (text.startsWith("Table: ")) add(caption(`Table ${++tableNo}. ${text.slice(7)}`, { keepNext: true, spacing: { before: 160, after: 80 } }));
         else if (text.startsWith("|")) {
           const rows = [];
@@ -131,7 +133,8 @@ function build(pages) {
           add(table(rows, turned ? landscapeWidth : portraitWidth), new d.Paragraph({ spacing: { after: 120 }, children: [] }));
         } else if (text.startsWith("![")) {
           const [, alt, path, wide] = /^!\[(.+?)\]\((\S+?)(?: "(landscape)")?\)$/.exec(text);
-          const data = readFileSync(join(root, path));
+          // Every picture is printed in black and white.
+          const data = execFileSync("ffmpeg", ["-v", "error", "-i", join(root, path), "-vf", "format=gray", "-f", "image2pipe", "-c:v", "png", "-"], { maxBuffer: 1e8 });
           const [w, h] = [data.readUInt32BE(16), data.readUInt32BE(20)];
           if (wide) turn(true);
           const room = wide ? [landscapeWidth / 15, 545] : [path.startsWith("screens/") ? 410 : portraitWidth / 15, path.includes("package") ? 440 : 660];
@@ -177,7 +180,7 @@ function build(pages) {
       default: { document: { run: { font, size: 24, color: "000000" } }, heading1: head(32, 360, 180), heading2: head(27, 280, 120), heading3: head(24, 200, 100), heading4: head(24, 160, 80), heading5: head(24, 160, 80), heading6: head(24, 160, 80), title: head(32, 0, 200), hyperlink: { run: { color: "000000", underline: { type: d.UnderlineType.NONE } } } },
       paragraphStyles: [entry("TOC1", 0), entry("TOC2", 360)],
     },
-    numbering: { config: [{ reference: "steps", levels: [{ level: 0, format: d.LevelFormat.DECIMAL, text: "%1.", alignment: d.AlignmentType.LEFT, style: { paragraph: { indent: { left: 500, hanging: 380 } } } }] }] },
+    numbering: { config: [{ reference: "bullets", levels: [{ level: 0, format: d.LevelFormat.BULLET, text: "\u2022", alignment: d.AlignmentType.LEFT, style: { paragraph: { indent: { left: 500, hanging: 260 } } } }] }, { reference: "steps", levels: [{ level: 0, format: d.LevelFormat.DECIMAL, text: "%1.", alignment: d.AlignmentType.LEFT, style: { paragraph: { indent: { left: 500, hanging: 380 } } } }] }] },
     sections: [
       { properties: layout(false), children: front },
       { properties: layout(false), footers: footer, children: start },

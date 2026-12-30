@@ -1,4 +1,6 @@
-# Use Case: Place Order
+# UC-01 Place Order
+
+## UC-01 Place Order
 
 | Field | Description |
 |---|---|
@@ -12,7 +14,7 @@
 | Minimal guarantee | If the order is refused, no order is saved and no stock changes. |
 | Related requirements | FR-04 to FR-08 |
 
-## Main success scenario
+### Main success scenario
 
 1. The Customer opens checkout.
 2. The system shows the items, quantities, total, addresses, delivery slots and payment methods.
@@ -25,7 +27,7 @@
 9. The system saves the order as Placed.
 10. The system shows the order number.
 
-## Extensions (alternative paths)
+### Extensions (alternative paths)
 
 | Step | Condition | What happens |
 |---|---|---|

@@ -1,5 +1,7 @@
 # UC-03 Deliver Order
 
+## UC-03 Deliver Order
+
 | Part | Description |
 |---|---|
 | Number and name | UC-03 Deliver Order |
@@ -13,7 +15,7 @@
 | Related requirements | FR-16, FR-18, FR-19 |
 | Related rules | BR-05, BR-06, BR-09 |
 
-## Main path
+### Main path
 
 1. The Delivery Agent chooses "Take parcel" on a Packed order.
 2. Rakhlo checks the role, marks the order With Rider and remembers the agent.
@@ -25,7 +27,7 @@
 8. Rakhlo saves the checks, marks the order Accepted, saves the payment as Paid and records the time.
 9. Rakhlo shows that the order is finished.
 
-## Alternatives
+### Alternatives
 
 | Step | Condition | What happens |
 |---|---|---|
@@ -37,6 +39,6 @@
 | 7a | An item is not marked yet | The finish button stays disabled. The server also refuses an incomplete check. The use case continues at step 5. |
 | 8a | The delivery cannot be saved | Nothing is changed and Rakhlo shows a message. The use case continues at step 7. |
 
-## Notes
+### Notes
 
 An item line with a quantity of 2 or more is marked Right or Wrong as a whole. Items that come back are not added to stock at the door.

@@ -1,20 +1,10 @@
-# 11. Behavior Models: Returns
+# Design pattern: State
 
-## State machine
+## State
 
-A return starts as Requested and ends as Refunded or Rejected. Any move that is not drawn here is refused by the system.
+![State pattern: class diagram](diagrams/return-state-pattern.png)
 
-![State machine of a return](diagrams/return-state-machine.png)
-
-## Activity diagram with swimlanes
-
-![Activity diagram of a return](diagrams/return-activity.png)
-
-# 12. Design Pattern: State
-
-![Class diagram of the State pattern](diagrams/return-state-pattern.png)
-
-## Why we chose it
+### Why we chose it
 
 Whether an item can be returned depends on the state of its order. Each value of `OrderState` answers this itself through `checkReturnable`:
 

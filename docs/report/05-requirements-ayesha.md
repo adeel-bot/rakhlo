@@ -2,7 +2,7 @@
 
 Priorities follow MoSCoW: Must have, Should have, Could have, Won't have.
 
-## Functional requirements
+## Functional requirements FR-09 to FR-14
 
 | ID | Requirement | Priority |
 |---|---|---|
@@ -13,7 +13,7 @@ Priorities follow MoSCoW: Must have, Should have, Could have, Won't have.
 | FR-13 | The system shall let an Administrator refund or reject an Inspected return. The refund amount shall be calculated from the order line (unit price x quantity). | Must |
 | FR-14 | The system shall show the Customer the return number and current state of each item they have asked to return. | Should |
 
-## Non-functional requirements
+## Non-functional requirements NFR-03 and NFR-04
 
 | ID | Type | Requirement | Priority |
 |---|---|---|---|
