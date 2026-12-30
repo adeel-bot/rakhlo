@@ -1,0 +1,34 @@
+@startuml
+title Activity Diagram with Swimlanes - Return
+skinparam dpi 160
+|Customer|
+start
+:Choose an item and a reason;
+if (Return allowed?) then (yes)
+  :Get return number (Requested);
+  |Seller|
+  :Review the request;
+  if (Approve?) then (yes)
+    :Approve (Approved);
+    |Delivery Agent|
+    :Collect the item (Picked Up);
+    |Warehouse Staff|
+    :Inspect the item and write notes (Inspected);
+    |Administrator|
+    :Check the inspection;
+    if (Refund?) then (yes)
+      :Refund the money (Refunded);
+    else (no)
+      :Reject (Rejected);
+    endif
+  else (no)
+    |Seller|
+    :Reject (Rejected);
+  endif
+  |Customer|
+  :See the final state of the return;
+else (no)
+  :Read why it was refused;
+endif
+stop
+@enduml
