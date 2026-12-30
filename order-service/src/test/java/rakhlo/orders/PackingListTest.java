@@ -30,7 +30,7 @@ class PackingListTest {
     }
 
     PlaceOrder.Command order(Basket.Line... items) {
-        return new PlaceOrder.Command("samia", UUID.randomUUID(), address, "Tomorrow", "Cash on delivery",
+        return new PlaceOrder.Command("samia", UUID.randomUUID(), address, "Tomorrow, 9 am to noon", "Cash on delivery",
                 List.of(items));
     }
 
