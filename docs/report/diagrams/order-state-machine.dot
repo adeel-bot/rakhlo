@@ -1,0 +1,19 @@
+digraph OrderStates {
+  graph [fontname="Liberation Serif", fontsize=18, label="State machine of an order", labelloc=t, nodesep=0.7, ranksep=0.55];
+  node [fontname="Liberation Serif", fontsize=14, shape=box, style=rounded, color=black, height=0.45, margin="0.2,0.05"];
+  edge [fontname="Liberation Serif", fontsize=13, color=black, arrowhead=vee];
+  start [shape=circle, style=filled, fillcolor=black, label="", width=0.2, height=0.2];
+  end [shape=doublecircle, style=filled, fillcolor=black, label="", width=0.14, height=0.14];
+  WithRider [label="With Rider"]; AtDoor [label="At Door"]; Partly [label="Partly Accepted"];
+  start -> Placed [label="  Customer places the order"];
+  Placed -> Packed [label="  Warehouse Staff pack it", weight=5];
+  Placed -> Cancelled [label="  Customer cancels"];
+  Packed -> WithRider [label="  Delivery Agent takes it", weight=5];
+  WithRider -> AtDoor [label="  Delivery Agent arrives", weight=5];
+  WithRider -> WithRider [label="  first failed attempt"];
+  WithRider -> Cancelled [label="  second failed attempt"];
+  AtDoor -> Accepted [label="  all items kept"];
+  AtDoor -> Partly [label="  some items kept"];
+  AtDoor -> Refused [label="  no item kept"];
+  Accepted -> end; Partly -> end; Refused -> end; Cancelled -> end;
+}
