@@ -137,7 +137,7 @@ function build(pages) {
           const data = execFileSync("ffmpeg", ["-v", "error", "-i", join(root, path), "-vf", "format=gray", "-f", "image2pipe", "-c:v", "png", "-"], { maxBuffer: 1e8 });
           const [w, h] = [data.readUInt32BE(16), data.readUInt32BE(20)];
           if (wide) turn(true);
-          const room = wide ? [landscapeWidth / 15, 545] : [path.startsWith("screens/") ? 410 : portraitWidth / 15, path.includes("package") ? 440 : 660];
+          const room = wide ? [landscapeWidth / 15, 545] : [path.startsWith("screens/") ? 410 : portraitWidth / 15, path.includes("package") ? 390 : 660];
           const scale = Math.min(room[0] / w, room[1] / h, 0.72);
           add(new d.Paragraph({ alignment: d.AlignmentType.CENTER, keepNext: true, children: [new d.ImageRun({ type: "png", data, transformation: { width: Math.round(w * scale), height: Math.round(h * scale) }, altText: { name: alt, title: alt, description: alt } })] }),
             caption(`Figure ${++figure}. ${alt}`));

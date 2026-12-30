@@ -262,4 +262,11 @@ All ten business rules are confirmed by Adeel.
 - The text of each section is in `docs/report/*.md`, the diagrams are `docs/report/diagrams/*.dot`. Draw one again with `dot -Tpng -Gdpi=200 name.dot -o name.png`.
 - `docs/report/build/build.mjs` joins everything into `Group2_ECommerceStore_Report.docx` and `.pdf`. Run `npm install` once in that folder, then `npm run build`. A part that is not handed in yet is named with its owner, and appears by itself once its file exists.
 - Format chosen by Adeel: plain official document, black only, no long dashes, no divider lines.
-- Open for Adeel: the feedback log of a classmate and the check of Kaynat's part.
+- Open for Adeel: the feedback log of a classmate.
+
+## Joining the team's work, by Claude (30 December 2026)
+- The branches of Kaynat, Ayesha and Umar are merged into main with their own commits. All 35 Java tests and 22 web tests pass after the join.
+- One clash: a test of Umar used the delivery time "Tomorrow", which Kaynat's DeliverySlot refuses. Fixed.
+- Their sections now have the agreed file names. What was corrected is in `docs/report/09-defect-log.md`.
+- Slides: `npm run slides` in `docs/report/build` makes `Group2_ECommerceStore_Presentation.pptx`. The builder also needs ffmpeg and Poppler now.
+- Still missing: `11-orders.md`, `12-observer.md` and `09-check-umar.md` (Umar), `09-check-kaynat.md` (Kaynat), `09-check-ayesha.md` (Ayesha), the classmate feedback.
