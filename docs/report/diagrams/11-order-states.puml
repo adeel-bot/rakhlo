@@ -1,0 +1,21 @@
+@startuml
+title Order: state machine
+skinparam shadowing false
+state "With Rider" as WR
+state "At Door" as AD
+state "Partly Accepted" as PA
+[*] --> Placed : place order
+Placed --> Packed : pack
+Placed --> Cancelled : cancel
+Packed --> WR : take parcel
+WR : first failed attempt stays here
+WR --> AD : arrive at door
+WR --> Cancelled : second failed attempt
+AD --> Accepted : finish [all kept]
+AD --> PA : finish [some kept]
+AD --> Refused : finish [none kept]
+Accepted --> [*]
+PA --> [*]
+Refused --> [*]
+Cancelled --> [*]
+@enduml

@@ -1,0 +1,40 @@
+@startuml
+title Deliver an order: activity diagram
+skinparam shadowing false
+|Customer|
+start
+:Place order;
+if (Cancel before packing?) then (yes)
+  :Cancel order;
+  stop
+else (no)
+endif
+|Warehouse Staff|
+:Pack order;
+|Delivery Agent|
+:Take parcel;
+:Go to the address;
+while (Is someone home?) is (no)
+  :Record failed attempt;
+  if (Second failed attempt?) then (yes)
+    :Cancel order and return stock;
+    stop
+  else (no)
+    :Visit again;
+  endif
+endwhile (yes)
+:Arrive at the door;
+|Customer|
+:Open parcel and check every item;
+|Delivery Agent|
+:Mark each item Right or Wrong;
+if (Anything kept?) then (yes)
+  |Customer|
+  :Pay for the kept items;
+  |Delivery Agent|
+  :Finish delivery;
+else (no)
+  :Take everything back;
+endif
+stop
+@enduml

@@ -1,0 +1,33 @@
+@startuml
+title Observer pattern in the order service
+skinparam shadowing false
+class PlaceOrder {
+  + run(command : Command) : Receipt
+}
+class RequestReturn {
+  + run(command : Command) : Receipt
+}
+class OrderEvents {
+  - listeners : List<OrderListener>
+  + OrderEvents(listeners : OrderListener...)
+  ~ tell(news : Consumer<OrderListener>) : void
+}
+interface OrderListener {
+  + placed(order : Order, receipt : Receipt) : void
+  + returnRequested(request : ReturnRequest, receipt : Receipt) : void
+}
+class ActivityLog {
+  + placed(order : Order, receipt : Receipt) : void
+  + returnRequested(request : ReturnRequest, receipt : Receipt) : void
+}
+class PackingList {
+  - out : Consumer<String>
+  + PackingList(out : Consumer<String>)
+  + placed(order : Order, receipt : Receipt) : void
+}
+PlaceOrder --> OrderEvents
+RequestReturn --> OrderEvents
+OrderEvents o--> "0..*" OrderListener
+OrderListener <|.. ActivityLog
+OrderListener <|.. PackingList
+@enduml
