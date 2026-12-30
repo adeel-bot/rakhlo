@@ -16,6 +16,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const name = "Group2_ECommerceStore_Report";
 const people = { K: "Kaynat Tahir", A: "Ayesha Majeed", U: "Umar Aziz", Me: "Adeel Ahmad" };
 const { K, A, U, Me } = people;
+const rollNumbers = { [K]: "232668", [A]: "232662", [U]: "232657", [Me]: "232693" };
 
 // The 15 sections and their order come from the project PDF.
 const sections = [
@@ -150,19 +151,23 @@ function build(pages) {
   const center = (text, size, options = {}) => new d.Paragraph({ alignment: d.AlignmentType.CENTER, ...options, children: [new d.TextRun({ text, size, bold: options.bold })] });
   const front = [
     center("Government College University Faisalabad", 32, { bold: true, spacing: { before: 1200, after: 200 } }),
-    center("BS Software Engineering", 26, { spacing: { after: 1300 } }),
-    center("Object Oriented Analysis and Design", 28, { spacing: { after: 200 } }),
-    center("Semester Project Report", 28, { spacing: { after: 1000 } }),
+    center("Department of Software Engineering", 26, { spacing: { after: 80 } }),
+    center("BS Software Engineering, Semester 7 (Morning)", 26, { spacing: { after: 1000 } }),
+    center("Object Oriented Analysis and Design, 3(2-1)", 28, { spacing: { after: 200 } }),
+    center("Semester Project Report", 28, { spacing: { after: 800 } }),
     center("E-Commerce Store", 44, { bold: true, spacing: { after: 160 } }),
-    center("Project name: Rakhlo", 26, { spacing: { after: 1300 } }),
-    center("Group 2", 28, { bold: true, spacing: { after: 200 } }),
-    ...Object.values(people).map((p) => center(p, 26, { spacing: { after: 80 } })),
-    center("December 2026", 26, { spacing: { before: 1100 } }),
+    center("Project name: Rakhlo", 26, { spacing: { after: 900 } }),
+    center("Submitted to", 26, { bold: true, spacing: { after: 100 } }),
+    center("Rizwana Usman", 26, { spacing: { after: 700 } }),
+    center("Submitted by", 26, { bold: true, spacing: { after: 100 } }),
+    center("Group 2", 26, { spacing: { after: 160 } }),
+    ...Object.values(people).map((p) => center(`${p}, ${rollNumbers[p]}`, 26, { spacing: { after: 80 } })),
+    center("December 2026", 26, { spacing: { before: 800 } }),
   ];
   const title = (text, pageBreakBefore) => new d.Paragraph({ pageBreakBefore, keepNext: true, spacing: { before: 0, after: 200 }, children: [new d.TextRun({ text, bold: true, size: 32 })] });
   const start = [
     title("Group Members and Their Roles"),
-    table([["Member", "Role", "Main parts of the report"], ...roles], portraitWidth),
+    table([["Member", "Roll number", "Role", "Main parts of the report"], ...roles.map(([member, ...rest]) => [member, rollNumbers[member], ...rest])], portraitWidth),
     new d.Paragraph({ spacing: { after: 160 }, children: [] }),
     para("Every member also wrote requirements and committed their own Java code. The reviews in section 9 were done by Adeel Ahmad."),
     title("Table of Contents", true),

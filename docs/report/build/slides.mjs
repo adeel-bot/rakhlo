@@ -39,7 +39,8 @@ line("E-Commerce Store", 1.7, 48, true);
 line("Project name: Rakhlo", 2.6, 26);
 line("Object Oriented Analysis and Design, Semester Project", 3.5, 22);
 line("Group 2: Kaynat Tahir, Ayesha Majeed, Umar Aziz, Adeel Ahmad", 4.4, 22);
-line("Government College University Faisalabad", 5.3, 20);
+line("Submitted to: Rizwana Usman", 5.1, 22);
+line("Government College University Faisalabad", 5.8, 20);
 
 const [K, A, U, Me] = ["Kaynat Tahir", "Ayesha Majeed", "Umar Aziz", "Adeel Ahmad"];
 slide("The problem", K, ["Many customers pay for a parcel before they can see what is inside", "If the item is wrong, they wait for their money", "In Rakhlo the customer opens the parcel first", "They pay only for the items they keep"], "screens/7-open.png");
