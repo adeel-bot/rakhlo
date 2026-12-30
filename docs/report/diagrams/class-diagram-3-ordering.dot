@@ -14,6 +14,8 @@ digraph Ordering {
   Product [label="{«record»\nProduct|- id: String\l- name: String\l- price: int\l- stock: int\l- listed: boolean\l|+ reserve(quantity: int): Product\l}"];
   RuleViolation [label="{RuleViolation|+ RuleViolation(message: String)\l}"];
   RuntimeException [label="{RuntimeException}"];
+  DeliverySlot [shape=plain, label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5"><tr><td>«enumeration»<br/>DeliverySlot</td></tr><tr><td align="left" balign="left">MORNING, AFTERNOON<br/>- label: String</td></tr><tr><td align="left" balign="left">+ label(): String<br/><u>+ of(label: String): DeliverySlot</u></td></tr></table>>];
+  DeliverySlot -> RuleViolation [style=dashed, label=" throws"];
   Order -> OrderLine [dir=both, arrowtail=diamond, arrowhead=none, headlabel="1..*"];
   Order -> DeliveryAddress [headlabel="1"]; Order -> PaymentPolicy [headlabel="1"];
   Basket -> Line [style=dashed];

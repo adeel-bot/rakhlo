@@ -42,7 +42,7 @@ One weak point is visible in the diagram: on the website, the packages component
 
 ## Design class diagram
 
-The diagram has four parts, so it stays readable. A plus sign means public, a minus sign means private and a tilde means visible inside the package. Underlined members are static. Classes marked as record also have a public read operation for each attribute, which is not repeated here. MemoryStore is shown with its main operations only. Basket, the payment classes, DeliveredItem, OrderState and ReturnReason can also throw a RuleViolation. Only the arrow from Product is drawn, to keep the diagram readable.
+The diagram has four parts, so it stays readable. A plus sign means public, a minus sign means private and a tilde means visible inside the package. Underlined members are static. Classes marked as record also have a public read operation for each attribute, which is not repeated here. MemoryStore is shown with its main operations only. PlaceOrder uses DeliverySlot to refuse an unknown delivery time before it touches the stock. Basket, PaymentPolicy, CashOnDelivery, DeliveredItem, OrderState and ReturnReason can also throw a RuleViolation. Only the arrows from Product and DeliverySlot are drawn, to keep the diagram readable.
 
 Table: Where the main decisions can be seen
 
@@ -51,7 +51,7 @@ Table: Where the main decisions can be seen
 | A use case is one class with one public operation | PlaceOrder, RequestReturn |
 | Storage can be exchanged | Transactions with PostgresStore and MemoryStore |
 | The way to pay can be exchanged | PaymentPolicy with CashOnDelivery and TestCard |
-| Others can react to a saved order | OrderEvents and OrderListener with ActivityLog |
+| Others can react to a saved order | OrderEvents and OrderListener with ActivityLog and PackingList |
 | An order cannot be changed after it is made | Order and OrderLine are records |
 
 ![Design class diagram, part 1: use cases](diagrams/class-diagram-1-use-cases.png "landscape")
