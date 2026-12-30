@@ -3,7 +3,7 @@ title: System Sequence Diagram - Request Return
 ---
 sequenceDiagram
     actor C as Customer
-    participant S as System
+    participant S as Rakhlo
     C->>S: selectItemToReturn(orderItemId)
     S-->>C: list of return reasons
     C->>S: requestReturn(orderItemId, reason)

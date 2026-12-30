@@ -4,7 +4,7 @@
 
 | Field | Description |
 |---|---|
-| Use case ID | UC-RET-01 |
+| Use case ID | UC-02 |
 | Name | Request Return |
 | Primary actor | Customer |
 | Stakeholders and interests | **Customer:** wants to send back an item with a problem. **Seller:** wants only fair and timely returns. **Administrator:** wants refunds only for valid returns. |
@@ -12,7 +12,7 @@
 | Trigger | The Customer chooses to return an item from an earlier order. |
 | Success guarantee | One return is saved for the item in the Requested state, and the Customer gets a return number. |
 | Minimal guarantee | If the request is refused, nothing is saved and the Customer is told why. |
-| Related requirements | FR-09, NFR-03, NFR-04 |
+| Related requirements | FR-09, FR-14, NFR-03, NFR-04 |
 | Related business rules | BR-05, BR-07 |
 
 ### Main success scenario
