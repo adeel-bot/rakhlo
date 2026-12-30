@@ -269,4 +269,6 @@ All ten business rules are confirmed by Adeel.
 - One clash: a test of Umar used the delivery time "Tomorrow", which Kaynat's DeliverySlot refuses. Fixed.
 - Their sections now have the agreed file names. What was corrected is in `docs/report/09-defect-log.md`.
 - Slides: `npm run slides` in `docs/report/build` makes `Group2_ECommerceStore_Presentation.pptx`. The builder also needs ffmpeg and Poppler now.
-- Still missing: `11-orders.md`, `12-observer.md` and `09-check-umar.md` (Umar), `09-check-kaynat.md` (Kaynat), `09-check-ayesha.md` (Ayesha), the classmate feedback.
+- Adeel decided to finish the open parts himself: `11-orders.md`, `12-observer.md` and the reviews `09-review-<part>.md`. They name Adeel as the reviewer. The architecture check is by its own author, so a teammate should still read that part.
+- `order-activity.svg` is drawn by hand. Make the picture again by opening it in Chrome at 980 x 890.
+- Still missing: the feedback of a classmate, the name of the teacher and the roll numbers.
