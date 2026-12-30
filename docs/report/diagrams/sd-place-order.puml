@@ -1,0 +1,58 @@
+@startuml
+title Sequence Diagram: Place Order
+skinparam shadowing false
+actor Customer
+participant ":Website" as W
+participant ":OrderApi" as A
+participant ":PlaceOrder" as U
+participant ":Transactions" as T
+participant ":OrderRepository" as O
+participant ":ProductRepository" as R
+participant "p:Product" as P
+participant ":Order" as D
+participant ":OrderEvents" as E
+Customer -> W : confirm order
+W -> A : POST /orders
+A -> U : run(command)
+U -> O : findByRequest(customerId, requestKey)
+O --> U : earlier receipt, if any
+alt order already saved
+  U --> A : earlier receipt
+else new request
+  create participant ":Basket" as B
+  U -> B : new Basket(lines)
+  create participant "payment:PaymentPolicy" as Y
+  U -> Y : named(paymentMethod)
+  participant "DeliverySlot" as S
+  U -> S : of(deliverySlot)
+  U -> T : run(place)
+  T -> U : place(command, basket, payment, repositories)
+  U -> O : address(addressId, customerId)
+  O --> U : address
+  U -> B : productIds()
+  B --> U : sorted ids
+  U -> R : lock(ids)
+  R --> U : products
+  loop for every product in the order
+    U -> P : reserve(quantity)
+    P --> U : product with reduced stock
+    U -> R : saveStock(product)
+  end
+  U -> D : place(customerId, requestKey, lines, address, slot, payment)
+  D -> Y : check(total)
+  D --> U : order
+  U -> O : add(order)
+  O --> U : receipt
+  U --> T : placed
+  T --> U : commit
+  U -> E : tell(placed)
+  U --> A : receipt
+end
+A --> W : 201 with order number
+W --> Customer : show order number
+note over U, T
+  If any rule is broken, a RuleViolation is thrown,
+  the transaction is rolled back and the Customer
+  sees the message (HTTP 422).
+end note
+@enduml

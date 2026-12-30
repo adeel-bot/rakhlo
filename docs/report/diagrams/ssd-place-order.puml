@@ -1,0 +1,13 @@
+@startuml
+title System Sequence Diagram: Place Order
+actor Customer
+participant ":Rakhlo" as S
+Customer -> S : openCheckout()
+S --> Customer : items, total, addresses, slots, payment methods
+Customer -> S : placeOrder(addressId, deliverySlot, paymentMethod, lines)
+alt all rules pass
+  S --> Customer : orderNumber
+else a rule is broken
+  S --> Customer : message explaining the problem
+end
+@enduml

@@ -49,7 +49,7 @@ class PlaceOrderIntegrationTest {
 
     String order(int quantity) {
         return """
-                {"requestKey":"%s","addressId":"%s","deliverySlot":"Tomorrow","paymentMethod":"Cash on delivery",
+                {"requestKey":"%s","addressId":"%s","deliverySlot":"Tomorrow, 9 am to noon","paymentMethod":"Cash on delivery",
                  "lines":[{"productId":"lamp","quantity":%d}]}""".formatted(UUID.randomUUID(), address, quantity);
     }
 

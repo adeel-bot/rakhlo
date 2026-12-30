@@ -6,6 +6,7 @@ import java.util.Optional;
 import java.util.UUID;
 import rakhlo.orders.domain.Basket;
 import rakhlo.orders.domain.DeliveryAddress;
+import rakhlo.orders.domain.DeliverySlot;
 import rakhlo.orders.domain.Order;
 import rakhlo.orders.domain.OrderLine;
 import rakhlo.orders.domain.PaymentPolicy;
@@ -36,6 +37,7 @@ public final class PlaceOrder {
 
         Basket basket = new Basket(command.lines());
         PaymentPolicy payment = PaymentPolicy.named(command.paymentMethod());
+        DeliverySlot.of(command.deliverySlot()); // refuse a made-up slot before any stock is touched
         Placed placed;
         try {
             placed = transactions.run(repositories -> place(command, basket, payment, repositories));

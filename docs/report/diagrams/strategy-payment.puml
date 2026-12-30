@@ -1,0 +1,35 @@
+@startuml
+title Class Diagram: Strategy Pattern for Payment
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+
+class PlaceOrder {
+  + run(command : Command) : Receipt
+}
+class Order {
+  - total : int
+  + {static} place(...) : Order
+}
+interface PaymentPolicy <<Strategy>> {
+  + method() : String
+  + openingState() : String
+  + check(total : long) : void
+  + {static} named(method : String) : PaymentPolicy
+}
+class CashOnDelivery {
+  + {static} LIMIT : int = 50000
+  + method() : String
+  + openingState() : String
+  + check(total : long) : void
+}
+class TestCard {
+  + method() : String
+  + openingState() : String
+  + check(total : long) : void
+}
+
+PlaceOrder ..> PaymentPolicy : chooses
+Order --> PaymentPolicy : payment
+PaymentPolicy <|.. CashOnDelivery
+PaymentPolicy <|.. TestCard
+@enduml
