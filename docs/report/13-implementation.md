@@ -10,8 +10,8 @@ Table: Packages of the order service
 |---|---|---|
 | api | Receives requests from the website and checks the token | OrderApi, Main |
 | application | Runs the two use cases | PlaceOrder, RequestReturn, OrderEvents |
-| domain | Keeps the business rules | Basket, Product, Order, PaymentPolicy, OrderState, DeliveredItem |
-| infrastructure | Saves and loads data | PostgresStore, MemoryStore, Database |
+| domain | Keeps the business rules | Basket, DeliverySlot, Product, Order, PaymentPolicy, OrderState, DeliveredItem |
+| infrastructure | Saves and loads data | PostgresStore, MemoryStore, Database, ActivityLog, PackingList |
 
 Table: Requests to the order service
 
@@ -24,4 +24,13 @@ The tests are started with the command "mvn test" in the folder order-service. T
 
 ## Work in Git
 
-Every member works on their own branch and commits in their own name. The work is read by another member in a pull request and is then merged without changing the commits.
+Every member works on their own branch and commits in their own name. The work is then merged without changing the commits.
+
+Table: Java work of each member
+
+| Member | Work |
+|---|---|
+| Kaynat Tahir | DeliverySlot, its use in PlaceOrder and its tests |
+| Ayesha Majeed | lastReturnDay in DeliveredItem, the new message and its tests |
+| Umar Aziz | PackingList, its tests and the integration test of Request Return |
+| Adeel Ahmad | The first version of the service, the website and joining the work |

@@ -2,7 +2,7 @@
 
 ## Unit tests and integration tests
 
-The order service has 21 unit tests and 3 integration tests. The website has 22 more unit tests. All 46 tests passed on 27 December 2026. The Java tests needed about 6 seconds.
+The order service has 29 unit tests and 6 integration tests. The website has 22 more unit tests. All 57 tests passed on 30 December 2026, after the work of all members was joined.
 
 Table: Unit tests in Java
 
@@ -29,6 +29,14 @@ Table: Unit tests in Java
 | 19 | anotherCustomerCannotReturnItAndTheReasonMustBeKnown | Invalid | None |
 | 20 | readsAPostgresAddress | Normal | None |
 | 21 | aBadAddressIsRefusedWithoutRepeatingIt | Invalid | None |
+| 22 | bothRealDeliverySlotsWork | Normal | None |
+| 23 | unknownOrMissingDeliverySlotIsRefusedAndStockStays | Invalid | BR-01 |
+| 24 | theLateMessageNamesTheLastDay | Invalid | BR-07 |
+| 25 | theSevenDaysCanRunIntoTheNextYear | Boundary | BR-07 |
+| 26 | acceptedLateAtNightCountsFromThatDayInPakistan | Boundary | BR-07 |
+| 27 | acceptedJustAfterMidnightUsesThePakistanDateNotTheLondonDate | Boundary | BR-07 |
+| 28 | listsEveryProductWithItsQuantity | Normal | None |
+| 29 | makesNoLineForARefusedOrder | Invalid | BR-02 |
 
 Table: Integration tests in Java
 
@@ -37,6 +45,9 @@ Table: Integration tests in Java
 | 1 | placesAnOrderOverHttp | A real HTTP request, OrderApi, PlaceOrder, the domain classes and the store in memory |
 | 2 | explainsABrokenRule | The same path with a broken rule. The answer is 422 with a message. |
 | 3 | refusesAWrongTokenAndABrokenBody | OrderApi refuses a wrong token and a request that is not complete |
+| 4 | acceptsAReturnOverHttp | A real HTTP request, OrderApi, RequestReturn, the domain classes and the store in memory |
+| 5 | refusesASecondReturnOfTheSameItem | The same path, asked twice. The second answer is 422 with a message. |
+| 6 | refusesAWrongToken | OrderApi refuses a return with a wrong token |
 
 ## Traceability matrix
 
@@ -53,16 +64,16 @@ Table: Traceability matrix of the functional requirements
 | FR-03 See a product and its real size | UC-05 | Product page | app/product/[id]/page.tsx | By hand |
 | FR-04 Keep an item or put it back | UC-01 | addUnkept, Basket | components/bag.ts, domain/Basket.java | "adds unkept items once, preserving quantities and skipping items with no stock", zeroNegativeAndEmptyAreRefused |
 | FR-05 Choose a quantity up to 5 | UC-01 | Basket | domain/Basket.java | rule2FiveAreAllowed, rule2SixAreNotEvenOnTwoLines |
-| FR-06 Place an order and reserve its stock | UC-01 | PlaceOrder, Product, Order | application/PlaceOrder.java, domain/Product.java, domain/Order.java | placesOrderAndReservesStock, rule1OneShortItemStopsTheWholeOrder, rule1TheLastItemsCanBeBought, placesAnOrderOverHttp |
+| FR-06 Place an order and reserve its stock | UC-01 | PlaceOrder, DeliverySlot, Product, Order | application/PlaceOrder.java, domain/DeliverySlot.java, domain/Product.java, domain/Order.java | placesOrderAndReservesStock, rule1OneShortItemStopsTheWholeOrder, rule1TheLastItemsCanBeBought, bothRealDeliverySlotsWork, unknownOrMissingDeliverySlotIsRefusedAndStockStays, placesAnOrderOverHttp |
 | FR-07 Pay by cash or test card | UC-01, UC-06 | PaymentPolicy, CashOnDelivery, TestCard | domain/PaymentPolicy.java and its two classes | rule3CashWorksAtExactlyFiftyThousand, rule3CashStopsOneRupeeLaterButCardWorks |
 | FR-08 Get an order number, once per order | UC-01 | PlaceOrder, Receipt | application/PlaceOrder.java, application/Receipt.java | sameRequestTwiceMakesOneOrder, twentyPressesAtOnceMakeOneOrder |
-| FR-09 Request a return | UC-02 | RequestReturn, DeliveredItem, ReturnReason | application/RequestReturn.java, domain/DeliveredItem.java | rule7TheWholeSeventhDayCounts, rule7TheEighthDayIsTooLate, anItemIsReturnedOnlyOnce |
+| FR-09 Request a return | UC-02 | RequestReturn, DeliveredItem, ReturnReason | application/RequestReturn.java, domain/DeliveredItem.java | rule7TheWholeSeventhDayCounts, rule7TheEighthDayIsTooLate, theLateMessageNamesTheLastDay, anItemIsReturnedOnlyOnce, acceptsAReturnOverHttp |
 | FR-10 Approve or reject a return | UC-12 | decideReturn, moveReturn | server/return-actions.ts, server/rules.ts | By hand |
 | FR-11 Pick up a returned item | UC-13 | pickUpReturn, moveReturn | server/return-actions.ts, server/rules.ts | By hand |
 | FR-12 Inspect a returned item | UC-14 | inspectReturn, moveReturn | server/return-actions.ts, server/rules.ts | By hand |
 | FR-13 Refund or reject after inspection | UC-15 | settleReturn, moveReturn | server/return-actions.ts, server/rules.ts | "rule 8: only an Inspected return is refunded" |
 | FR-14 See the state of a return | UC-02 | Customer orders | server/my-orders.ts | By hand |
-| FR-15 Pack an order | UC-09 | packOrder, moveOrder | server/order-actions.ts, server/rules.ts | "an order cannot skip packing or leave a final state" |
+| FR-15 Pack an order | UC-09 | packOrder, moveOrder, PackingList | server/order-actions.ts, server/rules.ts, infrastructure/PackingList.java | "an order cannot skip packing or leave a final state", listsEveryProductWithItsQuantity |
 | FR-16 Take a packed order | UC-03 | takeOrder, moveOrder | server/order-actions.ts, server/rules.ts | "an order cannot skip packing or leave a final state" |
 | FR-17 See an order's state and history | UC-07 | Customer orders | server/my-orders.ts | By hand |
 | FR-18 Open the parcel and pay for kept items | UC-03, UC-10 | finishDelivery, settleDelivery | server/order-actions.ts, server/rules.ts | 4 tests for rule 5 and 1 test for rule 6 in rules.test.ts |
@@ -79,11 +90,11 @@ Table: Traceability matrix of the non-functional requirements
 |---|---|---|---|---|
 | NFR-01 Speed | All | Whole system | web, order-service | By hand |
 | NFR-02 Ease of use | All | All screens | web/app, web/components | Feedback log in section 7 |
-| NFR-03 Security | All | requireRole, OrderApi | server/access.ts, api/OrderApi.java | refusesAWrongTokenAndABrokenBody |
+| NFR-03 Security | All | requireRole, OrderApi | server/access.ts, api/OrderApi.java | refusesAWrongTokenAndABrokenBody, refusesAWrongToken |
 | NFR-04 Privacy | UC-01, UC-02 | OrderRepository, Database | application/OrderRepository.java, infrastructure/Database.java | someoneElsesAddressIsRefused, anotherCustomerCannotReturnItAndTheReasonMustBeKnown, aBadAddressIsRefusedWithoutRepeatingIt |
 | NFR-05 Reliability | UC-01 | PlaceOrder, Transactions, OrderEvents | application/PlaceOrder.java, infrastructure/PostgresStore.java | twentyPressesAtOnceMakeOneOrder, listenersHearOnlyAboutSavedOrdersAndCannotBreakThem |
 | NFR-06 Use on a phone | All | All screens | web/app, web/components | By hand |
 | NFR-07 Changeability | UC-01, UC-02 | Domain package | domain/ | Search of the imports, see section 5 |
-| NFR-08 Testability | UC-01, UC-02 | MemoryStore | infrastructure/MemoryStore.java | All 24 Java tests run without a database |
+| NFR-08 Testability | UC-01, UC-02 | MemoryStore | infrastructure/MemoryStore.java | All 35 Java tests run without a database |
 
 <!-- portrait -->
