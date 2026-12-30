@@ -1,6 +1,6 @@
 digraph Ordering {
   // Title: Design class diagram, part 3: domain classes of Place Order
-  graph [fontname="Liberation Serif", nodesep=0.35, ranksep=0.5];
+  graph [fontname="Liberation Serif", nodesep=0.35, ranksep=0.5, label="Design class diagram, part 3: domain classes of Place Order", labelloc=t, fontsize=17];
   node [fontname="Liberation Serif", fontsize=12, shape=record, color=black];
   edge [fontname="Liberation Serif", fontsize=12, color=black, arrowhead=vee, labeldistance=2.2, labelangle=40];
   Order [shape=plain, label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5"><tr><td>«record»<br/>Order</td></tr><tr><td align="left" balign="left">- id: UUID<br/>- customerId: String<br/>- requestKey: UUID<br/>- lines: List&lt;OrderLine&gt;<br/>- address: DeliveryAddress<br/>- deliverySlot: String<br/>- payment: PaymentPolicy<br/>- total: int</td></tr><tr><td align="left" balign="left"><u>+ place(customerId: String, requestKey: UUID, lines: List&lt;OrderLine&gt;,</u><br/><u>address: DeliveryAddress, deliverySlot: String, payment: PaymentPolicy): Order</u></td></tr></table>>];

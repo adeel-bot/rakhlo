@@ -1,11 +1,11 @@
 digraph PackageDiagram {
   // Title: Package diagram of Rakhlo
-  graph [fontname="Liberation Serif", fontsize=14, nodesep=0.7, ranksep=0.38, compound=true];
+  graph [fontname="Liberation Serif", nodesep=0.7, ranksep=0.38, compound=true, label="Package diagram of Rakhlo", labelloc=t, fontsize=17];
   node [fontname="Liberation Serif", fontsize=13, shape=tab, color=black, margin="0.25,0.14"];
   edge [fontname="Liberation Serif", fontsize=12, style=dashed, arrowhead=vee, color=black];
-  subgraph cluster_web { label="web (Next.js, TypeScript)"; labeljust=l;
+  subgraph cluster_web { label="web (Next.js, TypeScript)"; fontsize=14; labeljust=l;
     app [label="app\n(pages)"]; components [label="components\n(screens and forms)"]; server [label="server\n(rules, access, data)"]; }
-  subgraph cluster_java { label="order-service (Java 21)"; labeljust=l;
+  subgraph cluster_java { label="order-service (Java 21)"; fontsize=14; labeljust=l;
     api; application; infrastructure; domain; }
   db [label="PostgreSQL database", shape=cylinder];
   app -> components [dir=both, arrowtail=vee]; app -> server; components -> server [dir=both, arrowtail=vee];

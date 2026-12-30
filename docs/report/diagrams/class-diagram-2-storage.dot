@@ -1,6 +1,6 @@
 digraph Storage {
   // Title: Design class diagram, part 2: storage
-  graph [fontname="Liberation Serif", nodesep=0.35, ranksep=0.5];
+  graph [fontname="Liberation Serif", nodesep=0.35, ranksep=0.5, label="Design class diagram, part 2: storage", labelloc=t, fontsize=17];
   node [fontname="Liberation Serif", fontsize=12, shape=record, color=black];
   edge [fontname="Liberation Serif", fontsize=12, color=black, arrowhead=vee, labeldistance=2.2, labelangle=40];
   Transactions [label="{«interface»\nTransactions|+ run(work: Function\<Repositories, T\>): T\l}"];

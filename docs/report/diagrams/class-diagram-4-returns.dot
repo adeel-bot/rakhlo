@@ -1,6 +1,6 @@
 digraph Returns {
   // Title: Design class diagram, part 4: domain classes of Request Return
-  graph [fontname="Liberation Serif", nodesep=0.35, ranksep=0.5];
+  graph [fontname="Liberation Serif", nodesep=0.35, ranksep=0.5, label="Design class diagram, part 4: domain classes of Request Return", labelloc=t, fontsize=17];
   node [fontname="Liberation Serif", fontsize=12, shape=record, color=black];
   edge [fontname="Liberation Serif", fontsize=12, color=black, arrowhead=vee, labeldistance=2.2, labelangle=40];
   DeliveredItem [shape=plain, label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5"><tr><td>«record»<br/>DeliveredItem</td></tr><tr><td align="left" balign="left"><u>+ RETURN_DAYS: int = 7</u><br/><u>- DAY: DateTimeFormatter</u><br/>- id: UUID<br/>- customerId: String<br/>- state: OrderState<br/>- kept: Boolean<br/>- acceptedAt: Instant</td></tr><tr><td align="left" balign="left">+ lastReturnDay(shopZone: ZoneId): LocalDate<br/>+ requestReturn(reason: ReturnReason, clock: Clock): ReturnRequest</td></tr></table>>];

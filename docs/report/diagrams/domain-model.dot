@@ -1,6 +1,6 @@
 digraph DomainModel {
   // Title: Domain model of Rakhlo. Build: dot -Tpng -Gdpi=200 domain-model.dot -o domain-model.png
-  graph [fontname="Liberation Serif", rankdir=LR, nodesep=0.55, ranksep=0.95, splines=true];
+  graph [fontname="Liberation Serif", rankdir=LR, nodesep=0.55, ranksep=0.95, splines=true, label="Domain model of Rakhlo", labelloc=t, fontsize=17];
   node [fontname="Liberation Serif", fontsize=13, shape=record, style=solid, color=black];
   edge [fontname="Liberation Serif", fontsize=12, dir=none, color=black, labeldistance=2.4, labelangle=22];
   User [label="User|name\lemail\lrole\l"];

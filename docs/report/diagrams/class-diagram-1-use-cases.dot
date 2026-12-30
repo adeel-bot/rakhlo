@@ -1,6 +1,6 @@
 digraph UseCases {
   // Title: Design class diagram, part 1: use cases
-  graph [fontname="Liberation Serif", nodesep=0.35, ranksep=0.5];
+  graph [fontname="Liberation Serif", nodesep=0.35, ranksep=0.5, label="Design class diagram, part 1: use cases", labelloc=t, fontsize=17];
   node [fontname="Liberation Serif", fontsize=12, shape=record, color=black];
   edge [fontname="Liberation Serif", fontsize=12, color=black, arrowhead=vee, labeldistance=2.2, labelangle=40];
   OrderApi [label="{OrderApi|- token: byte[*]\l- placeOrder: PlaceOrder\l- requestReturn: RequestReturn\l|+ OrderApi(token: String, placeOrder: PlaceOrder, requestReturn: RequestReturn)\l+ create(): Javalin\l- placeOrder(ctx: Context): void\l- requestReturn(ctx: Context): void\l- customer(ctx: Context): String\l}"];
