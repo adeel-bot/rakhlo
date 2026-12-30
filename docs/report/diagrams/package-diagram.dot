@@ -8,7 +8,7 @@ digraph PackageDiagram {
   subgraph cluster_java { label="order-service (Java 21)"; labeljust=l;
     api; application; infrastructure; domain; }
   db [label="PostgreSQL database", shape=cylinder];
-  app -> components; app -> server; components -> server [dir=both, arrowtail=vee];
+  app -> components [dir=both, arrowtail=vee]; app -> server; components -> server [dir=both, arrowtail=vee];
   server -> api [label="  HTTP with token"]; 
   api -> application; api -> infrastructure; api -> domain;
   application -> domain; infrastructure -> application; infrastructure -> domain;

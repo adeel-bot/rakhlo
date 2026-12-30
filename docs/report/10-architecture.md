@@ -38,7 +38,7 @@ A dashed arrow means "uses". In the order service the packages api, application 
 
 ![Package diagram of Rakhlo](diagrams/package-diagram.png)
 
-One weak point is visible in the diagram: on the website, the packages components and server use each other. The server package needs the product type and the sample products, which are stored in components. We accept this for now. The clean solution is an own package for these shared types.
+Two weak points are visible in the diagram. On the website, the packages components and server use each other. The server package needs the product type and the sample products, which are stored in components. We accept this for now. The clean solution is an own package for these shared types. The packages app and components also use each other, because one screen in components shows the loading page of app. The clean solution is to move the loader into components.
 
 ## Design class diagram
 
