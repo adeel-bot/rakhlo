@@ -9,7 +9,7 @@ Table: Peer review checklist for UC-01
 | No. | Question | Answer | Note |
 |---|---|---|---|
 | 1 | Does every diagram have a title? | Yes | All three diagrams have one |
-| 2 | Are actors, states and use cases spelled exactly like the shared names? | Yes | Customer, Placed, Due and Authorised match the code |
+| 2 | Are actors, states and use cases spelled exactly like the shared names? | No | Customer, Placed, Due and Authorised match the code, but the text said "the system" and not "Rakhlo". See defect D-09. |
 | 3 | Does every step of the use case appear in its sequence diagrams? | Yes | Steps 5 to 10 are in the detailed diagram, in the order the code calls them |
 | 4 | Do the alternatives in the use case match a business rule? | Yes | 5a is BR-02, 7a is BR-01, 8a is BR-03 |
 | 5 | Does every requirement have a number, a priority and a way to test it? | No | Everything was there, but five numbers had another meaning than in our shared list. See defect D-02. |

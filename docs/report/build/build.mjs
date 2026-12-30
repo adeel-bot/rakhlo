@@ -27,10 +27,10 @@ const sections = [
   ["Use Case Model", [["06-use-case-diagram.md", U, "Use case diagram"], ["06-place-order.md", K, "UC-01 Place Order"], ["06-request-return.md", A, "UC-02 Request Return"], ["06-deliver-order.md", U, "UC-03 Deliver Order"], ["06-approve-seller.md", Me]]],
   ["Prototype", [["07-prototype.md", Me]]],
   ["Analysis Models", [["08-domain-model.md", Me], ["08-place-order.md", K, "Sequence diagrams of Place Order"], ["08-request-return.md", A, "Sequence diagrams of Request Return"], ["08-deliver-order.md", U, "Sequence diagrams of Deliver Order"]]],
-  ["Verification", [["09-check-kaynat.md", K, "Review of the returns part"], ["09-check-ayesha.md", A, "Review of the delivery part"], ["09-check-umar.md", U, "Review of the architecture part"], ["09-check-adeel.md", Me, "Review of the ordering part"], ["09-defect-log.md", "all members", "Defect log and corrected models"]]],
+  ["Verification", [["09-check-adeel.md", Me], ["09-review-returns.md", Me], ["09-review-delivery.md", Me], ["09-review-architecture.md", Me], ["09-defect-log.md", "all members", "Defect log and corrected models"]]],
   ["Architecture and Design", [["10-architecture.md", Me]]],
-  ["Behavior Models", [["11-orders.md", U, "Orders: state machine and activity diagram"], ["11-returns.md", A, "Returns: state machine and activity diagram"]]],
-  ["Design Patterns", [["12-strategy.md", K, "Strategy"], ["12-state.md", A, "State"], ["12-observer.md", U, "Observer"]]],
+  ["Behavior Models", [["11-orders.md", Me], ["11-returns.md", A, "Returns: state machine and activity diagram"]]],
+  ["Design Patterns", [["12-strategy.md", K, "Strategy"], ["12-state.md", A, "State"], ["12-observer.md", Me]]],
   ["Implementation", [["13-implementation.md", Me]]],
   ["Testing Requirements", [["14-testing.md", Me]]],
   ["Final Report and Presentation", [["15-presentation.md", Me]]],
@@ -38,8 +38,8 @@ const sections = [
 const roles = [
   [K, "Ordering", "Sections 1, 2 and 3, UC-01 Place Order, Strategy pattern"],
   [A, "Returns", "Section 4, UC-02 Request Return, State pattern"],
-  [U, "Delivery", "Use case diagram, UC-03 Deliver Order, Observer pattern"],
-  [Me, "Website and architecture", "Sections 7 and 10, UC-04 Approve Seller, domain model, traceability matrix, final report"],
+  [U, "Delivery", "Use case diagram, UC-03 Deliver Order, the packing list in Java"],
+  [Me, "Website and architecture", "Sections 7, 9 and 10, UC-04 Approve Seller, domain model, behavior models of an order, Observer pattern, traceability matrix, final report"],
 ];
 
 const font = "Times New Roman";
@@ -164,7 +164,7 @@ function build(pages) {
     title("Group Members and Their Roles"),
     table([["Member", "Role", "Main parts of the report"], ...roles], portraitWidth),
     new d.Paragraph({ spacing: { after: 160 }, children: [] }),
-    para("Every member also writes requirements, reviews the part of another member and commits their own code."),
+    para("Every member also wrote requirements and committed their own Java code. The reviews in section 9 were done by Adeel Ahmad."),
     title("Table of Contents", true),
     new d.TableOfContents("Table of Contents", { hyperlink: true, headingStyleRange: "1-2", cachedEntries: toc }),
   ];

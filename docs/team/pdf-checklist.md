@@ -12,10 +12,10 @@ This is our master list. Section numbers and minimums come from the PDF. Tick a 
 | 6 | Use case diagram with include and extend, 4 fully dressed use cases | 4 | One each, Umar draws the diagram | `06-<use-case>.md` |
 | 7 | Clickable prototype of 6 screens, feedback log from a classmate | the website | Adeel | `07-prototype.md` |
 | 8 | Domain model with 10 classes, system sequence diagrams, 3 detailed sequence diagrams (one with alt, one with loop) | 3 and 3 | Kaynat loop, Ayesha alt, Umar third, Adeel domain model | `08-<use-case>.md` |
-| 9 | Peer review checklist, defect log, corrected models | one check each | Everyone | `09-check-<name>.md`, `09-defect-log.md` |
+| 9 | Peer review checklist, defect log, corrected models | one check for each part | Adeel (taken over on 30 December 2026) | `09-check-adeel.md`, `09-review-<part>.md`, `09-defect-log.md` |
 | 10 | Architecture decision note, package diagram, design class diagram with types, visibility and operations | same | Adeel | `10-architecture.md` |
-| 11 | 2 state machines, 2 activity diagrams with swimlanes | 2 and 2 | Ayesha returns, Umar orders | `11-<returns or orders>.md` |
-| 12 | 3 patterns, each with a class diagram and a short reason | 3 | Kaynat Strategy, Ayesha State, Umar Observer | `12-<pattern>.md` |
+| 11 | 2 state machines, 2 activity diagrams with swimlanes | 2 and 2 | Ayesha returns, Adeel orders | `11-<returns or orders>.md` |
+| 12 | 3 patterns, each with a class diagram and a short reason | 3 | Kaynat Strategy, Ayesha State, Adeel Observer | `12-<pattern>.md` |
 | 13 | Working code of 2 use cases in Java, in Git, with commits from every member | Place Order, Request Return | Everyone | `order-service/` |
 | 14 | 10 unit tests (normal, boundary, invalid), 1 integration test, traceability matrix | done and growing | Everyone, Adeel the matrix | `14-testing.md` |
 | 15 | One PDF report, 15 minute presentation with a live demo | same | Adeel joins it, everyone presents | `Group2_ECommerceStore_Report.pdf` |
