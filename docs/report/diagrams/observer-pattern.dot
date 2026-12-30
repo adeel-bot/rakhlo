@@ -1,0 +1,15 @@
+digraph Observer {
+  graph [fontname="Liberation Serif", fontsize=18, label="Observer pattern: news about orders and returns", labelloc=t, nodesep=0.5, ranksep=0.6];
+  node [fontname="Liberation Serif", fontsize=13, shape=record, color=black];
+  edge [fontname="Liberation Serif", fontsize=13, color=black, arrowhead=vee, labeldistance=2, labelangle=40];
+  PlaceOrder [label="{PlaceOrder|- events: OrderEvents\l|+ run(command: Command): Receipt\l}"];
+  RequestReturn [label="{RequestReturn|- events: OrderEvents\l|+ run(command: Command): Receipt\l}"];
+  OrderEvents [label="{«subject»\nOrderEvents|- listeners: List\<OrderListener\>\l|+ OrderEvents(listeners: OrderListener[*])\l~ tell(news: Consumer\<OrderListener\>): void\l}"];
+  OrderListener [label="{«interface, observer»\nOrderListener|+ placed(order: Order, receipt: Receipt): void\l+ returnRequested(request: ReturnRequest, receipt: Receipt): void\l}"];
+  ActivityLog [label="{ActivityLog||+ placed(order: Order, receipt: Receipt): void\l+ returnRequested(request: ReturnRequest, receipt: Receipt): void\l}"];
+  PackingList [label="{PackingList|- out: Consumer\<String\>\l|+ PackingList(out: Consumer\<String\>)\l+ placed(order: Order, receipt: Receipt): void\l}"];
+  PlaceOrder -> OrderEvents [headlabel="1", labelangle=-40]; RequestReturn -> OrderEvents [headlabel="1"];
+  OrderEvents -> OrderListener [headlabel="0..*"];
+  OrderListener -> ActivityLog [dir=back, arrowtail=onormal, style=dashed, arrowhead=none];
+  OrderListener -> PackingList [dir=back, arrowtail=onormal, style=dashed, arrowhead=none];
+}
