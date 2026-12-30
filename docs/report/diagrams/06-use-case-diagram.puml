@@ -1,0 +1,80 @@
+@startuml
+title Rakhlo: use case diagram
+left to right direction
+skinparam shadowing false
+skinparam nodesep 12
+skinparam ranksep 90
+actor "Customer" as C
+actor "Delivery Agent" as DA
+actor "Warehouse Staff" as W
+actor "Seller" as S
+actor "Administrator" as A
+rectangle "Rakhlo" {
+  usecase "UC-05\nBrowse Products" as U5
+  usecase "UC-01\nPlace Order" as U1
+  usecase "UC-07\nTrack Order" as U7
+  usecase "UC-08\nCancel Order" as U8
+  usecase "UC-02\nRequest Return" as U2
+  usecase "UC-06\nPay" as U6
+  usecase "UC-10\nCheck Items" as U10
+  usecase "UC-03\nDeliver Order" as U3
+  usecase "UC-11\nRecord Failed Attempt" as U11
+  usecase "UC-13\nPick Up Return" as U13
+  usecase "UC-09\nPack Order" as U9
+  usecase "UC-14\nInspect Return" as U14
+  usecase "UC-18\nCount Stock" as U18
+  usecase "UC-16\nApply to Sell" as U16
+  usecase "UC-17\nEdit Product" as U17
+  usecase "UC-12\nApprove Return" as U12
+  usecase "UC-04\nApprove Seller" as U4
+  usecase "UC-15\nIssue Refund" as U15
+  usecase "UC-19\nChange Role" as U19
+  usecase "UC-20\nSee Sales" as U20
+  usecase "UC-21\nSign In" as U21
+}
+C -- U5
+C -- U1
+C -- U7
+C -- U8
+C -- U2
+C -- U10
+DA -- U3
+DA -- U11
+DA -- U13
+W -- U9
+W -- U14
+W -- U18
+S -- U16
+S -- U17
+S -- U12
+A -- U4
+A -- U15
+A -- U19
+A -- U20
+U1 ..> U6 : <<include>>
+U3 ..> U10 : <<include>>
+U11 ..> U3 : <<extend>>
+U1 ..> U21 : <<include>>
+U2 ..> U21 : <<include>>
+U3 ..> U21 : <<include>>
+U4 ..> U21 : <<include>>
+U6 ..> U21 : <<include>>
+U7 ..> U21 : <<include>>
+U8 ..> U21 : <<include>>
+U9 ..> U21 : <<include>>
+U10 ..> U21 : <<include>>
+U11 ..> U21 : <<include>>
+U12 ..> U21 : <<include>>
+U13 ..> U21 : <<include>>
+U14 ..> U21 : <<include>>
+U15 ..> U21 : <<include>>
+U16 ..> U21 : <<include>>
+U17 ..> U21 : <<include>>
+U18 ..> U21 : <<include>>
+U19 ..> U21 : <<include>>
+U20 ..> U21 : <<include>>
+C -[hidden]right- DA
+DA -[hidden]right- W
+W -[hidden]right- S
+S -[hidden]right- A
+@enduml
