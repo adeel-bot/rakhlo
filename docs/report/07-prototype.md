@@ -47,17 +47,15 @@ Table: Findings of the group and what was changed
 | 4 | Home | The section that compares product sizes does not help a shopper. | We removed the section. |
 | 5 | All screens | The footer looks unfinished. | We designed a new footer. |
 
-On 2 January 2027 we received a written review of the live store. It led to two more changes. The pictures above were taken before these changes.
+Ali Rayyan, a classmate who is not a member of our group, then tried the live store. The tasks were to find a vase and keep two of it, change the quantity to one, go to the checkout, and find out where to follow an order. We received the feedback on 2 January 2027. It led to two more changes. The pictures above were taken before these changes.
 
-Table: Points of the written review and what was changed
+Table: Feedback of Ali Rayyan and what was changed
 
-| No. | Screen | Point | What we changed |
+| No. | Screen | Feedback | What we changed |
 |---|---|---|---|
 | 1 | All screens | Following an order is hard to spot. The link is only in the footer. | My orders is now in the header. Phones show a parcel icon. |
 | 2 | Shelf | Search opens the shelf, and then a second click is needed before typing. | The search icon now puts the cursor in the search box. |
 | 3 | Checkout | Sign-in is asked before the address and the total. There is no way to order as a guest. | Left for later. Every order and return belongs to an account. |
 | 4 | All screens | Some pages seemed slow. This was not timed. | No change. The main pages answered in 1 to 5 seconds when we checked. |
 
-The review liked the promise "Open it first. Pay after.", the clear counter with its instant total, the look of the shelf, the paper tag and the red string, and the exact result when searching for a vase.
-
-The test with a classmate from outside our group is still open. The classmate gets these tasks without help: find a vase and keep two of it, change the quantity to one, go to the checkout, and find out where to follow an order.
+Ali Rayyan liked the promise "Open it first. Pay after.", the clear counter with its instant total, the look of the shelf, the paper tag and the red string, and the exact result when searching for a vase.
