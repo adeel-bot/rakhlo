@@ -89,7 +89,7 @@ Table: Traceability matrix of the non-functional requirements
 | Requirement | Use case | Class or function | Code | Test |
 |---|---|---|---|---|
 | NFR-01 Speed | All | Whole system | web, order-service | By hand |
-| NFR-02 Ease of use | All | All screens | web/app, web/components | Feedback log in section 7 |
+| NFR-02 Ease of use | All | All screens | web/app, web/components | Group findings in section 7.2, timed test with classmates still open |
 | NFR-03 Security | All | requireRole, OrderApi | server/access.ts, api/OrderApi.java | refusesAWrongTokenAndABrokenBody, refusesAWrongToken |
 | NFR-04 Privacy | UC-01, UC-02 | OrderRepository, Database | application/OrderRepository.java, infrastructure/Database.java | someoneElsesAddressIsRefused, anotherCustomerCannotReturnItAndTheReasonMustBeKnown, aBadAddressIsRefusedWithoutRepeatingIt |
 | NFR-05 Reliability | UC-01 | PlaceOrder, Transactions, OrderEvents | application/PlaceOrder.java, infrastructure/PostgresStore.java | twentyPressesAtOnceMakeOneOrder, listenersHearOnlyAboutSavedOrdersAndCannotBreakThem |

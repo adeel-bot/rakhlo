@@ -35,16 +35,16 @@ Table: Screens of the prototype
 
 ## Feedback log
 
-The prototype is tested by a classmate who is not a member of our group. The classmate gets the tasks below without help. We write down what happened and what we changed.
+Adeel Ahmad went through the prototype as a customer on 27 December 2026. These are findings of our own group. Each one led to a change.
 
-Tasks: find a vase and keep two of it, change the quantity to one, go to the checkout, and find out where to follow an order.
+Table: Findings of the group and what was changed
 
-Table: Feedback of a classmate
+| No. | Screen | Finding | What we changed |
+|---|---|---|---|
+| 1 | All screens | The pages open too slowly. | The shelf and product pages are now built ahead of time. Before, the server made them again for every visit. |
+| 2 | Shelf | Search and filters should work on the server, not only in the browser. | Search, filters, sorting and paging now run on the server. |
+| 3 | Sign in | Signing in needs a page of its own. | We made a separate sign-in page. |
+| 4 | Home | The section that compares product sizes does not help a shopper. | We removed the section. |
+| 5 | All screens | The footer looks unfinished. | We designed a new footer. |
 
-| No. | Date | Classmate | Screen | Feedback | What we changed |
-|---|---|---|---|---|---|
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
-| 4 | | | | | |
-| 5 | | | | | |
+The test with a classmate from outside our group is still open. The classmate gets these tasks without help: find a vase and keep two of it, change the quantity to one, go to the checkout, and find out where to follow an order.
