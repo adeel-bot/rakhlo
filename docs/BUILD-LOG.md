@@ -272,3 +272,9 @@ All ten business rules are confirmed by Adeel.
 - Adeel decided to finish the open parts himself: `11-orders.md`, `12-observer.md` and the reviews `09-review-<part>.md`. They name Adeel as the reviewer. The architecture check is by its own author, so a teammate should still read that part.
 - `order-activity.svg` is drawn by hand. Make the picture again by opening it in Chrome at 980 x 890.
 - Section 7.2 now holds findings of our own group. The test with a classmate outside the group is still open.
+
+## Header and search (2 January 2027)
+- The header has a My orders link on every page with the shop header. Phones show a parcel icon.
+- The search icon puts the cursor in the search box. On the shelf it keeps what was typed.
+- Checked in a clean copy at 1440, 1024, 768, 390, 375 and 320 px. Not checked on a real phone or in Safari.
+- Left for later on purpose: checkout without an account.

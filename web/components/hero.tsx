@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { Search, UserRound } from "lucide-react";
+import { Package, Search, UserRound } from "lucide-react";
 import { useState } from "react";
 import { ObjectPhoto } from "./scene";
 import { useGroups } from "./shop-menu";
@@ -15,7 +15,14 @@ export function Header() {
       <Link href="/" className="brand">
         <Logo />
       </Link>
-      <Link aria-label="Search" href="/shelf">
+      {/* On the shelf the box is already there. From other pages, #search asks the shelf to focus it. */}
+      <Link aria-label="Search" href="/shelf#search"
+        onClick={(e) => {
+          const box = document.querySelector<HTMLInputElement>(".shelfSearch input");
+          if (!box || e.metaKey || e.ctrlKey || e.shiftKey) return;
+          e.preventDefault();
+          box.focus();
+        }}>
         <Search size={21} strokeWidth={1.75} />
       </Link>
       <nav>
@@ -25,6 +32,10 @@ export function Header() {
           </Link>
         ))}
       </nav>
+      <Link href="/orders" aria-label="My orders" className="headerOrders">
+        <Package size={21} strokeWidth={1.75} aria-hidden />
+        <span>My orders</span>
+      </Link>
       <Link href="/account" aria-label="Account">
         <UserRound size={21} strokeWidth={1.75} />
       </Link>

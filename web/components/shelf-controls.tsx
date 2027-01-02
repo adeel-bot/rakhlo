@@ -44,6 +44,10 @@ export function ShelfContent({ initial = "", first, params, baseGroup = initial 
   const beyondEnd = data.page > 1 && !data.items.length;
   const pending = draft !== null || (!failed && key !== original && result.key !== key);
 
+  useEffect(() => {
+    if (window.location.hash === "#search") input.current?.focus();
+  }, []);
+
   function change(patch: Partial<Filters>) {
     const next = address({ ...filters, search: draft ?? search, page: "1", ...patch });
     setDraft(null);

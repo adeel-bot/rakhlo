@@ -953,6 +953,18 @@ header nav {
     display: none;
   }
 }
+/* Words where they fit, a parcel on phones. */
+.headerOrders svg {
+  display: none;
+}
+@media (max-width: 680px) {
+  .headerOrders svg {
+    display: block;
+  }
+  .headerOrders span {
+    display: none;
+  }
+}
 @media (max-width: 680px) {
   .hero {
     height: max(720px, 100svh);
